@@ -1,26 +1,21 @@
 interface Continent {
-  code: Code;
-  name: string;
-  countries: Country[];
-}
-
-interface Country {
   code: string;
   name: string;
-  native: string;
+}
+
+export interface Country {
+  code: string;
+  name: string;
   capital: string;
   currency: string;
   languages: Language[];
   continent: Continent;
   emoji: string;
-  emojiU: string;
 }
 
 interface Language {
-  code: string;
   name: string;
   native: string;
-  rtl: number;
 }
 export enum Code {
   AF = "AF",
@@ -32,20 +27,15 @@ export enum Code {
   Sa = "SA",
 }
 
-interface Destination {
+export interface Destination {
   continent: Continent
   country: Country
   name: string
   title: string
-  date: Date
+  date: string
   author: User
-
-
 }
-interface User{
+export interface User{
     name: string
     username: string
-    password: string
-    destinations: Destination[]
-
 }

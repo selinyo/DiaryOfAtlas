@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Exploring Angola",
+    "author": {
+      "name": "John Doe",
+      "username": "johndoe123"
+    },
+    "country": {
+      "code": "AO",
+      "name": "Angola",
+      "capital": "Luanda",
+      "currency": "AOA",
+      "continent": {
+        "code": "AF",
+        "name": "Africa"
+      },
+      "languages": [
+        {
+          "name": "Portuguese",
+          "native": "Português"
+        }
+      ],
+      "emoji": "🇦🇴"
+    },
+    "continent": {
+      "code": "AF",
+      "name": "Africa"
+    },
+    "name": "Exploring Angola Diary",
+    "date": "2024-10-09T00:00:00Z"
+  },
+  {
+    "title": "Safari Adventure in Kenya",
+    "author": {
+      "name": "Jane Smith",
+      "username": "janesmith99"
+    },
+    "country": {
+      "code": "KE",
+      "name": "Kenya",
+      "capital": "Nairobi",
+      "currency": "KES",
+      "continent": {
+        "code": "AF",
+        "name": "Africa"
+      },
+      "languages": [
+        {
+          "name": "Swahili",
+          "native": "Kiswahili"
+        },
+        {
+          "name": "English",
+          "native": "English"
+        }
+      ],
+      "emoji": "🇰🇪"
+    },
+    "continent": {
+      "code": "AF",
+      "name": "Africa"
+    },
+    "name": "Kenya Safari Diary",
+    "date": "2024-10-10T00:00:00Z"
+  },
+  {
+    "title": "History of Egypt",
+    "author": {
+      "name": "Alice Johnson",
+      "username": "alicejohnson456"
+    },
+    "country": {
+      "code": "EG",
+      "name": "Egypt",
+      "capital": "Cairo",
+      "currency": "EGP",
+      "continent": {
+        "code": "AF",
+        "name": "Africa"
+      },
+      "languages": [
+        {
+          "name": "Arabic",
+          "native": "العربية"
+        }
+      ],
+      "emoji": "🇪🇬"
+    },
+    "continent": {
+      "code": "AF",
+      "name": "Africa"
+    },
+    "name": "Egyptian History Diary",
+    "date": "2024-10-11T00:00:00Z"
+  }
+]
