@@ -5,7 +5,7 @@ import { Container } from '@mui/material';
 
 export default function ExplorePage() {
   return (
-    <Container
+    <Container maxWidth={false}
       sx={{
         display: 'flex',
         justifyContent: 'center',
@@ -14,6 +14,7 @@ export default function ExplorePage() {
         margin: '0 auto',
         overflowY: 'auto',
         padding: '20px',
+        bgcolor: 'background.default',
       }}
     >
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
