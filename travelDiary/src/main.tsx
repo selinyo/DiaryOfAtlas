@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 import { ThemeProvider } from '@mui/material/styles';
-import { theme } from '@/hooks/ThemeProvider.ts';
+import { theme } from './hooks/ThemeProvider.ts';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
