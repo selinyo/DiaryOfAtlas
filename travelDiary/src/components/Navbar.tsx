@@ -50,6 +50,12 @@ function Navbar() {
   function handleCloseUserMenu() {
     setAnchorElUser(null);
   };
+
+  function handleMenuOptions(url: string){
+    handleCloseUserMenu();
+    navigate(url)
+  }
+
   const { mode, setMode } = useColorScheme();
   if (!mode) {
     return null;
@@ -179,7 +185,7 @@ function Navbar() {
               onClose={handleCloseUserMenu}
             >
               {settings.map((setting) => (
-                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting} onClick={() => navigate("/"+setting)}>
+                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting} onClick={() => handleMenuOptions("/"+setting)}>
                   <Typography sx={
                     { textAlign: 'center' }}>{setting}</Typography>
                 </MenuItem>
