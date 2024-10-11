@@ -11,7 +11,7 @@ function RegisterPage () {
 
     const handleCloseDialog = () => {
         setOpenDialog(false);
-        navigate('/');
+        navigate('/Logout');
     };
 
     const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -61,7 +61,7 @@ function RegisterPage () {
                     fullWidth
                 />
                 <Button id="loginOrRegister" type="submit">Register</Button>
-                <Button id="goBackBtn" onClick={() => navigate('/')}>Go back</Button>
+                <Button id="goBackBtn" onClick={() => navigate('/Logout')}>Go back</Button>
                 {error && <p style={{ color: 'red' }}>{error}</p>}
             </Box>
             <Dialog open={openDialog} onClose={handleCloseDialog}>
