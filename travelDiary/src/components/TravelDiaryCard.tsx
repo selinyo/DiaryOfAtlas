@@ -9,9 +9,16 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import ShareIcon from '@mui/icons-material/Share';
 import { Destination } from '../models/apischema';
 import { Button } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
-export default function DiaryCard({ destination }: { destination: Destination }) {
-  const { country, continent, title, author, date, img } = destination;
+export default function TravelDiaryCard({ destination }: { destination: Destination }) {
+  const { country, continent, title, author, date, img} = destination;
+
+  const navigate = useNavigate();
+
+  const handleReadMore = () => {
+    navigate("/DiaryPage", { state: { diary: destination } });
+  };
 
   return (
     <Card sx={{ padding: 5,  justifyContent: "center", alignItems: "center", textAlign: "center", width: "20rem"}}>
@@ -34,7 +41,7 @@ export default function DiaryCard({ destination }: { destination: Destination })
         <IconButton aria-label="share">
           <ShareIcon />
         </IconButton>
-        <Button size="medium">Click to read more</Button>
+        <Button onClick={handleReadMore} size="medium">Click to read more</Button>
       </CardActions>
     </Card>
   );
