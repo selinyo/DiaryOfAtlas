@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TextField from '@mui/material/TextField';
 import { Box, Button } from '@mui/material';
-import './form.css';
 
 function LoginPage() {
   const [error, setError] = useState('');
