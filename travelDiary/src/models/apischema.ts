@@ -35,6 +35,7 @@ export interface Destination {
   date: string
   author: User
   img: string
+  description: string
 }
 export interface User{
     name: string

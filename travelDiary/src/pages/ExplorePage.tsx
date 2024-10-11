@@ -3,7 +3,7 @@ import DiaryCard from '../components/TravelDiaryCard';
 import diariesData from '../data/userData.json';
 import { Container } from '@mui/material';
 
-export default function ResponsiveGrid() {
+export default function ExplorePage() {
   return (
     <Container
       sx={{
@@ -17,7 +17,7 @@ export default function ResponsiveGrid() {
       }}
     >
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
-        {diariesData.map((diary, index) => (
+        {diariesData.map((diary) => (
             <DiaryCard destination={diary} />
         ))}
       </Grid>

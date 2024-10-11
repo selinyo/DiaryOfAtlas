@@ -1,12 +1,14 @@
-import './App.css'
-import ExplorePage from './pages/ExplorePage'
+import './App.css';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import ExplorePage from './pages/ExplorePage';
+import TravelDiaryInfo from './components/TravelDiaryInfo';
 
 function App() {
   return (
-    <>
-      <ExplorePage />
-    </>
-
+      <Routes>
+        <Route path="/" element={<ExplorePage />} />
+        <Route path="/DiaryPage" element={<TravelDiaryInfo diary={useLocation().state?.diary} />} />
+      </Routes>
   );
 }
 
