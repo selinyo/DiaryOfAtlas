@@ -18,7 +18,7 @@ export default function ExplorePage() {
                  bgcolor: 'background.default',
                }}
     >
-      <Typography variant="h4" sx={{marginBottom: 5}}>Here would all your destinations be, after you log in    you can then access them and see them yourself, as well as edit too </Typography>
+      <Typography variant="h4" sx={{marginBottom: 5, color: "text.primary"}}>Here would all your destinations be, after you log in    you can then access them and see them yourself, as well as edit too </Typography>
 
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {

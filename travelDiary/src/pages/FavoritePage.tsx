@@ -18,7 +18,7 @@ export default function ExplorePage() {
                  bgcolor: 'background.default',
                }}
     >
-      <Typography variant="h4" sx={{marginBottom: 5}}>Here would all your favorites be, in a nicely ordered formation :D </Typography>
+      <Typography variant="h4" sx={{marginBottom: 5, color:"text.primary"}}>Here would all your favorites be, in a nicely ordered formation :D </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {<>
           <DiaryCard destination={diariesData[2]} />
