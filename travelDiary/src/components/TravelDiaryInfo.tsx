@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { Destination } from '../models/apischema';
 
 interface TravelDiaryInfo {
@@ -7,12 +7,39 @@ interface TravelDiaryInfo {
 
 export default function TravelDiaryInfo({ diary }: TravelDiaryInfo) {
   return (
-    <Box sx={{ padding: 4 }}>
-      <Typography variant="h4">{diary.title}</Typography>
-      <Typography variant="h6">{diary.author.name}</Typography>
-      <Typography variant="body1">{diary.date}</Typography>
-      <img src={diary.img} alt={diary.title} style={{ width: '60%', height: 'auto', border: "5px solid black" }} />
-      <Typography variant="h6">{diary.description}</Typography>
+    <Container maxWidth={false} disableGutters
+    sx={{
+      padding: 0,
+      minHeight: '100vh',
+      bgcolor: 'background.default',
+      overflowX: 'hidden',
+    }}>
+    <Box sx={{ padding: 0, width: '100vw', textAlign: 'center', overflowX: 'hidden' }}>
+      <Box 
+        component="img"
+        src={diary.img}
+        alt={diary.title}
+        sx={{
+          width: '100vw',
+          height: { xs: '40vh', sm: '50vh', md: '60vh' },  
+          objectFit: 'cover', 
+        }}
+      />
+      <Box sx={{ color: "text.primary", padding: { xs: 4, sm: 6 }, maxWidth: '800px', margin: '0 auto' }}>
+        <Typography variant="h4" sx={{ marginTop: 2 }}>
+          {diary.title}
+        </Typography>
+        <Typography variant="h5" sx={{ marginY: 1 }}>
+          Written by: {diary.author.name}
+        </Typography>
+        <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
+          Time diary was written: {diary.date}
+        </Typography>
+        <Typography variant="body2" sx={{ textAlign: 'justify', marginTop: 2 }}>
+          {diary.description}
+        </Typography>
+      </Box>
     </Box>
+    </Container>
   );
 }
