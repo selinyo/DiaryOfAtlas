@@ -18,7 +18,7 @@ export default function ExplorePage() {
         bgcolor: 'background.default',
       }}
     >
-      <Typography variant="h4" sx={{marginBottom: 5}}>Explore diaries written by different users: </Typography>
+      <Typography variant="h4" sx={{marginBottom: 5, color:"text.primary"}}>Explore diaries written by different users: </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {diariesData.map((diary) => (
             <DiaryCard destination={diary} />
