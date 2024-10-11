@@ -8,23 +8,22 @@ export default function HomePage() {
   const navigate = useNavigate();
   return (
     <>
-      <Container maxWidth={false} sx={{
+      <Container disableGutters maxWidth={false} sx={{
         bgcolor: 'background.default',
         width: '100vw',
         height: '100vh',
         display: 'flex',
         flexDirection: 'row',
         color: 'text.primary',
-        overflowY: 'hidden',
-        overflowX: 'hidden',
+        overflow: 'hidden',
         alignItems: 'center',
       }}>
         <Box sx={{
           flexDirection: 'column',
-          mx: '1vw',
           width:'100vw',
           pr: '20vw',
           pd: '2px',
+          mx: 2,
 
         }}>
           <Typography variant={'h2'}

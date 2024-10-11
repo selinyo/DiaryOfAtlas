@@ -70,7 +70,8 @@ function Navbar() {
     <AppBar position='sticky'>
       <Container maxWidth={false} sx={{
         bgcolor: 'primary.dark',
-        color: 'text.primary'
+        color: 'text.primary',
+        overflow:'hidden',
       }}>
         <Toolbar disableGutters>
           <Typography
