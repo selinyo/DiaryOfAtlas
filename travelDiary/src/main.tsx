@@ -5,7 +5,7 @@ import './index.css';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './hooks/ThemeProvider';
 import { BrowserRouter } from 'react-router-dom';
-import Navbar from '@/components/Navbar.tsx';
+import Navbar from './components/Navbar.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter>

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useNavigate } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -25,6 +26,7 @@ function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
   const theme = useTheme().palette;
+  const navigate = useNavigate();
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
   };
@@ -44,7 +46,8 @@ function Navbar() {
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
-  const handleCloseUserMenu = () => {
+  
+  function handleCloseUserMenu() {
     setAnchorElUser(null);
   };
   const { mode, setMode } = useColorScheme();
@@ -176,7 +179,7 @@ function Navbar() {
               onClose={handleCloseUserMenu}
             >
               {settings.map((setting) => (
-                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting} onClick={handleCloseUserMenu}>
+                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting} onClick={() => navigate("/"+setting)}>
                   <Typography sx={
                     { textAlign: 'center' }}>{setting}</Typography>
                 </MenuItem>
