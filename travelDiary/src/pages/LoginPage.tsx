@@ -31,7 +31,7 @@ function LoginPage () {
     
     return (
         <main>
-            <h2>Welcome back!</h2>
+            <h2>Welcome back! | NOTE: The functionality will be added next iteration :3!</h2>
             <Box component="form" onSubmit={handleLogin}>
                 <TextField 
                     label="Username"

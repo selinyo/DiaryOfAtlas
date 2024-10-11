@@ -24,7 +24,6 @@ export default function HomePage() {
           pr: '20vw',
           pd: '2px',
           mx: 2,
-
         }}>
           <Typography variant={'h2'}
                       sx={{  my:2,

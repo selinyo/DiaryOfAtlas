@@ -75,8 +75,9 @@ function CreatePage() {
 
     return (
       <main>
+
         <Box component="form" onSubmit={handleCreateDiary} sx={{ textAlign: 'center', padding: 10 }}>
-          <h2>Make a new Diary</h2>
+          <h2>Make a new Diary | NOTE: This is an example without functionality!</h2>
           <TextField label="Title" variant="outlined" name="Title" type="text" fullWidth sx={{ marginBottom: 2 }} />
           <TextField label="Img-url" variant="outlined" name="Img-url" fullWidth sx={{ marginBottom: 2 }} />
           <FormControl sx={{ m: 1, width: 300, marginBottom: 2 }}>
