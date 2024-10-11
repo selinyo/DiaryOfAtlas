@@ -12,21 +12,44 @@ import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 export default function TravelDiaryCard({ destination }: { destination: Destination }) {
-  const { country, continent, title, author, date, img} = destination;
+  const { country, continent, title, author, date, img } = destination;
 
   const navigate = useNavigate();
 
   const handleReadMore = () => {
-    navigate("/DiaryPage", { state: { diary: destination } });
+    navigate('/DiaryPage', { state: { diary: destination } });
   };
 
   return (
-    <Card sx={{ bgcolor: 'secondary.dark',padding: 5,  justifyContent: "center", alignItems: "center", textAlign: "center", width: "20rem"}}>
-      <CardHeader height="50vh" sx={{display: "flex", flexDirection: "column"}}
+    <Card
+      sx={{
+        bgcolor: 'secondary.dark',
+        padding: 5,
+        justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
+        width: '20rem',
+        borderRadius: '10px', 
+        transition: 'transform 0.2s ease', 
+        '&:hover': {
+          transform: 'scale(1.1)', 
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)', 
+        },
+      }}
+    >
+      <CardHeader
+        height="50vh"
+        sx={{ display: 'flex', flexDirection: 'column' }}
         title={author.name}
         subheader={date}
       />
-      <CardMedia component="img" height="194vh" image={img} alt={title} sx={{margin: "0 auto", justifyContent: "center"}} />
+      <CardMedia
+        component="img"
+        height="194vh"
+        image={img}
+        alt={title}
+        sx={{ margin: '0 auto', justifyContent: 'center' }}
+      />
       <CardContent>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Diary Title: {title} <br />
@@ -34,14 +57,16 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
           Country: {country.name} {country.emoji} <br />
         </Typography>
       </CardContent>
-      <CardActions disableSpacing sx={{justifyContent: "center"}}>
+      <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
         <IconButton aria-label="add to favorites">
           <FavoriteIcon />
         </IconButton>
         <IconButton aria-label="share">
           <ShareIcon />
         </IconButton>
-        <Button onClick={handleReadMore} color={'inherit'} size="medium">Click to read more</Button>
+        <Button onClick={handleReadMore} color={'inherit'} size="medium">
+          Click to read more
+        </Button>
       </CardActions>
     </Card>
   );
