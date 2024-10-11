@@ -7,6 +7,8 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import CreatePage from './pages/CreatePage'
 import HomePage from './pages/HomePage.tsx';
+import FavoritePage from './pages/FavoritePage.tsx'
+import MyPage from './pages/MyPage.tsx'
 
 function App() {
   return (
@@ -16,9 +18,11 @@ function App() {
         <Route path="/ExplorePage" element={<ExplorePage />} />
         <Route path="/DiaryPage" element={<TravelDiaryInfo diary={useLocation().state?.diary} />} />
         <Route path="/Profile" element={<ChangeSettings />} />
-        <Route path="/Logout" element={<LoginPage />} />
+        <Route path="/LoginPage" element={<LoginPage />} />
         <Route path="/RegisterPage" element={<RegisterPage />} />
         <Route path="/CreatePage" element={<CreatePage />} />
+        <Route path="/FavoritePage" element={<FavoritePage />} />
+        <Route path="/MyPage" element={<MyPage/>} />
       </Routes>
   );
 }

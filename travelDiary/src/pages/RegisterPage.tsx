@@ -61,7 +61,7 @@ function RegisterPage () {
                     fullWidth
                 />
                 <Button id="loginOrRegister" type="submit">Register</Button>
-                <Button id="goBackBtn" onClick={() => navigate('/Logout')}>Go back</Button>
+                <Button id="goBackBtn" onClick={() => navigate('/LoginPage')}>Go back</Button>
                 {error && <p style={{ color: 'red' }}>{error}</p>}
             </Box>
             <Dialog open={openDialog} onClose={handleCloseDialog}>

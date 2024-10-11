@@ -23,11 +23,9 @@ const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
   { label: 'Your Page', path: '/MyPage', icon: PersonIcon },
-  { label: 'Favorite', path: '/', icon: FavoriteIcon }];
+  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }];
 
-const settings = [{ label:'Profile', path:'/Profile' }, {label: 'Login',path:'/Logout' }];
-
-
+const settings = [{ label:'Profile', path:'/Profile' }, {label: 'Login',path:'/LoginPage' }];
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
