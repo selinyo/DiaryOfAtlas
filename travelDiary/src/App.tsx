@@ -6,12 +6,13 @@ import ChangeSettings from './pages/ChangeSettings';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import CreatePage from './pages/CreatePage'
-//import HomePage from './pages/HomePage.tsx';
-// <Route path="/HomePage" element={<HomePage />} />
+import HomePage from './pages/HomePage.tsx';
+
 function App() {
   return (
       <Routes>
-        <Route path="/" element={<ExplorePage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/HomePage" element={<HomePage />} />
         <Route path="/ExplorePage" element={<ExplorePage />} />
         <Route path="/DiaryPage" element={<TravelDiaryInfo diary={useLocation().state?.diary} />} />
         <Route path="/Profile" element={<ChangeSettings />} />

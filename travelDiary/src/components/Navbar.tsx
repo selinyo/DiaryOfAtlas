@@ -39,13 +39,11 @@ function Navbar() {
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
   };
-  const handleModeSwitch = (event: React.MouseEvent<HTMLElement>) => {
+  const handleModeSwitch = () => {
       if(mode == 'light'){
         setMode('dark')
-        console.log(mode)
       }else{
         setMode('light')
-        console.log(mode)
       }
 
     }
@@ -57,7 +55,7 @@ function Navbar() {
 
   function handleCloseUserMenu() {
     setAnchorElUser(null);
-  };
+  }
 
   function handleMenuOptions(url: string){
     handleCloseUserMenu();
@@ -72,18 +70,14 @@ function Navbar() {
     <AppBar position='sticky'>
       <Container maxWidth={false} sx={{
         bgcolor: 'primary.dark',
-        color: 'text.primary'
+        color: 'text.primary',
+        overflow:'hidden',
       }}>
         <Toolbar disableGutters>
-          <PublicIcon sx={{
-            margin: '1vw',
-            display: { xs: 'none', md: 'flex' }, mr: 1
-          }} />
           <Typography
             variant='h6'
             noWrap
-            component='a'
-            href='HomePage'
+            onClick={()=> navigate('/')}
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
@@ -91,9 +85,13 @@ function Navbar() {
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
+              '&:hover': { color: 'secondary.light' },
               textDecoration: 'none'
             }}
           >
+            <PublicIcon sx={{
+              display: { xs: 'none', md: 'flex' }, mr: 1
+            }} />
             ATLAS
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
@@ -138,12 +136,11 @@ function Navbar() {
               )}
             </Menu>
           </Box>
-          <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+
           <Typography
             variant='h5'
             noWrap
-            component='a'
-            href='HomePage'
+            onClick={()=>navigate('/')}
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },
@@ -152,9 +149,11 @@ function Navbar() {
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
+              '&:hover': { color: 'red' },
               textDecoration: 'none'
             }}
           >
+            <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
             ATLAS
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
