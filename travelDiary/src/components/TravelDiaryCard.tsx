@@ -21,7 +21,7 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
   };
 
   return (
-    <Card sx={{ padding: 5,  justifyContent: "center", alignItems: "center", textAlign: "center", width: "20rem"}}>
+    <Card sx={{ bgcolor: 'secondary.dark',padding: 5,  justifyContent: "center", alignItems: "center", textAlign: "center", width: "20rem"}}>
       <CardHeader height="50vh" sx={{display: "flex", flexDirection: "column"}}
         title={author.name}
         subheader={date}
@@ -41,7 +41,7 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
         <IconButton aria-label="share">
           <ShareIcon />
         </IconButton>
-        <Button onClick={handleReadMore} color={'primary'} size="medium">Click to read more</Button>
+        <Button onClick={handleReadMore} color={'inherit'} size="medium">Click to read more</Button>
       </CardActions>
     </Card>
   );

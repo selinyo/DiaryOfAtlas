@@ -8,24 +8,30 @@ import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
-import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import PublicIcon from '@mui/icons-material/Public';
-import { useTheme } from '@mui/material/';
 import { useColorScheme } from '@mui/material';
 import ContrastIcon from '@mui/icons-material/Contrast';
+import PersonIcon from '@mui/icons-material/Person';
+import CreateIcon from '@mui/icons-material/Create';
+import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 
-const pages = ['Explore', 'My Page', 'Favorites'];
-const settings = ['Profile', 'Logout'];
+const pages = [
+  { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
+  { label: 'Create', path: '/CreatePage', icon: CreateIcon },
+  { label: 'Your Page', path: '/MyPage', icon: PersonIcon },
+  { label: 'Favorite', path: '/', icon: FavoriteIcon }];
+
+const settings = [{ label:'Profile', path:'/Profile' }, {label: 'Login',path:'/Logout' }];
 
 
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
-  const theme = useTheme().palette;
   const navigate = useNavigate();
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -42,11 +48,13 @@ function Navbar() {
         console.log(mode)
       }
 
-  }
+    }
+
+
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
-  
+
   function handleCloseUserMenu() {
     setAnchorElUser(null);
   };
@@ -61,20 +69,21 @@ function Navbar() {
     return null;
   }
   return (
-    <AppBar position="sticky"  >
+    <AppBar position='sticky'>
       <Container maxWidth={false} sx={{
         bgcolor: 'primary.dark',
-        color: 'text.primary',
+        color: 'text.primary'
       }}>
         <Toolbar disableGutters>
           <PublicIcon sx={{
             margin: '1vw',
-            display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+            display: { xs: 'none', md: 'flex' }, mr: 1
+          }} />
           <Typography
-            variant="h6"
+            variant='h6'
             noWrap
-            component="a"
-            href="#app-bar-with-responsive-menu"
+            component='a'
+            href='HomePage'
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
@@ -82,53 +91,59 @@ function Navbar() {
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
-              textDecoration: 'none',
+              textDecoration: 'none'
             }}
           >
             ATLAS
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
             <IconButton
-              size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
+              size='large'
+              aria-label='account of current user'
+              aria-controls='menu-appbar'
+              aria-haspopup='true'
               onClick={handleOpenNavMenu}
-              color="inherit"
+              color='inherit'
             >
               <MenuIcon />
             </IconButton>
             <Menu
-              id="menu-appbar"
+              id='menu-appbar'
               anchorEl={anchorElNav}
               anchorOrigin={{
                 vertical: 'bottom',
-                horizontal: 'left',
+                horizontal: 'left'
               }}
               keepMounted
               transformOrigin={{
                 vertical: 'top',
-                horizontal: 'left',
+                horizontal: 'left'
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
               sx={{ display: { xs: 'block', md: 'none' } }}
             >
-              {pages.map((page) => (
-                <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography sx={{
-
-                    textAlign: 'center' }}>{page}</Typography>
-                </MenuItem>
-              ))}
+              {pages.map((page) => {
+                  const Icon = page.icon;
+                  return (
+                    <MenuItem key={page.label} onClick={()=> navigate(page.path)}>
+                      <Icon sx={{
+                        margin: '1vw',}}/>
+                      <Typography  sx={{
+                        textAlign: 'center',
+                        padding: '1vw',
+                      }}>{page.label}</Typography>
+                    </MenuItem>);
+                }
+              )}
             </Menu>
           </Box>
           <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
           <Typography
-            variant="h5"
+            variant='h5'
             noWrap
-            component="a"
-            href="#app-bar-with-responsive-menu"
+            component='a'
+            href='HomePage'
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },
@@ -137,57 +152,64 @@ function Navbar() {
               fontWeight: 700,
               letterSpacing: '.3rem',
               color: 'inherit',
-              textDecoration: 'none',
+              textDecoration: 'none'
             }}
           >
             ATLAS
           </Typography>
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-            {pages.map((page) => (
+            {pages.map((page) => {
+              const Icon = page.icon;
+              return(
               <Button
-                key={page}
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, color: 'inherit', display: 'block' }}
-              >
-                {page}
-              </Button>
-            ))}
+              key={page.label}
+              onClick={()=>navigate(page.path)}
+              sx={{ my: 2, color: 'inherit', display: 'block' }}
+             >
+                <Icon/>
+             {page.label}
+
+            </Button>
+              )}
+            )}
           </Box>
           <Button id={mode} onClick={handleModeSwitch}>
-            <ContrastIcon/>
+            <ContrastIcon />
           </Button>
           <Box sx={{
             bgcolor: 'inherit',
-            flexGrow: 0 }}>
+            flexGrow: 0
+          }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{
                 bgcolor: 'inherit',
                 p: 0 }}>
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+                <h6>SETTINGS</h6>
               </IconButton>
             </Tooltip>
             <Menu
               sx={{
-                bgcolor:'inherit',
-                mt: '45px' }}
-              id="menu-appbar"
+                bgcolor: 'inherit',
+                mt: '45px'
+              }}
+              id='menu-appbar'
               anchorEl={anchorElUser}
               anchorOrigin={{
                 vertical: 'top',
-                horizontal: 'right',
+                horizontal: 'right'
               }}
               keepMounted
               transformOrigin={{
                 vertical: 'top',
-                horizontal: 'right',
+                horizontal: 'right'
               }}
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}
             >
               {settings.map((setting) => (
-                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting} onClick={() => handleMenuOptions("/"+setting)}>
+                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting.label} onClick={() => handleMenuOptions(setting.path)}>
                   <Typography sx={
-                    { textAlign: 'center' }}>{setting}</Typography>
+                    { textAlign: 'center' }}>{setting.label}</Typography>
                 </MenuItem>
               ))}
             </Menu>
@@ -197,4 +219,5 @@ function Navbar() {
     </AppBar>
   );
 }
+
 export default Navbar;
