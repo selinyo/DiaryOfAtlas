@@ -41,7 +41,7 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
         <IconButton aria-label="share">
           <ShareIcon />
         </IconButton>
-        <Button onClick={handleReadMore} size="medium">Click to read more</Button>
+        <Button onClick={handleReadMore} color={'text.primary'} size="medium">Click to read more</Button>
       </CardActions>
     </Card>
   );
