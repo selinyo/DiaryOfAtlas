@@ -11,15 +11,15 @@ import { Destination } from '../models/apischema';
 import { Button } from '@mui/material';
 
 export default function DiaryCard({ destination }: { destination: Destination }) {
-  const { country, continent, title, author, date } = destination;
+  const { country, continent, title, author, date, img } = destination;
 
   return (
-    <Card sx={{ padding: 5, margin: 5, justifyContent: "center", alignItems: "center", textAlign: "center"}}>
+    <Card sx={{ padding: 5,  justifyContent: "center", alignItems: "center", textAlign: "center", width: "20rem"}}>
       <CardHeader height="50vh" sx={{display: "flex", flexDirection: "column"}}
         title={author.name}
         subheader={date}
       />
-      <CardMedia component="img" height="194vh" image="" alt={title} sx={{justifyContent: "center"}} />
+      <CardMedia component="img" height="194vh" image={img} alt={title} sx={{margin: "0 auto", justifyContent: "center"}} />
       <CardContent>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Diary Title: {title} <br />

@@ -11,17 +11,16 @@ export default function ResponsiveGrid() {
         justifyContent: 'center',
         alignItems: 'center',
         minHeight: '100vh',
-        maxWidth: '100vw',
-        position: "absolute"
+        margin: '0 auto',
+        overflowY: 'auto',
+        padding: '20px',
       }}
     >
-        <Grid justifyContent="center" alignItems="center" container spacing={6} direction="row">
-          {diariesData.map((diary, index) => (
-            <Grid key={index} >
-              <DiaryCard destination={diary} />
-            </Grid>
-          ))}
-        </Grid>
+      <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
+        {diariesData.map((diary, index) => (
+            <DiaryCard destination={diary} />
+        ))}
+      </Grid>
     </Container>
   );
 }

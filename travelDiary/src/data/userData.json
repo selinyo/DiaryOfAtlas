@@ -5,6 +5,7 @@
       "name": "John Doe",
       "username": "johndoe123"
     },
+    "img": "https://mediaim.expedia.com/destination/1/812169e9f9280fb407e27725a022e4f5.jpg",
     "country": {
       "code": "AO",
       "name": "Angola",
@@ -35,6 +36,7 @@
       "name": "Jane Smith",
       "username": "janesmith99"
     },
+    "img": "https://www.travelandleisure.com/thmb/yTXraNrnwAhrDXxesOyo_9hGglE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/safari-truck-giraffes-micato-safaris-SAFARIGUIDETIPS0721-2549bb165aa34dc193cb8b6f3958654b.jpg",
     "country": {
       "code": "KE",
       "name": "Kenya",
@@ -69,6 +71,7 @@
       "name": "Alice Johnson",
       "username": "alicejohnson456"
     },
+    "img": "https://facts.net/wp-content/uploads/2023/06/38-facts-about-egypt-1688101892.jpeg",
     "country": {
       "code": "EG",
       "name": "Egypt",

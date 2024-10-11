@@ -6,7 +6,8 @@ function App() {
     <>
       <ExplorePage />
     </>
-  )
+
+  );
 }
 
-export default App
+export default App;
