@@ -28,16 +28,26 @@ export enum Code {
 }
 
 export interface Destination {
-  continent: Continent
-  country: Country
-  name: string
-  title: string
-  date: string
-  author: User
-  img: string
-  description: string
+  continent: Continent;
+  country: Country;
+  name: string;
+  title: string;
+  date: string;
+  author: User;
+  img: string;
+  description: string;
 }
-export interface User{
-    name: string
-    username: string
+export interface User {
+    name: string;
+    username: string;
+}
+
+export interface Comment {
+  userID: string;
+  commentID: string;
+  text: string;
+}
+
+export interface CommentProps {
+  onAddComment: (comment: string) => void;
 }
