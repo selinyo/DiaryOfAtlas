@@ -5,7 +5,6 @@ const diarySchema = new Schema(
     title: { type: String, required: true },
     continent: { type: String },
     country: { type: String },
-    userId: { type: Schema.Types.ObjectId, ref: 'Users' },
     username: { type: String },
     img: { type: String },
     description: { type: String },

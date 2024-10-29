@@ -18,7 +18,6 @@ export const ADD_DIARY = gql`
     $username: String!
     $img: String!
     $description: String!
-    $userId: ID
   ) {
     addDiary(
       title: $title
@@ -27,7 +26,6 @@ export const ADD_DIARY = gql`
       username: $username
       img: $img
       description: $description
-      userId: $userId
     ) {
       _id
       continent
@@ -35,7 +33,6 @@ export const ADD_DIARY = gql`
       description
       img
       title
-      userId
       username
     }
   }

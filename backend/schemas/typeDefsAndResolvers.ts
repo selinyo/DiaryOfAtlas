@@ -14,7 +14,6 @@ const typeDefs = gql`
     title: String!
     continent: String
     country: String
-    userId: ID
     username: String
     img: String
     description: String
@@ -30,7 +29,6 @@ const typeDefs = gql`
       title: String!
       continent: String
       country: String
-      userId: ID
       username: String
       img: String!
       description: String
@@ -55,7 +53,6 @@ const resolvers = {
           title: args.title,
           country: args.country,
           continent: args.continent,
-          userId: args.userId,
           username: args.username,
           img: args.img,
           description: args.description,

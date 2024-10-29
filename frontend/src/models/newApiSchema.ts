@@ -6,7 +6,6 @@ export interface Diary {
   username: User;
   img: string;
   description: string;
-  countryId: Country['_id'];
   country: String;
   continent: String;
 }
@@ -25,4 +24,9 @@ export interface User {
     name: string
     password: string
     Diaries: [Diary]
+}
+
+export interface SelectedCountry {
+  Country: string;
+  Continent: string;
 }
