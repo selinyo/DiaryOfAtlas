@@ -17,13 +17,33 @@ import {
   SelectChangeEvent,
 } from '@mui/material';
 import React from 'react';
-import Countries from '../data/data.json';
+import { ADD_DIARY, GET_COUNTRIES } from '../api/apolloQueries';
+import { useMutation, useQuery } from '@apollo/client';
+import { Diary, Country } from '../models/newApiSchema';
 
 function CreatePage() {
-  const [error, setError] = useState('');
+  const [err, setError] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
+  const [selectedCountryName, setSelectedCountryName] = useState<string>('');
+  const [selectedDiaryData, setSelectedCountryData] = useState<Diary | null>(null);
+
+
   const navigate = useNavigate();
-  const [countryName, setCountryName] = useState<string[]>([]);
+
+  const [title, setTitle] = useState<string>();
+  const [continent, setContinent] = useState<string>();
+  const [country, setCountry] = useState<string>();
+  const [username, setUsername] = useState<string>();
+  const [img, setImg] = useState<string>();
+  const [description, setDescription] = useState<string>();
+
+  const [addDiary] = useMutation(ADD_DIARY);
+
+  const { loading, error, data } = useQuery(GET_COUNTRIES);
+
+  if (loading) return <p>Loading...</p>;
+
+  if (error) return <p>Error: {error.message}</p>;
 
   const ITEM_HEIGHT = 48;
   const ITEM_PADDING_TOP = 8;
@@ -36,34 +56,33 @@ function CreatePage() {
     },
   };
 
-  const handleChange = (event: SelectChangeEvent<typeof countryName>) => {
-    const {
-      target: { value },
-    } = event;
-    setCountryName(typeof value === 'string' ? value.split(',') : value);
-  };
-
-  const handleCloseDialog = () => {
-    setOpenDialog(false);
-    navigate('/ExplorePage');
+  const handleChange = (event: SelectChangeEvent<string>) => {
+    const selectedName = event.target.value;
+    setSelectedCountryName(selectedName);
+    const selectedCountry = data.getCountries.find((country: { Country: string; }) => country.Country === selectedName) || null;
+    setSelectedCountryData(selectedCountry);
   };
 
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const username = formData.get('Title') as string;
-    const url = formData.get('Img-url') as string;
-    const description = formData.get('Description') as string;
-    const countries = formData.get('Countries') as string;
-
-    if (!username || !url || !description || !countries) {
+    if (!title) {
       setError('All fields are required!');
       return;
     }
 
     try {
+      await addDiary({
+        variables: {
+          title,
+          continent,
+          country,
+          username,
+          img,
+          description,
+        },
+      });
+      console.log('Diary added:', data.addDiary);
       await new Promise((resolve) => setTimeout(resolve, 300));
       setOpenDialog(true);
     } catch (error) {
@@ -71,6 +90,12 @@ function CreatePage() {
     }
   };
 
+  const handleCloseDialog = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setOpenDialog(false);
+
+    navigate('/ExplorePage');
+  };
   return (
     <>
       <Box
@@ -78,28 +103,44 @@ function CreatePage() {
         onSubmit={handleCreateDiary}
         sx={{ textAlign: 'center', padding: 10, bgcolor: 'background.default', color: 'text.primary', height: '100vh' }}
       >
-        <h2 color='text.primary'>Make a new Diary | NOTE: This is an example without functionality!</h2>
-        <TextField label="Title" variant="outlined" name="Title" type="text" fullWidth sx={{ marginBottom: 2 }} />
-        <TextField label="Img-url" variant="outlined" name="Img-url" fullWidth sx={{ marginBottom: 2 }} />
-        <FormControl sx={{ m: 1, width: 300, marginBottom: 2 }}>
+        <h2 color="text.primary">Make a new Diary | NOTE: This is an example without functionality!</h2>
+        <TextField
+          label="Title"
+          variant="outlined"
+          name="Title"
+          type="text"
+          fullWidth
+          sx={{ marginBottom: 2 }}
+          onChange={(e) => {
+            setTitle(e.target.value);
+          }}
+        />
+        <TextField
+          label="Img-url"
+          variant="outlined"
+          name="Img-url"
+          fullWidth
+          sx={{ marginBottom: 2 }}
+          onChange={(e) => {
+            setImg(e.target.value);
+          }}
+        />
+        <FormControl sx={{ m: 1, width: 300, marginBottom: 2 }} >
           <InputLabel id="Countries">Choose a country</InputLabel>
           <Select
-            label="Conutries"
-            name="Countries"
-            multiple
-            value={countryName}
-            onChange={handleChange}
-            input={<OutlinedInput label="Name" />}
-            MenuProps={MenuProps}
-          >
-            {Countries.continents.flatMap((continent) =>
-              continent.countries.map((country) => (
-                <MenuItem key={country.code} value={country.name}>
-                  {country.name}
-                </MenuItem>
-              )),
-            )}
-          </Select>
+          label="Countries"
+          name="Countries"
+          value={selectedCountryName}
+          onChange={handleChange}
+          input={<OutlinedInput label="Name" />}
+          MenuProps={MenuProps}
+        >
+          {data.getCountries.map((Country: any) => (
+            <MenuItem key={Country._id} value={Country.Country}>
+              {Country.Country}
+            </MenuItem>
+          ))}
+        </Select>
         </FormControl>
         <TextField
           label="Description"
@@ -109,6 +150,9 @@ function CreatePage() {
           multiline
           fullWidth
           sx={{ marginBottom: 2 }}
+          onChange={(e) => {
+            setDescription(e.target.value);
+          }}
         />
         <Button
           type="submit"
@@ -116,7 +160,7 @@ function CreatePage() {
         >
           Create diary
         </Button>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {err && <p style={{ color: 'red' }}>{err}</p>}
       </Box>
       <Dialog open={openDialog} onClose={handleCloseDialog}>
         <DialogTitle>Success</DialogTitle>
@@ -124,7 +168,7 @@ function CreatePage() {
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCloseDialog} color="primary">
+          <Button color="primary" onClick={() => navigate('/ExplorePage')}>
             OK
           </Button>
         </DialogActions>
