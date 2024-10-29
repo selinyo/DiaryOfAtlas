@@ -34,7 +34,6 @@ export const ADD_DIARY = gql`
     $username: String!
     $img: String!
     $description: String!
-    $userId: ID
   ) {
     addDiary(
       title: $title

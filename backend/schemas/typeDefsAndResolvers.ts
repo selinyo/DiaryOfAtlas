@@ -55,7 +55,6 @@ const resolvers = {
           title: args.title,
           country: args.country,
           continent: args.continent,
-          userId: args.userId,
           username: args.username,
           img: args.img,
           description: args.description,
