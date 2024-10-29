@@ -14,7 +14,6 @@ import MenuItem from '@mui/material/MenuItem';
 import PublicIcon from '@mui/icons-material/Public';
 import { useColorScheme } from '@mui/material';
 import ContrastIcon from '@mui/icons-material/Contrast';
-import PersonIcon from '@mui/icons-material/Person';
 import CreateIcon from '@mui/icons-material/Create';
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
@@ -22,10 +21,8 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
-  { label: 'Your Page', path: '/MyPage', icon: PersonIcon },
   { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }];
 
-const settings = [{ label:'Profile', path:'/Profile' }, {label: 'Login',path:'/LoginPage' }];
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
@@ -177,13 +174,6 @@ function Navbar() {
             bgcolor: 'inherit',
             flexGrow: 0
           }}>
-            <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{
-                bgcolor: 'inherit',
-                p: 0 }}>
-                <h6>SETTINGS</h6>
-              </IconButton>
-            </Tooltip>
             <Menu
               sx={{
                 bgcolor: 'inherit',
@@ -203,12 +193,6 @@ function Navbar() {
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}
             >
-              {settings.map((setting) => (
-                <MenuItem sx={{  bgcolor: 'primary.dark'}} key={setting.label} onClick={() => handleMenuOptions(setting.path)}>
-                  <Typography sx={
-                    { textAlign: 'center' }}>{setting.label}</Typography>
-                </MenuItem>
-              ))}
             </Menu>
           </Box>
         </Toolbar>
