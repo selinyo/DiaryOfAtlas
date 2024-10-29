@@ -1,9 +1,33 @@
 import Grid from '@mui/material/Grid2';
 import DiaryCard from '../components/TravelDiaryCard';
-import diariesData from '../data/userData.json';
 import { Container, Typography } from '@mui/material';
+import { GET_DIARIES } from '../api/apolloQueries.ts';
+import { useQuery } from '@apollo/client';
+import React, { useState } from 'react';
+import { Diary } from "../models/apischema.ts";
 
 export default function ExplorePage() {
+
+  const [cursor, setCursor] = useState<string | null>(null);
+
+ const { loading, error, data } = useQuery(GET_DIARIES);
+ /* const { loading, error, fetchMore } = useQuery(GET_DIARIES, {
+    variables: {
+      first: 4,
+      after: cursor,
+      filterBySize: filterBySize || undefined,
+    },
+    fetchPolicy: 'network-only',
+  });
+  const handleLoadMore = () => {
+
+  }
+*/
+  if (loading) return <p>Loading...</p>;
+
+  if (error) return <p>Error: {error.message}</p>;
+
+
   return (
     <Container
       maxWidth={false}
@@ -23,8 +47,8 @@ export default function ExplorePage() {
         Explore diaries written by different users:{' '}
       </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
-        {diariesData.map((diary) => (
-          <DiaryCard destination={diary} />
+        {data.getDiaries.map((Diary: Diary) => (
+          <DiaryCard destination={Diary} />
         ))}
       </Grid>
     </Container>

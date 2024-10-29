@@ -10,6 +10,22 @@ export const GET_COUNTRIES = gql`
   }
 `;
 
+export const GET_DIARIES = gql`
+    query GetDiaries {
+        getDiaries {
+            _id
+            title
+            continent
+            country
+            username
+            img
+            description
+            createdAt
+            updatedAt
+        }
+    }
+`;
+
 export const ADD_DIARY = gql`
   mutation AddDiary(
     $title: String!
@@ -27,7 +43,6 @@ export const ADD_DIARY = gql`
       username: $username
       img: $img
       description: $description
-      userId: $userId
     ) {
       _id
       continent
@@ -35,7 +50,6 @@ export const ADD_DIARY = gql`
       description
       img
       title
-      userId
       username
     }
   }

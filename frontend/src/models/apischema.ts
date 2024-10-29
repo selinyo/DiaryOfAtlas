@@ -1,44 +1,31 @@
-interface Continent {
-    code: string;
-    name: string;
-  }
-  
-  export interface Country {
-    code: string;
-    name: string;
-    capital: string;
-    currency: string;
-    languages: Language[];
-    continent: Continent;
-    emoji: string;
-  }
-  
-  interface Language {
-    name: string;
-    native: string;
-  }
-  export enum Code {
-    AF = "AF",
-    An = "AN",
-    As = "AS",
-    Eu = "EU",
-    Na = "NA",
-    Oc = "OC",
-    Sa = "SA",
-  }
-  
-  export interface Destination {
-    continent: Continent
-    country: Country
+import { ObjectId } from "mongodb";
+
+export interface Diary {
+  _id: ObjectId;
+  title: string;
+  continent: string,
+  country: string,
+  username: string | null;
+  img: string | null;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+
+}
+
+export interface Country {
+  _id: ObjectId;
+  Continent: string;
+  Country: string;
+  Image: string;
+  Diaries: [Diary];
+}
+
+export interface User {
+    _id: ObjectId
+    username: string
     name: string
-    title: string
-    date: string
-    author: User
-    img: string
-    description: string
-  }
-  export interface User{
-      name: string
-      username: string
-  }
-  
+    email: string,
+    password: string
+    Diaries: [Diary]
+}

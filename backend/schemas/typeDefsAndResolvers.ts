@@ -11,13 +11,14 @@ const typeDefs = gql`
 
   type Diary {
     _id: ID
-    title: String!
+    title: String
     continent: String
     country: String
-    userId: ID
     username: String
     img: String
     description: String
+    createdAt: String
+    updatedAt: String
   }
 
   type Query {
@@ -30,7 +31,6 @@ const typeDefs = gql`
       title: String!
       continent: String
       country: String
-      userId: ID
       username: String
       img: String!
       description: String
