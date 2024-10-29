@@ -5,7 +5,8 @@ import { Container, Typography } from '@mui/material';
 
 export default function ExplorePage() {
   return (
-    <Container maxWidth={false}
+    <Container
+      maxWidth={false}
       sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -18,10 +19,12 @@ export default function ExplorePage() {
         bgcolor: 'background.default',
       }}
     >
-      <Typography variant="h4" sx={{marginBottom: 5, color:"text.primary"}}>Explore diaries written by different users: </Typography>
+      <Typography variant="h4" sx={{ marginBottom: 5, color: 'text.primary' }}>
+        Explore diaries written by different users:{' '}
+      </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {diariesData.map((diary) => (
-            <DiaryCard destination={diary} />
+          <DiaryCard destination={diary} />
         ))}
       </Grid>
     </Container>
