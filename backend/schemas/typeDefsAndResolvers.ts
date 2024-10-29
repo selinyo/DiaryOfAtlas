@@ -9,7 +9,7 @@ const typeDefs = gql`
   }
 
   type Query {
-    getCountries: [Country]
+    getCountries: [Country],
   }
 `;
 
@@ -18,7 +18,7 @@ const resolvers = {
     getCountries: async () => {
       return await CountryModel.find();
     },
-  }
+  },
 };
 
 export { typeDefs, resolvers };
