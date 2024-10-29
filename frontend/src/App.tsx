@@ -1,0 +1,23 @@
+import './App.css';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import ExplorePage from './pages/ExplorePage.tsx';
+import TravelDiaryInfo from './components/TravelDiaryInfo.tsx';
+import CreatePage from './pages/CreatePage.tsx';
+import HomePage from './pages/HomePage.tsx';
+import FavoritePage from './pages/FavoritePage.tsx';
+
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/HomePage" element={<HomePage />} />
+      <Route path="/ExplorePage" element={<ExplorePage />} />
+      <Route path="/DiaryPage" element={<TravelDiaryInfo diary={useLocation().state?.diary} />} />
+      <Route path="/CreatePage" element={<CreatePage />} />
+      <Route path="/FavoritePage" element={<FavoritePage />} />
+    </Routes>
+  );
+}
+
+export default App;
