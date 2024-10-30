@@ -1,6 +1,8 @@
 import { gql } from 'graphql-tag';
 import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
+import { Types } from 'mongoose';
+import { ObjectId } from 'mongodb';
 
 const typeDefs = gql`
   type Country {
@@ -11,17 +13,35 @@ const typeDefs = gql`
 
   type Diary {
     _id: ID
-    title: String!
+    title: String
     continent: String
     country: String
     username: String
     img: String
     description: String
+    createdAt: String
+    updatedAt: String
   }
-
+  ##type DiaryConnection {
+  #    edges: [DiaryEdge!]!
+  #    pageInfo: PageInfo!
+  #    totalCount: Int!
+  #}
+  #type DiaryEdge {
+  #    cursor: String!
+  #    node: Diary!
+  #}
+  #type PageInfo {
+  #    hasNextPage: Boolean!
+  #    hasPreviousPage: Boolean!
+  #    startCursor: String
+  #    endCursor: String
+  #}
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
+    getDiariesCursor(limit: Int, offset: Int): [Diary]
+
   }
 
   type Mutation {
@@ -41,9 +61,12 @@ const resolvers = {
     getCountries: async () => {
       return await CountryModel.find();
     },
+    getDiariesCursor: async (_, { limit = 10, offset = 0 }) => {
+      return await DiaryModel.find().skip(offset).limit(limit);
+      },
     getDiaries: async () => {
       return await DiaryModel.find();
-    },
+    }
   },
 
   Mutation: {

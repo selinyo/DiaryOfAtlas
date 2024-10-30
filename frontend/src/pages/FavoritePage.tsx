@@ -1,6 +1,4 @@
 import Grid from '@mui/material/Grid2';
-import DiaryCard from '../components/TravelDiaryCard';
-import diariesData from '../data/userData.json';
 import { Container, Typography } from '@mui/material';
 
 export default function ExplorePage() {
@@ -21,8 +19,7 @@ export default function ExplorePage() {
       <Typography variant="h4" sx={{marginBottom: 5, color:"text.primary"}}>Here would all your favorites be, in a nicely ordered formation :D </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {<>
-          <DiaryCard destination={diariesData[2]} />
-          <DiaryCard destination={diariesData[1]} />
+
         </>
         }
       </Grid>

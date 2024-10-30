@@ -1,11 +1,8 @@
 import { Box, Container, Typography } from '@mui/material';
-import { Destination } from '../models/apischema';
+import { Diary } from '../models/ApiSchema.ts';
 
-interface TravelDiaryInfo {
-  diary: Destination;
-}
 
-export default function TravelDiaryInfo({ diary }: TravelDiaryInfo) {
+export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
   return (
     <Container maxWidth={false} disableGutters
     sx={{
@@ -30,10 +27,10 @@ export default function TravelDiaryInfo({ diary }: TravelDiaryInfo) {
           {diary.title}
         </Typography>
         <Typography variant="h5" sx={{ marginY: 1 }}>
-          Written by: {diary.author.name}
+          Written by: {diary.username}
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
-          Time diary was written: {diary.date}
+          Time diary was written:
         </Typography>
         <Typography variant="body2" sx={{ textAlign: 'justify', marginTop: 2 }}>
           {diary.description}
