@@ -5,12 +5,10 @@ export interface Diary {
   title: string;
   continent: string,
   country: string,
+  userId: string | null,
   username: string | null;
   img: string | null;
   description: string;
-  createdAt: string;
-  updatedAt: string;
-
 }
 
 export interface Country {
@@ -22,10 +20,10 @@ export interface Country {
 }
 
 export interface User {
-    _id: ObjectId
-    username: string
-    name: string
-    email: string,
-    password: string
-    Diaries: [Diary]
+  _id: ObjectId
+  username: string
+  name: string
+  email: string,
+  password: string
+  Diaries: [Diary]
 }

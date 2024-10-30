@@ -14,6 +14,6 @@ const diarySchema = new Schema(
   { timestamps: true }
 );
 
-const Diary = model('Diary', diarySchema, 'Diaries');
+const DiaryModel = model('Diary', diarySchema, 'Diaries');
 
-export default Diary;
+export default DiaryModel;
