@@ -11,7 +11,7 @@ const startServer = async () => {
 
   try {
     await mongoose.connect(
-      'mongodb://admin:gogogaga@it2810-30.idi.ntnu.no:27017/admin?directConnection=true&serverSelectionTimeoutMS=2000&authSource=admin&appName=mongosh+2.3.2',
+      'mongodb://admin:gogogaga@it2810-30.idi.ntnu.no:27017/atlas?directConnection=true&serverSelectionTimeoutMS=2000&authSource=admin&appName=mongosh+2.3.2',
     );
     console.log('Connected to MongoDB');
   } catch (error) {

@@ -49,3 +49,4 @@ interface Continent {
   export interface CommentSectionProps {
     onAddComment: (comment: string) => void;
   }
+  
