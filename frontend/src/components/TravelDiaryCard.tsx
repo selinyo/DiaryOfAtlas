@@ -46,7 +46,7 @@ export default function TravelDiaryCard({ destination }: { destination: Diary })
       <CardMedia
         component="img"
         height="194vh"
-        image={img}
+        image={img!}
         alt={title}
         sx={{ margin: '0 auto', justifyContent: 'center' }}
       />
