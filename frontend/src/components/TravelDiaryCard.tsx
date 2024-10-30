@@ -7,12 +7,13 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ShareIcon from '@mui/icons-material/Share';
-import { Destination } from '../models/apischema';
+import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { ObjectId } from 'mongodb';
 
-export default function TravelDiaryCard({ destination }: { destination: Destination }) {
-  const { country, continent, title, author, date, img } = destination;
+export default function TravelDiaryCard({ destination }: { destination: Diary }) {
+  const { _id, country, continent, title, img, username, description } = destination;
 
   const navigate = useNavigate();
 
@@ -40,9 +41,8 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
       <CardHeader
         height="50vh"
         sx={{ display: 'flex', flexDirection: 'column' }}
-        title={author.name}
-        subheader={date}
-      />
+        title={username}
+     />
       <CardMedia
         component="img"
         height="194vh"
@@ -53,8 +53,8 @@ export default function TravelDiaryCard({ destination }: { destination: Destinat
       <CardContent>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Diary Title: {title} <br />
-          Continent: {continent.name} <br />
-          Country: {country.name} {country.emoji} <br />
+          Continent: {continent} <br />
+          Country: {country} <br />
         </Typography>
       </CardContent>
       <CardActions disableSpacing sx={{ justifyContent: 'center' }}>

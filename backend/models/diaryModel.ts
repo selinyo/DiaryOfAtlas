@@ -17,11 +17,13 @@ const diarySchema = new Schema(
     username: { type: String },
     img: { type: String },
     description: { type: String },
-    comments: [commentSchema]
+    comments: [commentSchema],
+    createdAt: {type: Date},
+    updatedAt: {type: Date}
   },
   { timestamps: true }
 );
 
-const Diary = model('Diary', diarySchema, 'Diaries');
+const DiaryModel = model('Diary', diarySchema, 'Diaries');
 
-export default Diary;
+export default DiaryModel;

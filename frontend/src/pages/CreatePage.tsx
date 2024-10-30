@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { ADD_DIARY, GET_COUNTRIES } from '../api/apolloQueries';
 import { useMutation, useQuery } from '@apollo/client';
-import { Country } from '../models/newApiSchema';
+import { Country } from '../models/ApiSchema';
 
 function CreatePage() {
   const [error, setError] = useState('');

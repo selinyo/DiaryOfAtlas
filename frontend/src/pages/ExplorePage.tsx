@@ -1,12 +1,58 @@
 import Grid from '@mui/material/Grid2';
 import DiaryCard from '../components/TravelDiaryCard';
-import diariesData from '../data/userData.json';
-import { Container, Typography } from '@mui/material';
+import { CircularProgress, Container, Typography } from '@mui/material';
+import { GET_DIARIES_CURSOR } from '../api/apolloQueries.ts';
+import { useQuery } from '@apollo/client';
+import React, { useEffect, useRef, useState } from 'react';
+import { Diary } from '../models/ApiSchema.ts';
 
 export default function ExplorePage() {
+  const [offset, setOffset] = useState(0);
+  const [diaries, setDiaries] = useState<Diary[]>([]);
+  const lastItemRef = useRef<HTMLDivElement | null>(null);
+
+  const { loading, error, data } = useQuery(GET_DIARIES_CURSOR, {
+    variables: { limit: 5, offset },
+    skip: offset < 0
+  });
+
+  useEffect(() => {
+    if (data?.getDiariesCursor) {
+      setDiaries(prevDiaries => [...prevDiaries, ...data.getDiariesCursor]);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (loading || error) return;
+
+    const observerInstance = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && data?.getDiariesCursor.length > 0) {
+          setOffset(prev => prev + 5); // Load more data
+        }
+      });
+    });
+    const currentRef = lastItemRef.current;
+
+    if (currentRef) {
+      observerInstance.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observerInstance.unobserve(currentRef);
+      }
+    };
+  }, [loading, error, data]);
+
+
+  if (loading && diaries.length === 0) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
   return (
     <Container
       maxWidth={false}
+      className={"scrollArea"}
       sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -20,13 +66,19 @@ export default function ExplorePage() {
       }}
     >
       <Typography variant="h4" sx={{ marginBottom: 5, color: 'text.primary' }}>
-        Explore diaries written by different users:{' '}
+        Explore diaries written by different users:
       </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
-        {diariesData.map((diary) => (
-          <DiaryCard destination={diary} />
-        ))}
+        {diaries.length > 0 ? (
+          diaries.map((diary: Diary) => (
+            <DiaryCard destination={diary} />
+          ))
+        ) : (
+          <Typography>No diaries available.</Typography>
+        )}
       </Grid>
+      {loading && <CircularProgress sx={{ margin: "10px" }} />}
+      <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />
     </Container>
   );
 }
