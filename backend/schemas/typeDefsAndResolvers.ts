@@ -63,6 +63,7 @@ const resolvers = {
     },
     getDiariesCursor: async (_, { limit = 10, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
+
       },
     getDiaries: async () => {
       return await DiaryModel.find();

@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { ADD_DIARY, GET_COUNTRIES } from '../api/apolloQueries';
 import { useMutation, useQuery } from '@apollo/client';
-import { Country } from '../models/newApiSchema';
+import { Country } from '../models/ApiSchema';
 
 function CreatePage() {
   const [error, setError] = useState('');
@@ -73,7 +73,7 @@ function CreatePage() {
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    navigate('/ExplorePage');
+    navigate('/ExplorePage')
   };
 
   return (
@@ -115,7 +115,7 @@ function CreatePage() {
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCloseDialog}>OK</Button>
+          <Button onClick={() => navigate('/ExplorePage')}>OK</Button>
         </DialogActions>
       </Dialog>
     </>
