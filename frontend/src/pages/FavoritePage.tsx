@@ -1,27 +1,56 @@
 import Grid from '@mui/material/Grid2';
+import DiaryCard from '../components/TravelDiaryCard';
 import { Container, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { Diary } from '../models/ApiSchema.ts';
 
 export default function ExplorePage() {
-  return (
-    <Container maxWidth={false}
-               sx={{
-                 display: 'flex',
-                 flexDirection: 'column',
-                 justifyContent: 'center',
-                 alignItems: 'center',
-                 minHeight: '100vh',
-                 margin: '0 auto',
-                 overflowY: 'auto',
-                 padding: '20px',
-                 bgcolor: 'background.default',
-               }}
-    >
-      <Typography variant="h4" sx={{marginBottom: 5, color:"text.primary"}}>Here would all your favorites be, in a nicely ordered formation :D </Typography>
-      <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
-        {<>
+  const [favorites, setFavorites] = useState<Diary[]>([]);
 
-        </>
-        }
+  function fetchFavoriteRecipes() {
+    let arr: Diary[] = [];
+
+    try {
+      const storedFavorites = localStorage.getItem('favoriteDiaries');
+      if (storedFavorites) {
+        arr = JSON.parse(storedFavorites); 
+      }
+    } catch (e) {
+      console.error('Error parsing favorites from localStorage', e);
+    }
+
+    setFavorites(arr);
+  }
+
+  useEffect(() => {
+    fetchFavoriteRecipes();
+  }, []);
+
+  return (
+    <Container
+      maxWidth={false}
+      className={'scrollArea'}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '100vh',
+        margin: '0 auto',
+        overflowY: 'auto',
+        padding: '20px',
+        bgcolor: 'background.default',
+      }}
+    >
+      <Typography variant="h4" sx={{ marginBottom: 5, color: 'text.primary' }}>
+        These are your favorites:
+      </Typography>
+      <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
+        {favorites.length > 0 ? (
+          favorites.map((diary: Diary) => <DiaryCard key={diary.id} destination={diary} onFavoriteChanged={fetchFavoriteRecipes} />)
+        ) : (
+          <Typography>No diaries available.</Typography>
+        )}
       </Grid>
     </Container>
   );
