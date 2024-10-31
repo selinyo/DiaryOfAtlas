@@ -6,6 +6,7 @@ import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+//@ts-ignore
 import ShareIcon from '@mui/icons-material/Share';
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
