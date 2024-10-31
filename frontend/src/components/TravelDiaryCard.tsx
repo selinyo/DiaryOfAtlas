@@ -3,17 +3,17 @@ import CardHeader from '@mui/material/CardHeader';
 import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import FavoriteIcon from '@mui/icons-material/Favorite';
 //@ts-ignore
 import ShareIcon from '@mui/icons-material/Share';
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import FavoriteButton from './Buttons/FavoriteButton.tsx';
 
-export default function TravelDiaryCard({ destination }: { destination: Diary }) {
-  const { country, continent, title, img, username} = destination;
+export default function TravelDiaryCard(
+  {destination, onFavoriteChanged}: {destination: Diary; onFavoriteChanged?: () => void;}) {
+  const { country, continent, title, img, username } = destination;
   const imageUrl = img as string;
 
   const navigate = useNavigate();
@@ -31,19 +31,15 @@ export default function TravelDiaryCard({ destination }: { destination: Diary })
         alignItems: 'center',
         textAlign: 'center',
         width: '20rem',
-        borderRadius: '10px', 
-        transition: 'transform 0.2s ease', 
+        borderRadius: '10px',
+        transition: 'transform 0.2s ease',
         '&:hover': {
-          transform: 'scale(1.1)', 
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)', 
+          transform: 'scale(1.1)',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
         },
       }}
     >
-      <CardHeader
-        height="50vh"
-        sx={{ display: 'flex', flexDirection: 'column' }}
-        title={username}
-     />
+      <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={username} />
       <CardMedia
         component="img"
         height="194vh"
@@ -59,12 +55,7 @@ export default function TravelDiaryCard({ destination }: { destination: Diary })
         </Typography>
       </CardContent>
       <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-        <IconButton aria-label="add to favorites">
-          <FavoriteIcon />
-        </IconButton>
-        <IconButton aria-label="share">
-          <ShareIcon />
-        </IconButton>
+        <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
         <Button onClick={handleReadMore} color={'inherit'} size="medium">
           Click to read more
         </Button>
@@ -72,3 +63,4 @@ export default function TravelDiaryCard({ destination }: { destination: Diary })
     </Card>
   );
 }
+
