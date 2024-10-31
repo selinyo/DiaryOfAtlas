@@ -2,11 +2,10 @@ import { Types, model, Schema } from 'mongoose';
 
 const commentSchema = new Schema(
   {
-    commentID: { type: Types.ObjectId, default: new Types.ObjectId() }, // Unique ID for each comment
-    name: { type: String, required: true }, // Name of the commenter
-    text: { type: String, required: true }, // Comment text
+    userName: { type: String, required: true },
+    text: { type: String, required: true },
   },
-  { timestamps: true } // Adds createdAt and updatedAt fields
+  { timestamps: true }
 );
 
 const diarySchema = new Schema(

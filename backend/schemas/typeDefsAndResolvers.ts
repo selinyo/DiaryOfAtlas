@@ -13,7 +13,7 @@ const typeDefs = gql`
 
   type Comment {
     _id: ID
-    name: String!
+    userName: String!
     text: String!
   }
 
@@ -25,6 +25,7 @@ const typeDefs = gql`
     username: String
     img: String
     description: String
+    comments: [Comment]
     createdAt: String
     updatedAt: String
   }
@@ -64,7 +65,7 @@ const typeDefs = gql`
 
     addComment(
       diaryID: ID!
-      name: String!
+      userName: String!
       text: String!
     ): Diary
 
@@ -117,12 +118,12 @@ const resolvers = {
       }
     },
 
-    addComment: async (_, {diaryID, name, text}) => {
-        const comment = {name, text};
+    addComment: async (_, {diaryID, userName, text}) => {
+        const comment = {userName, text};
         return await DiaryModel.findByIdAndUpdate(
           diaryID,
           { $push: {comments: comment}},
-          { new: true, runValidators: true}
+          {new: true, runValidators: true}
         );
     },
 
