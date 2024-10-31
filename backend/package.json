@@ -4,17 +4,17 @@
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "tsx watch server.ts",
-    "build": "tsc -b && vite build",
+    "dev": "ts-node server.ts",
+    "build": "tsc",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "pm2 start server.ts --watch -f"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@apollo/server": "^4.11.0",
+    "@apollo/server": "^4.11.2",
     "@graphql-tools/load-files": "^7.0.0",
     "@graphql-tools/merge": "^9.0.8",
     "@graphql-tools/schema": "^10.0.7",
@@ -23,11 +23,16 @@
     "apollo-server-express": "^3.13.0",
     "backend": "file:",
     "config": "^3.3.12",
+    "cors": "^2.8.5",
     "express": "^4.21.1",
     "graphql": "^16.9.0",
     "graphql-tools": "^9.0.2",
-    "mongoose": "^8.7.2",
-    "tsx": "^4.19.1",
+    "mongoose": "^8.7.3",
     "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "pm2": "^5.4.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2"
   }
 }

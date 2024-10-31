@@ -73,7 +73,7 @@ function CreatePage() {
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    navigate('/ExplorePage');
+    navigate('/ExplorePage')
   };
 
   return (
@@ -115,7 +115,7 @@ function CreatePage() {
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCloseDialog}>OK</Button>
+          <Button onClick={() => navigate('/ExplorePage')}>OK</Button>
         </DialogActions>
       </Dialog>
     </>

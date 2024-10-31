@@ -6,14 +6,15 @@ import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+//@ts-ignore
 import ShareIcon from '@mui/icons-material/Share';
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { ObjectId } from 'mongodb';
 
 export default function TravelDiaryCard({ destination }: { destination: Diary }) {
-  const { _id, country, continent, title, img, username, description } = destination;
+  const { country, continent, title, img, username} = destination;
+  const imageUrl = img as string;
 
   const navigate = useNavigate();
 
@@ -46,7 +47,7 @@ export default function TravelDiaryCard({ destination }: { destination: Diary })
       <CardMedia
         component="img"
         height="194vh"
-        image={img!}
+        image={imageUrl}
         alt={title}
         sx={{ margin: '0 auto', justifyContent: 'center' }}
       />

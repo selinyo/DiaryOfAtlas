@@ -4,7 +4,7 @@ import App from './App.tsx';
 import './index.css';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './hooks/ThemeProvider.ts';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 import Navbar from './components/Navbar.tsx';
 import { ApolloProvider, ApolloClient, InMemoryCache } from '@apollo/client';
 
@@ -14,7 +14,7 @@ const client = new ApolloClient({
 });
 
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter>
+  <HashRouter>
     <StrictMode>
       <ThemeProvider theme={theme}>
         <ApolloProvider client={client}>
@@ -23,5 +23,5 @@ createRoot(document.getElementById('root')!).render(
         </ApolloProvider>
       </ThemeProvider>
     </StrictMode>
-  </BrowserRouter>,
+  </HashRouter>,
 );

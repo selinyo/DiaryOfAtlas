@@ -2,8 +2,8 @@ import { Box, Container, Typography } from '@mui/material';
 import { Diary } from '../models/ApiSchema.ts';
 import CommentSection from './CommentSection.tsx';
 
-
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
+
   return (
     <Container maxWidth={false} disableGutters
     sx={{
