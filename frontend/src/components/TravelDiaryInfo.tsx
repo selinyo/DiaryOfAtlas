@@ -1,8 +1,9 @@
 import { Box, Container, Typography } from '@mui/material';
 import { Diary } from '../models/ApiSchema.ts';
 
-
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
+
+  const imageUrl = diary.img || '';
   return (
     <Container maxWidth={false} disableGutters
     sx={{
@@ -14,7 +15,7 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
     <Box sx={{ padding: 0, width: '100vw', textAlign: 'center', overflowX: 'hidden' }}>
       <Box 
         component="img"
-        src={diary.img}
+        src={imageUrl}
         alt={diary.title}
         sx={{
           width: '100vw',

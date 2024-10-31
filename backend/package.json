@@ -4,11 +4,11 @@
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "tsx watch server.ts",
-    "build": "tsc -b && vite build",
+    "dev": "ts-node server.ts",
+    "build": "tsc",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "pm2 start server.ts --watch -f"
   },
   "keywords": [],
   "author": "",
@@ -27,7 +27,11 @@
     "graphql": "^16.9.0",
     "graphql-tools": "^9.0.2",
     "mongoose": "^8.7.2",
-    "tsx": "^4.19.1",
     "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "pm2": "^5.4.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2"
   }
 }

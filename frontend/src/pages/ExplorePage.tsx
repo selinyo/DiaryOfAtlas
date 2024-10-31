@@ -3,7 +3,7 @@ import DiaryCard from '../components/TravelDiaryCard';
 import { CircularProgress, Container, Typography } from '@mui/material';
 import { GET_DIARIES_CURSOR } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 
 export default function ExplorePage() {

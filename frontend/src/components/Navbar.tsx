@@ -9,7 +9,6 @@ import Menu from '@mui/material/Menu';
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import PublicIcon from '@mui/icons-material/Public';
 import { useColorScheme } from '@mui/material';
@@ -31,7 +30,7 @@ function Navbar() {
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
   };
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
+  (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
   };
   const handleModeSwitch = () => {
@@ -40,9 +39,7 @@ function Navbar() {
       }else{
         setMode('light')
       }
-
     }
-
 
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
@@ -50,11 +47,6 @@ function Navbar() {
 
   function handleCloseUserMenu() {
     setAnchorElUser(null);
-  }
-
-  function handleMenuOptions(url: string){
-    handleCloseUserMenu();
-    navigate(url)
   }
 
   const { mode, setMode } = useColorScheme();
