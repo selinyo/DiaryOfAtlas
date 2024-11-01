@@ -41,7 +41,7 @@ const typeDefs = gql`
     getCountries: [Country]
     getDiaries: [Diary]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
-
+    getDiariesSearch(title: String): [Diary]
   }
 
   type Mutation {
@@ -63,11 +63,20 @@ const resolvers = {
     },
     getDiariesCursor: async (_, { limit = 10, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
-
-      },
+    },
     getDiaries: async () => {
       return await DiaryModel.find();
-    }
+    },
+    getDiariesSearch: async (_, { title }) => {
+      try {
+        if (title) {
+          return await DiaryModel.find({ title: new RegExp(title, 'i') });
+        }
+        return await DiaryModel.find();
+      } catch (error) {
+        throw new Error('Error fetching diaries');
+      }
+    },
   },
 
   Mutation: {
