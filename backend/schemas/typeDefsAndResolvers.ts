@@ -9,6 +9,15 @@ const typeDefs = gql`
     Continent: String!
     Country: String!
   }
+
+  type Comment {
+    _id: ID
+    userName: String!
+    text: String!
+    createdAt: String
+    updatedAt: String
+  }
+
   type Diary {
     _id: ID
     title: String
@@ -17,6 +26,7 @@ const typeDefs = gql`
     username: String
     img: String
     description: String
+    comments: [Comment]
     createdAt: String
     updatedAt: String
   }
@@ -34,6 +44,7 @@ const typeDefs = gql`
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
+    getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
   }
@@ -56,7 +67,26 @@ const typeDefs = gql`
     ): UpdateDiaryResponse
 
     deleteDiary(_id: ID!): DeleteDiaryResponse 
+
+    addComment(
+      diaryID: ID!
+      userName: String!
+      text: String!
+    ): Diary
+
+    editComment(
+      diaryID: ID!
+      commentID: ID!
+      text: String!
+    ): Diary
+
+    deleteComment(
+      diaryID: ID!
+      commentID: ID!
+    ): Diary
   }
+
+
 `;
 
 const resolvers = {
@@ -69,6 +99,10 @@ const resolvers = {
     },
     getDiaries: async () => {
       return await DiaryModel.find();
+    },
+    getComments: async(_, {diaryID}) => {
+      const diary = await DiaryModel.findById(diaryID);
+      return diary ? diary.comments : [];
     },
     getDiariesSearch: async (_, { term, limit, offset }) => {
       try {
@@ -106,6 +140,31 @@ const resolvers = {
       } catch (error) {
         throw new Error('Failed to add diary: ' + error.message);
       }
+    },
+
+    addComment: async (_, {diaryID, userName, text}) => {
+        const comment = {userName, text};
+        return await DiaryModel.findByIdAndUpdate(
+          diaryID,
+          { $push: {comments: comment}},
+          {new: true, runValidators: true}
+        );
+    },
+
+    editComment: async (_, {diaryID, commentID, text}) => {
+      return await DiaryModel.findOneAndUpdate(
+        {_id: diaryID, "comments._id": commentID},
+        {$set: {"comments.$.text": text}},
+        {new: true, runValidators: true}
+      );
+    },
+
+    deleteComment: async (_, {diaryID, commentID}) => {
+      return await DiaryModel.findByIdAndUpdate(
+        diaryID,
+        {$pull: {comments: {_id: commentID}}},
+        {new: true}
+      );
     },
     updateDiary: async (parent, { _id, title, img, description }) => {
       try {

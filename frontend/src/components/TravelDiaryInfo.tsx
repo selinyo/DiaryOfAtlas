@@ -1,5 +1,6 @@
 import { Box, Container, Typography } from '@mui/material';
 import { Diary } from '../models/ApiSchema.ts';
+import CommentSection from './CommentSection.tsx';
 
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
 
@@ -44,6 +45,7 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
         </Typography>
       </Box>
     </Box>
+    <CommentSection diaryID={diary._id} />
     </Container>
   );
 }

@@ -41,6 +41,18 @@ export const GET_DIARIES = gql`
   }
 `;
 
+export const GET_COMMENTS = gql`
+    query GetComments($diaryID: ID!) {
+        getComments(diaryID: $diaryID) {
+            _id
+            userName
+            text
+            createdAt
+            updatedAt
+        }
+    }
+`;
+
 export const ADD_DIARY = gql`
   mutation AddDiary(
     $title: String!
@@ -111,4 +123,43 @@ export const DELETE_DIARY = gql`
       message
     }
   }
+`;
+
+export const ADD_COMMENT = gql`
+    mutation AddComment($diaryID: ID!, $userName: String!, $text: String!) {
+        addComment(diaryID: $diaryID, userName: $userName, text: $text) {
+            _id
+            comments {
+                _id
+                userName
+                text
+            }
+        }
+    }
+`;
+
+export const EDIT_COMMENT = gql`
+    mutation EditComment($diaryID: ID!, $commentID: ID!, $text: String!) {
+        editComment(diaryId: $diaryID, commentID: $commentID, text: $text) {
+            _id
+            comments {
+                _id
+                name
+                text
+            }
+        }
+    }
+`;
+
+export const DELETE_COMMENT = gql`
+    mutation DeleteComment($diaryID: ID!, $commentID: ID!) {
+        deleteComment(diaryID: $diaryID, commentID: $commentID) {
+            _id
+            comments {
+                _id
+                name
+                text
+            }
+        }
+    }
 `;
