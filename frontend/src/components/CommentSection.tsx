@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react';
+import Comment from './Comment';
+import { ADD_COMMENT, EDIT_COMMENT, DELETE_COMMENT, GET_COMMENTS} from '../api/apolloQueries';
+import { useMutation, useQuery } from '@apollo/client';
+import { CommentProps, CommentSectionProps } from '../models/ApiSchema';
+import { Box, Button, TextField } from '@mui/material';
+
+const CommentSection = ({diaryID}: CommentSectionProps) => {
+    const [newComment, setNewComment] = useState('');
+    const [comments, setComments] = useState<CommentProps[]>([]);
+    const [addComment] = useMutation(ADD_COMMENT);
+    const [editComment] = useMutation(EDIT_COMMENT);
+    const [deleteComment] = useMutation(DELETE_COMMENT);
+    const {data, loading, error, refetch} = useQuery(GET_COMMENTS, {
+        variables: {diaryID}
+    });
+
+    const handleDelete = async (_id: string) => {
+        try {
+            await deleteComment({variables: {diaryID, _id}});
+            refetch();
+        } catch (error) {
+            alert('An error occured' + error);
+        }
+    }
+
+    const handleAddComment = async (userName: String, text: String) => {
+        try {
+            await addComment({variables: {diaryID, userName, text}});
+            refetch();
+            setNewComment('');
+        } catch (error) {
+            alert("Couldn't add comment! " + error);
+        }
+    }
+
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const user: string = "Anonymous";
+        if (newComment.trim()) {
+            handleAddComment(user, newComment);
+        }
+    }
+
+    useEffect(() => {
+        if (data && data.getComments){
+            setComments((data.getComments));
+        }
+        
+    }, [data]);
+
+    return (
+        <>
+        <Box component="section">
+            <form onSubmit={handleSubmit}>
+                <TextField 
+                label="Write a comment"
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Write something..."
+                fullWidth
+                variant="outlined"
+                />
+                <Button type="submit">Add comment</Button>
+            </form>
+            
+            
+            {Object.values(comments).reverse().map((comment: CommentProps) =>
+                <Comment userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
+                text={comment.text} onUpdate={undefined} onDelete={undefined}  createdAt={comment.createdAt}/>
+            )}
+            
+        </Box>
+        </>
+    );
+}
+
+export default CommentSection

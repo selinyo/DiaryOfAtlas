@@ -22,11 +22,17 @@ export interface Country {
   Diaries: [Diary];
 }
 
-export interface User {
-  _id: ObjectId
-  username: string
-  name: string
-  email: string,
-  password: string
-  Diaries: [Diary]
+export interface CommentProps {
+  userName: string;
+  _id: ObjectId;
+  //diaryID: ObjectId,
+  text: string,
+  createdAt: Date;
+  updatedAt: Date;
+  onUpdate?: any;
+  onDelete?: any;
+};
+
+export interface CommentSectionProps {
+  diaryID: ObjectId;
 }
