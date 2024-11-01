@@ -26,6 +26,11 @@ const typeDefs = gql`
     returning: Diary
   }
 
+  type DeleteDiaryResponse {
+    affectedRows: Int
+    message: String
+  }
+
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
@@ -49,6 +54,8 @@ const typeDefs = gql`
       img: String
       description: String
     ): UpdateDiaryResponse
+
+    deleteDiary(_id: ID!): DeleteDiaryResponse 
   }
 `;
 
@@ -130,6 +137,24 @@ const resolvers = {
       } catch (error) {
         console.error("Sooo, there was an error updating the diary:", error);
         throw new Error("Failed to update diary entry, please try agai");
+      }
+    },
+    deleteDiary: async (parent, { _id }) => {
+      try {
+        if (!mongoose.isValidObjectId(_id)) {
+          throw new Error("Invalid ID format");
+        }
+
+        const deletedDiary = await DiaryModel.findByIdAndDelete(_id);
+
+        if (!deletedDiary) {
+          return { affectedRows: 0, message: "Diary was just not found" };
+        }
+
+        return { affectedRows: 1, message: "Diary deleted successfully!!!" };
+      } catch (error) {
+        console.error("Error deleting the diary:", error);
+        throw new Error("Failed to delete diary entry, please try again");
       }
     },
   },

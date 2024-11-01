@@ -53,6 +53,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
           description: formData.description,
         },
       });
+      window.location.reload()
     } catch (error) {
       console.error("Failed to update diary:", error);
     }
@@ -70,7 +71,6 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
           onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
             handleSubmit(event);
             handleClose();
-            window.location.reload()
           },
         }}
       >

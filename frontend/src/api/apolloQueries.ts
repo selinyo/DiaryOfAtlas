@@ -83,23 +83,32 @@ export const SEARCH_FOR_DIARIES = gql`
       username
     }
   }
-`
+`;
 
 export const UPDATE_DIARY = gql`
-    mutation UpdateDiary($id: ID!, $title: String, $img: String, $description: String) {
-        updateDiary(_id: $id, title: $title, img: $img, description: $description) {
-        affectedRows
-        returning {
-            _id
-            continent
-            country
-            createdAt
-            description
-            img
-            title
-            updatedAt
-            username
-        }
-        }
+  mutation UpdateDiary($id: ID!, $title: String, $img: String, $description: String) {
+    updateDiary(_id: $id, title: $title, img: $img, description: $description) {
+      affectedRows
+      returning {
+        _id
+        continent
+        country
+        createdAt
+        description
+        img
+        title
+        updatedAt
+        username
+      }
     }
+  }
+`;
+
+export const DELETE_DIARY = gql`
+  mutation DeleteDiary($id: ID!) {
+    deleteDiary(_id: $id) {
+      affectedRows
+      message
+    }
+  }
 `;
