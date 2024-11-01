@@ -60,7 +60,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
   };
   return (
     <React.Fragment>
-      <IconButton aria-label="edit diary" color="primary" onClick={handleClickOpen}>
+      <IconButton aria-label="edit diary" color="inherit" onClick={handleClickOpen}>
         <EditIcon />
       </IconButton>
       <Dialog

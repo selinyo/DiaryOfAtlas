@@ -26,11 +26,13 @@ export default function HomePage() {
           mx: 2,
         }}>
           <Typography variant={'h2'}
-                      sx={{  my:2,
+                      sx={{ fontSize:"calc(30px + 2vw)",
+                        color: 'inherit',
+                        '&:hover': { color: 'primary.dark' },
                             }}>
             Welcome to Diary of Atlas
           </Typography>
-          <Typography variant={'h5'} sx={{  my:2,
+          <Typography variant={'h5'} sx={{  my:2, fontSize:"calc(20px + 1vw)"
           }}>
             Explore mindful locations, demure behaviours and the human nature of expression.
             Take a step into wonderful experiences, from sunny deserts to snow cold rainforests.
@@ -41,10 +43,18 @@ export default function HomePage() {
             key={'Explore'}
             onClick={() => navigate('/ExplorePage')}
             sx={{
-              bgcolor: 'primary.main',
+              backgroundColor: 'primary.main',
+              '&:hover': {
+                backgroundColor: 'primary.dark',
+                color: 'secondary.light'
+              },
+              '&:active': {
+                backgroundColor: 'primary.dark',
+                color: 'secondary.light'
+              },
               my:2,
-              mx: 2, color: 'inherit', display: 'block',
-              borderRadius: 8, fontWeight:600, }}
+              mx: 2, display: 'block',
+              borderRadius: 8, fontWeight:600, color: 'inherit'}}
           >
             Explore Your Next Inspiration Today
           </Button>
