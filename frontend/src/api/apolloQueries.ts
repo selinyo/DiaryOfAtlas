@@ -70,8 +70,8 @@ export const ADD_DIARY = gql`
 `;
 
 export const SEARCH_FOR_DIARIES = gql`
-  query GetDiariesSearch($title: String) {
-    getDiariesSearch(title: $title) {
+  query GetDiariesSearch($term: String, $limit: Int, $offset: Int) {
+    getDiariesSearch(term: $term, limit: $limit, offset: $offset) {
       _id
       continent
       country

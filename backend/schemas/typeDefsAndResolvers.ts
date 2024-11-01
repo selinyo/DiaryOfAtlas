@@ -10,7 +10,6 @@ const typeDefs = gql`
     Continent: String!
     Country: String!
   }
-
   type Diary {
     _id: ID
     title: String
@@ -22,26 +21,12 @@ const typeDefs = gql`
     createdAt: String
     updatedAt: String
   }
-  ##type DiaryConnection {
-  #    edges: [DiaryEdge!]!
-  #    pageInfo: PageInfo!
-  #    totalCount: Int!
-  #}
-  #type DiaryEdge {
-  #    cursor: String!
-  #    node: Diary!
-  #}
-  #type PageInfo {
-  #    hasNextPage: Boolean!
-  #    hasPreviousPage: Boolean!
-  #    startCursor: String
-  #    endCursor: String
-  #}
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
-    getDiariesSearch(title: String): [Diary]
+    getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
+    
   }
 
   type Mutation {
@@ -61,18 +46,27 @@ const resolvers = {
     getCountries: async () => {
       return await CountryModel.find();
     },
-    getDiariesCursor: async (_, { limit = 10, offset = 0 }) => {
+    getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
     },
     getDiaries: async () => {
       return await DiaryModel.find();
     },
-    getDiariesSearch: async (_, { title }) => {
+    getDiariesSearch: async (_, { term, limit, offset }) => {
       try {
-        if (title) {
-          return await DiaryModel.find({ title: new RegExp(title, 'i') });
+        if (term) {
+          return await DiaryModel.find(
+            {$or:[
+                {description: new RegExp(term, 'i') },
+                {country: new RegExp(term, 'i')  },
+                {continent: new RegExp(term, 'i') },
+                {title: new RegExp(term, 'i')  },
+              ]}
+          ).sort({ title: 1,country:1,continent:1,description:1 }).skip(offset).limit(limit)
         }
-        return await DiaryModel.find();
+        else{
+          return await DiaryModel.find().skip(offset).limit(limit);
+        }
       } catch (error) {
         throw new Error('Error fetching diaries');
       }

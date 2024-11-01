@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Paper from '@mui/material/Paper';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
+//@ts-ignore
 import SearchIcon from '@mui/icons-material/Search';
 
 export default function Searchbar({ onSearch }: {onSearch: (term: string) => void}) {
