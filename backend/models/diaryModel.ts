@@ -8,8 +8,8 @@ const diarySchema = new Schema(
     username: { type: String },
     img: { type: String },
     description: { type: String },
-    createdAt: {type: Date},
-    updatedAt: {type: Date}
+    createdAt: {type: String},
+    updatedAt: {type: String}
   },
   { timestamps: true }
 );

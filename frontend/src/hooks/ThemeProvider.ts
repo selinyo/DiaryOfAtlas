@@ -28,13 +28,13 @@ export const theme = createTheme({
           main: '#275C62',
           dark: '#264653',
           light: '#298880',
-          contrastText: '#FFFFFF'
+          contrastText: '#efefef'
         },
         secondary: {
-          main: '#298880',
+          main: '#253b39',
           dark: '#287271',
           light: '#2A9D8F',
-          contrastText: '#FFFFFF'
+          contrastText: '#efefef'
         },
         background: {
           default: '#298880'

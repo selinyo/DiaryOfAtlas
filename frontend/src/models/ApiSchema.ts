@@ -10,6 +10,8 @@ export interface Diary {
   username: string | null;
   img: string | null;
   description: string;
+  createdAt: string,
+  updatedAt: string,
 }
 
 export interface Country {

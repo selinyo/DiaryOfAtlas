@@ -128,7 +128,7 @@ export default function ExplorePage() {
         bgcolor: 'background.default'
       }}
     >
-      <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary' }}>
+      <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium'}}>
         Explore diaries written by different users:
       </Typography>
       <Searchbar onSearch={(term) => {
