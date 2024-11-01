@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Country, Diary } from '../models/ApiSchema';
 import { Collapse, Container, List, ListItem, ListItemButton, ListItemText, Typography } from '@mui/material';
-import { ExpandLess, ExpandMore } from '@mui/icons-material';
+import { CheckBox, ExpandLess, ExpandMore } from '@mui/icons-material';
 
 interface FilterDiariesProps {
     countries: Country[];
-    continents: string[];
+    continents: Set<string>;
 }
 
 const FilterDiaries = () => {
-    const ExampleArray: Array<String> = ["Angola", "Algerie", "Botwsana"];
+    const example = ["Hei", "hadet", "bra"]
     const [open, setOpen] = useState<{[key: string]: boolean}>({
         countries: false,
         continents: false
     });
+    const [checked, setChecked] = useState(false);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setChecked(e.target.checked);
+    }
 
     const handleClick = (section: string) => {
         setOpen((prevOpen) => ({
@@ -37,9 +42,10 @@ const FilterDiaries = () => {
             </ListItemButton>
             <Collapse in={open.countries} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
-                    {ExampleArray.map((country) => (
-                    <ListItem button key={country}>
-                        <ListItemText primary={country} />
+                    {example.map((country) => (
+                    <ListItem key={country}>
+                        <CheckBox checked={checked} onChange={() => handleChange} value={country}/>
+                        <p>{country}</p>
                     </ListItem>
                 ))}
                 </List>
@@ -50,9 +56,10 @@ const FilterDiaries = () => {
             </ListItemButton>
             <Collapse in={open.continents} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
-                    {ExampleArray.map((country) => (
-                    <ListItem button key={country}>
-                        <ListItemText primary={country} />
+                    {example.map((cont) => (
+                    <ListItem key={cont}>
+                        <CheckBox checked={checked} onChange={handleChange} value={cont}/>
+                        <ListItemText primary={cont} />
                     </ListItem>
                 ))}
                 </List>

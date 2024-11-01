@@ -13,6 +13,8 @@ export default function ExplorePage() {
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
+  const [countries, setCountries] = useState<String[]>([]);
+  const [continents, setContinents] = useState<Set<String>>(new Set());
   
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
@@ -39,6 +41,7 @@ export default function ExplorePage() {
     if (data?.getDiariesSearch) {
       if(offset === 0 ){
         setDiaries(data?.getDiariesSearch);
+
       }
       else{
         setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesSearch]);
