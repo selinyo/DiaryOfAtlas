@@ -30,12 +30,11 @@ function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
+  
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
   };
-  (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
-  };
+
   const handleModeSwitch = () => {
       if(mode == 'light'){
         setMode('dark')
@@ -76,7 +75,11 @@ function Navbar() {
               letterSpacing: '.3rem',
               color: 'inherit',
               '&:hover': { color: 'secondary.light' },
-              textDecoration: 'none'
+              textDecoration: 'none',
+              '&:active': {
+                backgroundColor: 'primary.dark',
+                color: 'secondary.light'
+              },
             }}
           >
             <PublicIcon sx={{
@@ -109,14 +112,18 @@ function Navbar() {
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
-              sx={{ display: { xs: 'block', md: 'none' } }}
+              sx={{ display: { xs: 'block', md: 'none',
+                  '&:active': {
+                    backgroundColor: 'primary.dark',
+                    color: 'secondary.light'
+                  },} }}
             >
               {pages.map((page) => {
                   const Icon = page.icon;
                   return (
                     <MenuItem key={page.label} onClick={()=> navigate(page.path)}>
                       <Icon sx={{
-                        margin: '1vw',}}/>
+                        margin: '0',}}/>
                       <Typography  sx={{
                         textAlign: 'center',
                         padding: '1vw',
@@ -140,7 +147,11 @@ function Navbar() {
               letterSpacing: '.3rem',
               color: 'inherit',
               '&:hover': { color: 'red' },
-              textDecoration: 'none'
+              textDecoration: 'none',
+              '&:active': {
+                backgroundColor: 'primary.dark',
+                color: 'secondary.light'
+              },
             }}
           >
             <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />

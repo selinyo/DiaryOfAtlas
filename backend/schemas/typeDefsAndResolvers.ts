@@ -15,8 +15,8 @@ const typeDefs = gql`
     _id: ID
     userName: String!
     text: String!
-    createdAt: Date
-    updatedAt: Date
+    createdAt: String
+    updatedAt: String
   }
 
   type Diary {
@@ -31,28 +31,13 @@ const typeDefs = gql`
     createdAt: String
     updatedAt: String
   }
-  ##type DiaryConnection {
-  #    edges: [DiaryEdge!]!
-  #    pageInfo: PageInfo!
-  #    totalCount: Int!
-  #}
-  #type DiaryEdge {
-  #    cursor: String!
-  #    node: Diary!
-  #}
-  #type PageInfo {
-  #    hasNextPage: Boolean!
-  #    hasPreviousPage: Boolean!
-  #    startCursor: String
-  #    endCursor: String
-  #}
-  
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
     getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
-
+    getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
+    
   }
 
   type Mutation {
@@ -91,16 +76,34 @@ const resolvers = {
     getCountries: async () => {
       return await CountryModel.find();
     },
-    getDiariesCursor: async (_, { limit = 10, offset = 0 }) => {
+    getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
-
-      },
+    },
     getDiaries: async () => {
       return await DiaryModel.find();
     },
     getComments: async(_, {diaryID}) => {
       const diary = await DiaryModel.findById(diaryID);
       return diary ? diary.comments : [];
+    },
+    getDiariesSearch: async (_, { term, limit, offset }) => {
+      try {
+        if (term) {
+          return await DiaryModel.find(
+            {$or:[
+                {description: new RegExp(term, 'i') },
+                {country: new RegExp(term, 'i')  },
+                {continent: new RegExp(term, 'i') },
+                {title: new RegExp(term, 'i')  },
+              ]}
+          ).sort({ title: 1,country:1,continent:1,description:1 }).skip(offset).limit(limit)
+        }
+        else{
+          return await DiaryModel.find().skip(offset).limit(limit);
+        }
+      } catch (error) {
+        throw new Error('Error fetching diaries');
+      }
     },
   },
 

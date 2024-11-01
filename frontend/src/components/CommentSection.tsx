@@ -45,7 +45,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
 
     useEffect(() => {
         if (data && data.getComments){
-            setComments(data.getComments);
+            setComments((data.getComments));
         }
         
     }, [data]);
@@ -66,9 +66,9 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
             </form>
             
             
-            {comments.map((comment: CommentProps) => 
-                <Comment key={comment._id} userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
-                text={comment.text} onUpdate={undefined} onDelete={undefined} />
+            {Object.values(comments).reverse().map((comment: CommentProps) =>
+                <Comment userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
+                text={comment.text} onUpdate={undefined} onDelete={undefined}  createdAt={comment.createdAt}/>
             )}
             
         </Box>
