@@ -34,6 +34,7 @@ export default function TravelDiaryCard(
             textAlign: 'center',
             width: '20rem',
             borderRadius: '10px',
+            height:"50vh",
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
@@ -41,7 +42,9 @@ export default function TravelDiaryCard(
             },
           }}
         >
-          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={destination.title} />
+          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={""} />
+          <Typography variant={'h5'} sx={{  my:2, fontSize:"calc(2px + 1vw)"
+          }}>{destination.title}</Typography>
           <CardMedia
             component="img"
             height="194vh"
@@ -87,11 +90,10 @@ export default function TravelDiaryCard(
           display: 'flex',
           flexDirection: 'column' ,
           color: 'inherit',
-          '&:hover': { color: 'secondary.light' },
         }}
         titleTypographyProps={{
-           color: 'inherit',
-          '&:hover': { color: 'secondary.light' },}}
+          fontSize:"calc(10px + 2vw)",
+           color: 'inherit'}}
         title={destination.title} />
         <CardMedia
           onClick={handleReadMore}
