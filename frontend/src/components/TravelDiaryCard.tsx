@@ -9,6 +9,8 @@ import ShareIcon from '@mui/icons-material/Share';
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { DeleteButton } from './Buttons/DeleteButton.tsx';
+import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 
 export default function TravelDiaryCard(
@@ -56,6 +58,8 @@ export default function TravelDiaryCard(
       </CardContent>
       <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
         <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
+        <UpdateButton diaryId={JSON.stringify(destination._id)}/>
+        <DeleteButton />
         <Button onClick={handleReadMore} color={'inherit'} size="medium">
           Click to read more
         </Button>

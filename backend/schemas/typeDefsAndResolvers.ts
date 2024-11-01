@@ -1,8 +1,7 @@
 import { gql } from 'graphql-tag';
 import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
-import { Types } from 'mongoose';
-import { ObjectId } from 'mongodb';
+import mongoose, { Types } from 'mongoose';
 
 const typeDefs = gql`
   type Country {
@@ -21,12 +20,17 @@ const typeDefs = gql`
     createdAt: String
     updatedAt: String
   }
+    
+  type UpdateDiaryResponse {
+    affectedRows: Int
+    returning: Diary
+  }
+
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
-    
   }
 
   type Mutation {
@@ -38,6 +42,13 @@ const typeDefs = gql`
       img: String!
       description: String
     ): Diary
+
+    updateDiary(
+      _id: ID!
+      title: String
+      img: String
+      description: String
+    ): UpdateDiaryResponse
   }
 `;
 
@@ -87,6 +98,38 @@ const resolvers = {
         return await diary.save();
       } catch (error) {
         throw new Error('Failed to add diary: ' + error.message);
+      }
+    },
+    updateDiary: async (parent, { _id, title, img, description }) => {
+      try {
+        if (!mongoose.isValidObjectId(_id)) {
+          throw new Error("Invalid ID format");
+        }
+
+        const updateFields: {
+          title?: string;
+          img?: string;
+          description?: string;
+        } = {};
+
+        if (title) updateFields.title = title;
+        if (img) updateFields.img = img;
+        if (description) updateFields.description = description;
+        
+        const updatedDiary = await DiaryModel.findByIdAndUpdate(
+          _id, 
+          { $set: updateFields },
+          { new: true }    
+        );
+
+        if (!updatedDiary) {
+          return { affectedRows: 0, returning: null };
+        }
+
+        return { affectedRows: 1, returning: updatedDiary };
+      } catch (error) {
+        console.error("Sooo, there was an error updating the diary:", error);
+        throw new Error("Failed to update diary entry, please try agai");
       }
     },
   },
