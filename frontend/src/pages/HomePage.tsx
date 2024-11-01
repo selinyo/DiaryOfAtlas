@@ -30,19 +30,6 @@ export default function HomePage() {
                             }}>
             Welcome to Diary of Atlas
           </Typography>
-          <Button
-            key={'Explore'}
-            onClick={() => navigate('/LoginPage')}
-            sx={{
-              bgcolor: 'primary.main',
-              my:2,
-              mx: 2, color: 'inherit', display: 'block',
-              borderRadius: 8,
-              fontWeight: 800,
-            }}
-          >
-            Login or Register?
-          </Button>
           <Typography variant={'h5'} sx={{  my:2,
           }}>
             Explore mindful locations, demure behaviours and the human nature of expression.
