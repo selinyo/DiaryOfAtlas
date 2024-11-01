@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb";
 
 export interface Diary {
+  id: number;
   _id: ObjectId;
   title: string;
   continent: string,
