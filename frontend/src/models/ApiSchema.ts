@@ -27,8 +27,8 @@ export interface CommentProps {
   _id: ObjectId;
   //diaryID: ObjectId,
   text: string,
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: String;
+  updatedAt: String;
   onUpdate?: any;
   onDelete?: any;
 };
