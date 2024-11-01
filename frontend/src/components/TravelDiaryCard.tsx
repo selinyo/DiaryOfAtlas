@@ -7,60 +7,109 @@ import Typography from '@mui/material/Typography';
 //@ts-ignore
 import ShareIcon from '@mui/icons-material/Share';
 import { Diary } from '../models/ApiSchema.ts';
-import { Button } from '@mui/material';
+import { Button, useMediaQuery } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 
 export default function TravelDiaryCard(
   {destination, onFavoriteChanged}: {destination: Diary; onFavoriteChanged?: () => void;}) {
-  const { country, continent, title, img, username } = destination;
-  const imageUrl = img as string;
-
   const navigate = useNavigate();
 
   const handleReadMore = () => {
     navigate('/DiaryPage', { state: { diary: destination } });
   };
 
+  const matches = useMediaQuery('(min-width:600px)');
   return (
-    <Card
-      sx={{
-        bgcolor: 'secondary.dark',
-        padding: 5,
-        justifyContent: 'center',
-        alignItems: 'center',
-        textAlign: 'center',
-        width: '20rem',
-        borderRadius: '10px',
-        transition: 'transform 0.2s ease',
-        '&:hover': {
-          transform: 'scale(1.1)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
-        },
-      }}
-    >
-      <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={username} />
-      <CardMedia
-        component="img"
-        height="194vh"
-        image={imageUrl}
-        alt={title}
-        sx={{ margin: '0 auto', justifyContent: 'center' }}
-      />
-      <CardContent>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Diary Title: {title} <br />
-          Continent: {continent} <br />
-          Country: {country} <br />
-        </Typography>
-      </CardContent>
-      <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-        <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
-        <Button onClick={handleReadMore} color={'inherit'} size="medium">
-          Click to read more
-        </Button>
-      </CardActions>
-    </Card>
-  );
+    <>
+    {matches ? (
+        <Card
+          sx={{
+            bgcolor: 'secondary.dark',
+            padding: 5,
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            width: '20rem',
+            borderRadius: '10px',
+            transition: 'transform 0.2s ease',
+            '&:hover': {
+              transform: 'scale(1.1)',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+            },
+          }}
+        >
+          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={destination.title} />
+          <CardMedia
+            component="img"
+            height="194vh"
+            image={destination.img!}
+            alt={destination.title}
+            sx={{ margin: '0 auto', justifyContent: 'center' }}
+          />
+          <CardContent>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+              Made by: {destination.username} <br />
+              Continent: {destination.continent} <br />
+              Country: {destination.country} <br />
+            </Typography>
+          </CardContent>
+          <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
+            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
+            <Button onClick={handleReadMore} color={'inherit'} size="medium">
+              Click to read more
+            </Button>
+          </CardActions>
+        </Card>
+      ) : (
+      <Card
+        sx={{
+          bgcolor: 'secondary.dark',
+          padding: 2,
+          justifyContent: 'center',
+          alignItems: 'center',
+          textAlign: 'center',
+          width: '70vw',
+          borderRadius: '10px',
+          transition: 'transform 0.2s ease',
+          '&:hover': {
+            transform: 'scale(1.1)',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+          },
+        }}
+      >
+
+        <CardHeader onClick={handleReadMore} height="30vh" sx={{
+          display: 'flex',
+          flexDirection: 'column' ,
+          color: 'inherit',
+          '&:hover': { color: 'secondary.light' },
+        }}
+        titleTypographyProps={{
+           color: 'inherit',
+          '&:hover': { color: 'secondary.light' },}}
+        title={destination.title} />
+        <CardMedia
+          onClick={handleReadMore}
+          component="img"
+          height="130vh"
+          image={destination.img!}
+          alt={"Picture of the card" + destination.title + ", Click to see more"}
+          sx={{ margin: '0 auto', justifyContent: 'center' }}
+        />
+        <CardContent>
+          <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            Made by: {destination.username} <br />
+            Country: {destination.country} <br />
+          </Typography>
+        </CardContent>
+        <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
+          <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
+        </CardActions>
+      </Card>
+      )
+    }
+  </>
+  )
 }
 

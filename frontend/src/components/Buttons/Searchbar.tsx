@@ -17,15 +17,25 @@ export default function Searchbar({ onSearch }: {onSearch: (term: string) => voi
   return (
     <Paper
       component="form"
-      sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400, marginTop: "2vh" }}
+      sx={{ p: '2px 4px',
+        display: 'flex',
+        alignItems: 'center',
+        width: "90%",
+        margin: "2vh",
+        bgcolor: 'secondary.light',
+      }}
       onSubmit={handleSearch}
     >
       <InputBase
-        sx={{ ml: 1, flex: 1 }}
+        sx={{ ml: 1, flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
         placeholder="Search for diaries"
         inputProps={{ 'aria-label': 'search for diaries' }}
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
+
       />
       <IconButton type="submit" sx={{ p: '10px' }} aria-label="search">
         <SearchIcon />
