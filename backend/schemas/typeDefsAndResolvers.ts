@@ -15,6 +15,8 @@ const typeDefs = gql`
     _id: ID
     userName: String!
     text: String!
+    createdAt: Date
+    updatedAt: Date
   }
 
   type Diary {

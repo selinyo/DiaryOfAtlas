@@ -47,6 +47,8 @@ export const GET_COMMENTS = gql`
             _id
             userName
             text
+            createdAt
+            updatedAt
         }
     }
 `;

@@ -10,6 +10,8 @@ export interface Diary {
   username: string | null;
   img: string | null;
   description: string;
+  updatedAt: Date;
+  createdAt: Date;
 }
 
 export interface Country {
@@ -21,13 +23,14 @@ export interface Country {
 }
 
 export interface CommentProps {
-  userName: string,
-  _id: ObjectId,
+  userName: string;
+  _id: ObjectId;
   //diaryID: ObjectId,
   text: string,
-  updatedAt: string,
-  onUpdate?: any,
-  onDelete?: any,
+  createdAt: Date;
+  updatedAt: Date;
+  onUpdate?: any;
+  onDelete?: any;
 };
 
 export interface CommentSectionProps {
