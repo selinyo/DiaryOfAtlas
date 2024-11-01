@@ -42,7 +42,7 @@ export default function ExplorePage() {
         bgcolor: 'background.default',
       }}
     >
-      <Typography variant="h4" sx={{ marginBottom: 5, color: 'text.primary' }}>
+      <Typography variant="h4" sx={{  marginBottom: 3, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium' }}>
         These are your favorites:
       </Typography>
       <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">

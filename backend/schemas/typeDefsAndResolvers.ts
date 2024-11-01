@@ -1,8 +1,7 @@
 import { gql } from 'graphql-tag';
 import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
-import { Types } from 'mongoose';
-import { ObjectId } from 'mongodb';
+import mongoose, { Types } from 'mongoose';
 
 const typeDefs = gql`
   type Country {
@@ -10,6 +9,15 @@ const typeDefs = gql`
     Continent: String!
     Country: String!
   }
+
+  type Comment {
+    _id: ID
+    userName: String!
+    text: String!
+    createdAt: String
+    updatedAt: String
+  }
+
   type Diary {
     _id: ID
     title: String
@@ -18,15 +26,27 @@ const typeDefs = gql`
     username: String
     img: String
     description: String
+    comments: [Comment]
     createdAt: String
     updatedAt: String
   }
+    
+  type UpdateDiaryResponse {
+    affectedRows: Int
+    returning: Diary
+  }
+
+  type DeleteDiaryResponse {
+    affectedRows: Int
+    message: String
+  }
+
   type Query {
     getCountries: [Country]
     getDiaries: [Diary]
+    getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
-    
   }
 
   type Mutation {
@@ -38,7 +58,35 @@ const typeDefs = gql`
       img: String!
       description: String
     ): Diary
+
+    updateDiary(
+      _id: ID!
+      title: String
+      img: String
+      description: String
+    ): UpdateDiaryResponse
+
+    deleteDiary(_id: ID!): DeleteDiaryResponse 
+
+    addComment(
+      diaryID: ID!
+      userName: String!
+      text: String!
+    ): Diary
+
+    editComment(
+      diaryID: ID!
+      commentID: ID!
+      text: String!
+    ): Diary
+
+    deleteComment(
+      diaryID: ID!
+      commentID: ID!
+    ): Diary
   }
+
+
 `;
 
 const resolvers = {
@@ -51,6 +99,10 @@ const resolvers = {
     },
     getDiaries: async () => {
       return await DiaryModel.find();
+    },
+    getComments: async(_, {diaryID}) => {
+      const diary = await DiaryModel.findById(diaryID);
+      return diary ? diary.comments : [];
     },
     getDiariesSearch: async (_, { term, limit, offset }) => {
       try {
@@ -87,6 +139,81 @@ const resolvers = {
         return await diary.save();
       } catch (error) {
         throw new Error('Failed to add diary: ' + error.message);
+      }
+    },
+
+    addComment: async (_, {diaryID, userName, text}) => {
+        const comment = {userName, text};
+        return await DiaryModel.findByIdAndUpdate(
+          diaryID,
+          { $push: {comments: comment}},
+          {new: true, runValidators: true}
+        );
+    },
+
+    editComment: async (_, {diaryID, commentID, text}) => {
+      return await DiaryModel.findOneAndUpdate(
+        {_id: diaryID, "comments._id": commentID},
+        {$set: {"comments.$.text": text}},
+        {new: true, runValidators: true}
+      );
+    },
+
+    deleteComment: async (_, {diaryID, commentID}) => {
+      return await DiaryModel.findByIdAndUpdate(
+        diaryID,
+        {$pull: {comments: {_id: commentID}}},
+        {new: true}
+      );
+    },
+    updateDiary: async (parent, { _id, title, img, description }) => {
+      try {
+        if (!mongoose.isValidObjectId(_id)) {
+          throw new Error("Invalid ID format");
+        }
+
+        const updateFields: {
+          title?: string;
+          img?: string;
+          description?: string;
+        } = {};
+
+        if (title) updateFields.title = title;
+        if (img) updateFields.img = img;
+        if (description) updateFields.description = description;
+        
+        const updatedDiary = await DiaryModel.findByIdAndUpdate(
+          _id, 
+          { $set: updateFields },
+          { new: true }    
+        );
+
+        if (!updatedDiary) {
+          return { affectedRows: 0, returning: null };
+        }
+
+        return { affectedRows: 1, returning: updatedDiary };
+      } catch (error) {
+        console.error("Sooo, there was an error updating the diary:", error);
+        throw new Error("Failed to update diary entry, please try agai");
+      }
+    },
+    deleteDiary: async (parent, { _id }) => {
+      try {
+        if (!mongoose.isValidObjectId(_id)) {
+          throw new Error("Invalid ID format");
+        }
+
+        const deletedDiary = await DiaryModel.findByIdAndDelete(_id);
+
+        if (!deletedDiary) {
+          return { affectedRows: 0, message: "Diary was just not found" };
+        }
+
+        return { affectedRows: 1, message: "Diary deleted successfully!!!" };
+      } catch (error) {
+        console.error("Error deleting the diary:", error);
+        throw new Error("Failed to delete diary entry, please try again");
       }
     },
   },
