@@ -3,7 +3,7 @@ import DiaryCard from '../components/TravelDiaryCard';
 import { CircularProgress, Container, Typography } from '@mui/material';
 import { SEARCH_FOR_DIARIES } from '../api/apolloQueries.ts';
 import { useLazyQuery } from '@apollo/client';
-import { useEffect, useRef, useState } from 'react';
+import { SetStateAction, useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 import FilterDiaries from '../components/FilterDiaries.tsx';
@@ -12,9 +12,23 @@ export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [selectedContinents, setSelectedContinents] = useState<string[]>([]);
   const lastItemRef = useRef<HTMLDivElement | null>(null);
-  const [countries, setCountries] = useState<String[]>([]);
-  const [continents, setContinents] = useState<Set<String>>(new Set());
+
+  const fetchDiaries = () => {
+    getDiariesSearch({
+      variables: {
+        term: searchTerm,
+        limit: 4,
+        offset,
+        continent: selectedContinents.length > 0 ? selectedContinents : null,
+      },
+    });
+  };
+
+  useEffect(() => {
+    fetchDiaries();
+  }, [searchTerm, offset, selectedContinents]);
   
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
@@ -24,7 +38,6 @@ export default function ExplorePage() {
     useLazyQuery(SEARCH_FOR_DIARIES, {
       variables: { term: searchTerm, limit: 4, offset: offset }
     });
-
 
   useEffect(() => {
     if (searchTerm) {
@@ -36,28 +49,18 @@ export default function ExplorePage() {
     }
   }, [searchTerm, getDiariesSearch, offset]);
 
-
   useEffect(() => {
     if (data?.getDiariesSearch) {
-      if(offset === 0 ){
-        setDiaries(data?.getDiariesSearch);
-
-      }
-      else{
-        setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesSearch]);
-      }
+      setDiaries((prevDiaries) => offset === 0 ? data.getDiariesSearch : [...prevDiaries, ...data.getDiariesSearch]);
     }
-  }, [data]);
-
-
+  }, [data, offset]);
 
   useEffect(() => {
     if (loading || error) return;
-
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && data?.getDiariesSearch?.length) {
-          setOffset((prev) => prev + 5); // Load more data
+          setOffset((prev) => prev + 4); // Load more data
         }
       });
     });
@@ -73,6 +76,12 @@ export default function ExplorePage() {
       }
     };
   }, [loading, error, data]);
+
+  const handleFilterChange = (continents: SetStateAction<string[]>) => {
+    setSelectedContinents(continents);
+    setOffset(0);
+    setDiaries([]);
+  };
 
   if (loading && diaries.length === 0) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
@@ -96,7 +105,7 @@ export default function ExplorePage() {
       <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium'}}>
         Explore diaries written by different users:
       </Typography>
-      <FilterDiaries />
+      <FilterDiaries  onFilterChange={handleFilterChange}/>
       <Searchbar onSearch={(term) => {
         setSearchTerm(term);
         setOffset(0);

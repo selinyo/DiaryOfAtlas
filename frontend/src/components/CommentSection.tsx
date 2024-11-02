@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
 import Comment from './Comment';
-import { ADD_COMMENT, EDIT_COMMENT, DELETE_COMMENT, GET_COMMENTS} from '../api/apolloQueries';
+import { ADD_COMMENT, GET_COMMENTS} from '../api/apolloQueries';
 import { useMutation, useQuery } from '@apollo/client';
 import { CommentProps, CommentSectionProps } from '../models/ApiSchema';
-import { Box, Button, TextField } from '@mui/material';
+import { Button, Container, TextField } from '@mui/material';
 
 const CommentSection = ({diaryID}: CommentSectionProps) => {
     const [newComment, setNewComment] = useState('');
     const [comments, setComments] = useState<CommentProps[]>([]);
     const [addComment] = useMutation(ADD_COMMENT);
-    const [editComment] = useMutation(EDIT_COMMENT);
-    const [deleteComment] = useMutation(DELETE_COMMENT);
+   // const [editComment] = useMutation(EDIT_COMMENT);
+    //const [deleteComment] = useMutation(DELETE_COMMENT);
     const {data, loading, error, refetch} = useQuery(GET_COMMENTS, {
         variables: {diaryID}
     });
 
+    /*
     const handleDelete = async (_id: string) => {
         try {
             await deleteComment({variables: {diaryID, _id}});
@@ -22,7 +23,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         } catch (error) {
             alert('An error occured' + error);
         }
-    }
+    }*/
 
     const handleAddComment = async (userName: String, text: String) => {
         try {
@@ -49,10 +50,16 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         }
         
     }, [data]);
-
+    if(loading || error) return
     return (
         <>
-        <Box component="section">
+        <Container sx={{
+            padding:10,
+            margin:"auto",
+            width:"100",
+            maxWidth:"120%",
+            minWidth:"200px"
+        }}>
             <form onSubmit={handleSubmit}>
                 <TextField 
                 label="Write a comment"
@@ -62,7 +69,19 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
                 fullWidth
                 variant="outlined"
                 />
-                <Button type="submit">Add comment</Button>
+                <Button type="submit" sx={{
+                    backgroundColor: 'primary.main',
+                    '&:hover': {
+                        backgroundColor: 'primary.dark',
+                        color: 'secondary.light'
+                    },
+                    '&:active': {
+                        backgroundColor: 'primary.dark',
+                        color: 'secondary.light'
+                    },
+                    my:2,
+                    mx: 2, display: 'block',
+                    borderRadius: 8, fontWeight:600, color: 'inherit'}}>Add comment</Button>
             </form>
             
             
@@ -71,7 +90,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
                 text={comment.text} onUpdate={undefined} onDelete={undefined}  createdAt={comment.createdAt}/>
             )}
             
-        </Box>
+        </Container>
         </>
     );
 }
