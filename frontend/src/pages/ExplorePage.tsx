@@ -13,6 +13,7 @@ export default function ExplorePage() {
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [sorting,setSorting] = useState<string>('');
   const [selectedContinent, setSelectedContinent] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
 
@@ -20,6 +21,7 @@ export default function ExplorePage() {
     setOffset(0)
   }
 
+  const sortingOptionsValues = ['createdAt:Ascending','createdAt:Descending']
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
    * starts with '', limit:5 and offest as their variables.
@@ -27,14 +29,13 @@ export default function ExplorePage() {
   const [getDiariesSearch, { data: data, loading: loading, error: error }] =
   
     useLazyQuery(SEARCH_FOR_DIARIES, {
-      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent}
+      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent, sorting}
     });
 
   useEffect(() => {
-    getDiariesSearch({
-      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent },
-    });
-  }, [searchTerm, getDiariesSearch, offset, selectedContinent, selectedCountry]);
+      getDiariesSearch(
+        { variables: { term: searchTerm, limit: 4, offset: offset, selectedContinent, selectedCountry,sorting } });
+  }, [searchTerm, getDiariesSearch, offset, selectedContinent, selectedCountry,sorting]);
 
   useEffect(() => {
     if (data?.getDiariesSearch) {
