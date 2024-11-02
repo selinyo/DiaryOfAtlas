@@ -49,11 +49,10 @@ export default function ExplorePage() {
 
   useEffect(() => {
     if (loading || error) return;
-
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && data?.getDiariesSearch?.length) {
-          setOffset((prev) => prev + 5); // Load more data
+          setOffset((prev) => prev + 4); // Load more data
         }
       });
     });
