@@ -58,7 +58,8 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
             margin:"auto",
             width:"100",
             maxWidth:"120%",
-            minWidth:"200px"
+            minWidth:"200px",
+            color: 'primary.contrastText',
         }}>
             <form onSubmit={handleSubmit}>
                 <TextField 
@@ -70,6 +71,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
                 variant="outlined"
                 />
                 <Button type="submit" sx={{
+
                     backgroundColor: 'primary.main',
                     '&:hover': {
                         backgroundColor: 'primary.dark',

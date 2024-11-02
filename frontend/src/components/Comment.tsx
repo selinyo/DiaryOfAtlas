@@ -4,7 +4,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 */
 import { CommentProps } from '../models/ApiSchema';
-import { Typography } from '@mui/material';
+import { Container, Typography } from '@mui/material';
 
 // @ts-ignore
 const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
@@ -17,7 +17,7 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
 
     return (
         <>
-        <figure>
+        <Container sx={{color:"primary.contrastText"}}>
             <h4>By: {userName}</h4>
             <Typography>
                 {//@ts-ignore
@@ -28,7 +28,7 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
                 {text}
             </Typography>
 
-        </figure>
+        </Container>
         </>
     )
 }
