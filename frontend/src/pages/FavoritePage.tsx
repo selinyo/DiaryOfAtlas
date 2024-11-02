@@ -4,12 +4,15 @@ import { Container, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 
-export default function ExplorePage() {
+export default function FavoritePage() {
   const [favorites, setFavorites] = useState<Diary[]>([]);
 
   function fetchFavoriteRecipes() {
     let arr: Diary[] = [];
 
+    // Favorited diaries will be added to localStorage.
+    // So, on render, the component will fetch the diaries from localStorage
+    // and render them.
     try {
       const storedFavorites = localStorage.getItem('favoriteDiaries');
       if (storedFavorites) {

@@ -23,6 +23,8 @@ export default function ExplorePage() {
     });
 
 
+    //If the user is searching on some term, the page will render with the results. 
+    // Else, the page will render the diaries as they are stored in the database.
   useEffect(() => {
     if (searchTerm) {
       getDiariesSearch(
@@ -33,7 +35,7 @@ export default function ExplorePage() {
     }
   }, [searchTerm, getDiariesSearch, offset]);
 
-
+// 
   useEffect(() => {
     if (data?.getDiariesSearch) {
       if(offset === 0 ){
@@ -46,7 +48,7 @@ export default function ExplorePage() {
   }, [data]);
 
 
-
+// Handles pagination of the diaries
   useEffect(() => {
     if (loading || error) return;
     const observerInstance = new IntersectionObserver((entries) => {

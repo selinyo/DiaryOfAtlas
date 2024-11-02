@@ -17,11 +17,11 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
 
     return (
         <>
-        <Container sx={{color:"primary.contrastText"}}>
+        <Container aria-label="comment" sx={{color:"primary.contrastText"}}>
             <h4>By: {userName}</h4>
             <Typography>
                 {//@ts-ignore
-                }Created at: {new Date(updatedAt).toLocaleString()}
+                }Written {new Date(updatedAt).toLocaleString()}
             </Typography>
             <br/>
             <Typography>
