@@ -43,7 +43,7 @@ export default function TravelDiaryCard(
           }}
         >
           <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={""} />
-          <Typography variant={'h5'} sx={{  my:2, fontSize:"calc(2px + 1vw)"
+          <Typography variant={'h5'} sx={{ fontSize:"calc(12px + 1vw)", overflow:"hidden"
           }}>{destination.title}</Typography>
           <CardMedia
             component="img"
@@ -89,11 +89,11 @@ export default function TravelDiaryCard(
         <CardHeader onClick={handleReadMore} height="30vh" sx={{
           display: 'flex',
           flexDirection: 'column' ,
-          color: 'inherit',
+          color: 'inherit', overflow:"hidden",
         }}
         titleTypographyProps={{
-          fontSize:"calc(10px + 2vw)",
-           color: 'inherit'}}
+          fontSize:"calc(20px + 2vw)",
+           color: 'inherit', overflow:"hidden"}}
         title={destination.title} />
         <CardMedia
           onClick={handleReadMore}
