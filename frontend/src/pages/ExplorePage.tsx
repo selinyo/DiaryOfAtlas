@@ -7,45 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 
-/**Use Query for data results for GET_DIARIES_CURSOR
- * The initial loading of data, and will be set to 0
- * and reset when the term search is empty
- *
- const { loading, error, data } = useQuery(GET_DIARIES_CURSOR, {
-    variables: { limit: 5, offset },
-    skip: offset < 0,
-  });
- /**Use Effect for the UseQuery GET_DIARIES_CURSOR.
- * This dynamically updates every time data changes, meaning the pagination
- * bring it lower and increments the offest by the limit amount.
- *
- useEffect(() => {
-    if (data?.getDiariesCursor) {
-      setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesCursor]);
-    }
-  }, [data]);
- */
-
-
-/**useEFfect for diaries search, which updates and calls on getDiariesSearch
- * , this will then update and set diaries to be the result of the query.
- *    Set offset to 0, and also diaries to be the
- * */
-/*
-function callSearchData(term: string){
-  setSearchTerm(term);
-  if(searchTerm != ""){
-    setOffset(0)
-    getDiariesSearch({ variables: { term: searchTerm, offset: offset, limit:5} });
-    setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesSearch]);
-  }else{
-    setOffset(0)
-    getDiariesSearch({ variables: { term: "", offset: offset, limit:5} });
-    setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesSearch]);
-  }
-}
-*/
-
 export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
   const [diaries, setDiaries] = useState<Diary[]>([]);
@@ -88,11 +49,10 @@ export default function ExplorePage() {
 
   useEffect(() => {
     if (loading || error) return;
-
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && data?.getDiariesSearch?.length) {
-          setOffset((prev) => prev + 5); // Load more data
+          setOffset((prev) => prev + 4); // Load more data
         }
       });
     });
