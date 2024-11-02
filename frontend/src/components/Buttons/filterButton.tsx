@@ -33,6 +33,7 @@ export default function FilterButton({
     continent: null,
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
+  const allCountries: string[] = [];
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
@@ -57,10 +58,12 @@ export default function FilterButton({
   const continentOpen = Boolean(anchorEl.continent);
 
   const handleMenuItemCountryClick = (country: Country) => {
-    if (selectedCountry === country.Country) {
+    if (selectedCountry == country.Country) {
       setSelectedCountry('');
     } else {
-      setSelectedCountry(country.Country);
+      allCountries.push(country.Country)
+      console.log(allCountries);
+      setSelectedCountry(allCountries?.at(-1) || '');
       setSelectedContinent('');
     }
     resetOffset();
@@ -106,7 +109,7 @@ export default function FilterButton({
               <MenuItem
                 key={country.Country}
                 onClick={() => handleMenuItemCountryClick(country)}
-                selected={selectedCountry === country.Country} // Set selection correctly
+                selected={selectedCountry === country.Country} 
               >
                 {country.Country}
               </MenuItem>

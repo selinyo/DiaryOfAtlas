@@ -6,14 +6,14 @@ import { useLazyQuery } from '@apollo/client';
 import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
-import FilterButton from '../components/Buttons/filterButton.tsx';
+import FilterButton from '../components/Buttons/FilterButton.tsx';
 
 export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedCountry, setSelectedCountry] = useState<string>('');
-  const [sorting,setSorting] = useState<string>('');
+  const [sorting, setSorting] = useState<string>('');
   const [selectedContinent, setSelectedContinent] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
 
