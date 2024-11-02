@@ -16,6 +16,10 @@ export default function ExplorePage() {
   const [selectedContinent, setSelectedContinent] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
 
+  const resetOffset = () => {
+    setOffset(0)
+  }
+
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
    * starts with '', limit:5 and offest as their variables.
@@ -26,17 +30,15 @@ export default function ExplorePage() {
       variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent}
     });
 
-
-    //If the user is searching on some term, the page will render with the results. 
-    // Else, the page will render the diaries as they are stored in the database.
   useEffect(() => {
-      getDiariesSearch(
-        { variables: { term: searchTerm, limit: 4, offset: offset, selectedContinent, selectedCountry } });
+    getDiariesSearch({
+      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent },
+    });
   }, [searchTerm, getDiariesSearch, offset, selectedContinent, selectedCountry]);
 
   useEffect(() => {
     if (data?.getDiariesSearch) {
-      if(offset === 0 ){
+      if(offset == 0){
         setDiaries(data?.getDiariesSearch)
       }
       else{
@@ -44,7 +46,6 @@ export default function ExplorePage() {
       }
     }
   }, [data]);
-
 
 // Handles pagination of the diaries
   useEffect(() => {
@@ -91,11 +92,12 @@ export default function ExplorePage() {
       <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium'}}>
         Explore diaries written by different users:
       </Typography>
-      <FilterButton 
+      <FilterButton
         setSelectedCountry={setSelectedCountry}
         setSelectedContinent={setSelectedContinent} 
         selectedCountry={selectedCountry}
         selectedContinent={selectedContinent}
+        resetOffset={resetOffset} 
       />
       <Searchbar onSearch={(term) => {
         setSearchTerm(term);

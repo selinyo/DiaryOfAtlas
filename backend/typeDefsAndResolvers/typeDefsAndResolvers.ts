@@ -106,11 +106,11 @@ const resolvers = {
     },
     getDiariesSearch: async (_, { term, limit, offset, selectedCountry, selectedContinent}) => {
       try {
-        // Construct the query object
+        
         const query = {
           $or: [],
         };
-        // Add search term conditions if provided
+        
         if (term) {
           query.$or.push(
             { description: new RegExp(term, 'i') },
@@ -120,7 +120,6 @@ const resolvers = {
           );
         }
     
-        // Add country filter if selectedCountry is provided
         if (selectedCountry) {
           query.$or.push(
             { description: new RegExp(selectedCountry, 'i') },
@@ -130,7 +129,6 @@ const resolvers = {
           );
         }
     
-        // Add continent filter if selectedContinent is provided
         if (selectedContinent) {
           query.$or.push(
             { description: new RegExp(selectedContinent, 'i') },
@@ -140,12 +138,10 @@ const resolvers = {
           );
         }
     
-        // If no search term or filters are provided, fetch all diaries
         if (query.$or.length === 0) {
           return await DiaryModel.find().skip(offset).limit(limit);
         }
     
-        // Fetch diaries based on constructed query
         return await DiaryModel.find(query)
           .sort({ title: 1, country: 1, continent: 1, description: 1 })
           .skip(offset)
