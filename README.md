@@ -36,7 +36,7 @@ When searching and pressing enter, the input should not disappear. However, it d
 We aim to fix these bugs in the next iteration.
 
 #### Filtering:
-When filtering, if you press on a filter and then search, it will search for alligible diaries in the database aswell as showing the filter. We want to change this so that the search is within the filter for the next iteration. Same for oppospite scenario of searching and then filtering.np
+When filtering, if you press on a filter and then search, it will search for alligible diaries in the database aswell as showing the filter and keep filtered item. This means if you filter, and then search for unalligable diaries, then all filtered diaries should still show. We want to change this so that the search is within the filter for the next iteration. Same for oppospite scenario of searching and then filtering.
 
 ## Tech Stack
 ### Frontend
