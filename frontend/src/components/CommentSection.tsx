@@ -50,10 +50,9 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         }
         
     }, [data]);
-
+    if(loading || error) return
     return (
         <>
-            if({loading} || {error}) return
         <Container sx={{
             padding:10,
             margin:"auto",
