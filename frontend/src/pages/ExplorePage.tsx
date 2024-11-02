@@ -6,7 +6,9 @@ import { useLazyQuery } from '@apollo/client';
 import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
+import SortingButton from '../components/Buttons/SortingButton.tsx';
 import FilterButton from '../components/Buttons/FilterButton.tsx';
+
 
 export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
@@ -21,7 +23,12 @@ export default function ExplorePage() {
     setOffset(0)
   }
 
-  const sortingOptionsValues = ['createdAt:Ascending','createdAt:Descending']
+  const sortingOptionsValues = ['createdAt:Ascending','createdAt:Descending', '']
+
+  const handleSorting = (criteria: string) => {
+    setSorting(criteria);
+    resetOffset();
+  }
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
    * starts with '', limit:5 and offest as their variables.
@@ -100,6 +107,7 @@ export default function ExplorePage() {
         selectedContinent={selectedContinent}
         resetOffset={resetOffset} 
       />
+      <SortingButton onClick={handleSorting}/>
       <Searchbar onSearch={(term) => {
         setSearchTerm(term);
         setOffset(0);
