@@ -6,11 +6,14 @@ import { useLazyQuery } from '@apollo/client';
 import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
+import FilterButton from '../components/Buttons/filterButton.tsx';
 
 export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [selectedContinent, setSelectedContinent] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
 
   /**useLazyQuery allows for data to wait for laod before the OK
@@ -18,24 +21,19 @@ export default function ExplorePage() {
    * starts with '', limit:5 and offest as their variables.
    * */
   const [getDiariesSearch, { data: data, loading: loading, error: error }] =
+  
     useLazyQuery(SEARCH_FOR_DIARIES, {
-      variables: { term: searchTerm, limit: 4, offset: offset }
+      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent}
     });
 
 
     //If the user is searching on some term, the page will render with the results. 
     // Else, the page will render the diaries as they are stored in the database.
   useEffect(() => {
-    if (searchTerm) {
       getDiariesSearch(
-        { variables: { term: searchTerm, limit: 4, offset: offset } });
-    } else {
-      getDiariesSearch(
-        { variables: { term: searchTerm, limit: 4, offset: offset } });
-    }
-  }, [searchTerm, getDiariesSearch, offset]);
+        { variables: { term: searchTerm, limit: 4, offset: offset, selectedContinent, selectedCountry } });
+  }, [searchTerm, getDiariesSearch, offset, selectedContinent, selectedCountry]);
 
-// 
   useEffect(() => {
     if (data?.getDiariesSearch) {
       if(offset === 0 ){
@@ -93,6 +91,12 @@ export default function ExplorePage() {
       <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium'}}>
         Explore diaries written by different users:
       </Typography>
+      <FilterButton 
+        setSelectedCountry={setSelectedCountry}
+        setSelectedContinent={setSelectedContinent} 
+        selectedCountry={selectedCountry}
+        selectedContinent={selectedContinent}
+      />
       <Searchbar onSearch={(term) => {
         setSearchTerm(term);
         setOffset(0);
