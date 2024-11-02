@@ -1,24 +1,48 @@
-# Documentation - Diary of Atlas
+# Diary of Atlas
 
 Group 30: IT2810
 
-This is a website for writing and viewing travel diaries. Users will be able to write a diary entry about a chosen country, and add tags describing the content. It will then possible to interact with diary entries written by other users through favoriting, commenting and viewing them on the Explore page. It should also be possible for users to filter and search through diaries. These functionalities will be implemented during the next iteration of the project. 
+This is a website for writing and viewing travel diaries. Users are able to write a diary entry about a chosen country. It is also possible to interact with diary entries through favoriting, commenting and viewing them on the Explore page. There is no functionality for signup/logging in, so whenever a new diary entry is made, it will belong to a default user "Anonymous". The same holds for commenting, where all comments will be made by a default user "Anonymous" as well. 
+Users are able to switch between darkmode and lightmode by clicking the toggle button to the right in the navbar.
 
-This is an image illustrating how filtering and search would look:
+In the next iteration, editing and deletion of comments will be available.
 
-![figma screenshot](travelDiary/src/assets/figma.png/)
+## Functionalities
+![ExplorePage](frontend/src/assets/explore.png)
+ExplorePage: The page that displays all diaries. Users can search through titles, description, countries and continents. 
 
-This would illustrate how comment section would look in a Diary entry:
-![figma screenshot](travelDiary/src/assets/figma2.png/)
+![alt text](frontend/src/assets/mobileexplore.png)
 
-## Choice of API
-The choice of API was
-[Countries GraphQL API](https://github.com/trevorblades/countries?tab=readme-ov-file).
+The mobile version of FavoritePage, in light mode.
 
-#### The Website:
-http://it2810-30.idi.ntnu.no/project2/
+![edit](frontend/src/assets/edit.png)
+Functionality for editing TravelDiary.tsx-components.
 
-To run the project, clone the project and change directory to travelDiary. Then, run `npm install` first, and then `npm run dev`.
+![create](frontend/src/assets/create.png)
+The page where users can create new diary entries.
+
+![info](frontend/src/assets/info.png)
+The info page of a diary entry, where users can read more about the entry, and also leave comments.
+
+## Tech Stack
+### Frontend
+The project is made with TypeScript, React and Vite. For styling of components, MaterialUI and CSS was used. MaterialUI is an open-source React component library that provides building blocks for easy styling of components, through their Emotion-based styling solution.
+We have used images from Unsplash API for some of the diaries in our database.
+
+### Backend
+This project uses MongoDB as its NoSQL database, and data querying/modification is done with a GraphQL API. To make use of GraphQL API, an Apollo Server is used to provide the environment for managing and serving these API requests.
+
+We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
+
+
+# Run the project
+To run the project, first clone the project:
+```
+git clone https://git.ntnu.no/IT2810-H24/T30-Project-2.git
+```
+Then, open two terminals. In the first one, change directory to backend:
+  `cd backend` and run `npm install` to install dependencies. When it has finished installing, run `npm run dev`. The backend server will be running on localhost:4000. 
+  With the backend server running, go to the second terminal and change directory to frontend: `cd frontend`, and run `npm install` here as well. After the installation is done, run `npm run dev`. The project will be running on localhost:5173/project2.
 
 
 ## Dependencies
@@ -30,11 +54,11 @@ The main dependencies used were as follows:
 | npm                  | 10.4.0  |
 | Eslint               | 9.11.1  |
 | TypeScript-Eslint    | 8.8.0   |
-| Vitest               | 2.1.2   |
-| Jest                 | 29.6.13 |
 | Vite                 | 5.4.8   |
-| ViteJs               | 4.3.2   |
-| Tanstack React Query | 5.55.0  |
+| GraphQL              | 16.9.0  |
+| MongoDB              | 6.9.0   |
+| Express              | 4.21.1  |
+| Apollo Client        | 3.11.8  |
 | React-Dom            | 18.3.1  |
 | React-Router-Dom     | 6.26.2  |
 | Prettier             | 3.3.3   |
@@ -50,28 +74,80 @@ Eslint was implemented as a highlighter against, errors, weaknesses and warnings
 Eslint ensured that the `npm run build`, would almost certainly run without fault.
 
 
-#### React-Router & React-Dom
-
-
 ## Project Setup
 The project was generated with
 `npm create vite@latest prosjekt2 -- --template react-ts`
 we used the template and expanded on it further.
 The folder structure is as follows:
-- src
-- [App.tsx](travelDiary/src/App.tsx)
-- [Main.tsx](travelDiary/src/Main.tsx)
-- - [assets](travelDiary/src/assets)
-- - [components](travelDiary/src/components)
-- - [data](travelDiary/src/data)
-- - [hooks](travelDiary/src/hooks)
-- - [models](travelDiary/src/models/)
-- - [pages](travelDiary/src/pages/)
+````
+.
+└── T30-Project-2
+    ├── backend
+    │   ├── models
+    │   │   ├── countryModel.ts
+    │   │   └── diaryModel.ts
+    │   └── typeDefsAndResolvers
+    │       └── typeDefsAndResolvers.ts
+    └── frontend
+        └── src
+            ├── api
+            │   └── apolloQueries.ts
+            ├── app
+            ├── assets
+            │   └── hijabigworl.jpg
+            ├── components
+            │   ├── Buttons
+            │   │   ├── DeleteButton.tsx
+            │   │   ├── FavoriteButton.tsx
+            │   │   ├── Searchbar.tsx
+            │   │   └── UpdateButton.tsx
+            │   ├── Comment.tsx
+            │   ├── CommentSection.tsx
+            │   ├── Navbar.tsx
+            │   ├── TravelDiaryCard.tsx
+            │   └── TravelDiaryInfo.tsx
+            ├── models
+            │   └── ApiSchema.ts
+            ├── pages
+            │   ├── CreatePage.tsx
+            │   ├── ExplorePage.tsx
+            │   ├── FavoritePage.tsx
+            │   └── HomePage.tsx
+            ├── utils
+            │   ├── FavoritesUtils.ts
+            │   └── ThemeProvider.ts
+            ├── App.css
+            ├── App.tsx
+            ├── index.css
+            └── main.tsx
+````
+#### [backend/Models](T30-Project-2/backend/models)
+This folder contains the schemas for the collections in our MongoDB database, and are used in [resolvers](T30-Project-2/backend/models/typeDefsAndResolvers/typeDefsAndResolvers.ts) for GraphQL.
 
-#### App.tsx
-This file was generated by the command described above to create a project with TypeScript and Vite. It contains the routing of the project.
+#### [typeDefsAndResolvers](T30-Project-2/backend/models/typeDefsAndResolvers/typeDefsAndResolvers.ts)
+This folder contains the type definitions for queries/mutations, and resolvers for GraphQL.
 
-#### Main.tsx
-This file contains App.tsx within a React BrowserRouter.
+#### [api](T30-Project-2/frontend/src/api/)
+This folder contains all queries and mutations for GraphQL to be processed in Apollo.
+
+#### [components](T30-Project-2/frontend/src/components)
+This folder contains all React components used in the project. 
+
+#### [frontend/Models](T30-Project-2/frontend/src/models)
+This folder contains the interfaces to format the responses from GraphQL API.
+
+#### [pages](T30-Project-2/frontend/src/pages)
+This folder contains all React page-components used in the project.
+
+#### [utils](T30-Project-2/frontend/src/utils)
+This folder contains [ThemeProvider.ts](T30-Project-2/frontend/src/utils/ThemeProvider.ts), which is the main styling theme of the project. The folder also contains [FavoritesUtils.ts](T30-Project-2/frontend/src/utils/FavoritesUtils.ts), which manages state for favoriting TravelDiary.tsx-components.
+
+#### [App.tsx](T30-Project-2/frontend/src/App.tsx)
+App.tsx is where all Routes for the different pages in the project are contained.
+
+#### [Main.tsx](T30-Project-2/frontend/src/Main.tsx)
+Main.tsx contains App.tsx within a HashRouter, and also sets up connection with Apollo server.
+
+
 
 

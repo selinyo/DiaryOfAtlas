@@ -5,7 +5,7 @@ import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHt
 import express from 'express';
 import http from 'http';
 import cors from 'cors';
-import { typeDefs, resolvers } from './schemas/typeDefsAndResolvers';
+import { typeDefs, resolvers } from './typeDefsAndResolvers/typeDefsAndResolvers';
 import mongoose from 'mongoose';
 
 interface MyContext {
