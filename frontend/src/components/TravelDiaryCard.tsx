@@ -111,6 +111,8 @@ export default function TravelDiaryCard(
         </CardContent>
         <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
           <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged}/>
+          <UpdateButton diaryId={JSON.stringify(destination._id)}/>
+          <DeleteButton diary={destination} />
         </CardActions>
       </Card>
       )
