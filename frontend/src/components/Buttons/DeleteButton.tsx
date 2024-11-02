@@ -15,9 +15,12 @@ export function DeleteButton({ diary }: {diary: Diary}){
               id: diary._id.toString(),  
             },
           });
+
+        // If the diary to be deleted exists in localStorage, then it will be removed from there as well.
           if(getFavoriteState(diary)){
             changeFavoriteState(diary);
           }
+        // reload the window to get the newest collection of diaries.
           window.location.reload()
         } catch (error) {
           console.error("Failed to delete diary:", error);

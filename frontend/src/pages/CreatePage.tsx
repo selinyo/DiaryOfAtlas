@@ -41,6 +41,7 @@ function CreatePage() {
   if (loading) return <p>Loading...</p>;
   if (queryError) return <p>Error: {queryError.message}</p>;
 
+  // Selects the country and continent for the diary entry to be created
   const handleChange = (event: SelectChangeEvent<string>) => {
     const selectedCountry = JSON.parse(event.target.value);
     const { Country, Continent } = selectedCountry;
@@ -48,15 +49,18 @@ function CreatePage() {
     setSelectedContinent(Continent);
   };
 
+  // Handles the input from the text fields
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+  
 
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.title || !formData.img || !formData.description) return setError('All fields are required!');
 
+    //When the form is submitted, a MaterialUI Dialog will open with a message if successfully created.
     try {
       const response = await addDiary({
         variables: { ...formData, country: selectedCountry, continent: selectedContinent },
@@ -71,6 +75,7 @@ function CreatePage() {
     }
   };
 
+  //When closing the Dialog, the user will be redirected to the Explore Page.
   const handleCloseDialog = () => {
     setOpenDialog(false);
     navigate('/ExplorePage')

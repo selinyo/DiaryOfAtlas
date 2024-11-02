@@ -10,6 +10,9 @@ export default function Searchbar({ onSearch }: {onSearch: (term: string) => voi
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); 
+    
+    // Takes in the search term that will be passed from ExplorePage.tsx,
+    // to be used in a graphQL query for fetching diaries containing the search term.
     onSearch(inputValue);
     setInputValue(inputValue);
   };

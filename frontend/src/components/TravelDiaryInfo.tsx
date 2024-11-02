@@ -12,7 +12,7 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
       bgcolor: 'background.default',
       overflowX: 'hidden',
     }}>
-    <Box sx={{ padding: 0, width: '100vw', textAlign: 'center', overflowX: 'hidden' }}>
+    <Box aria-label="Diary information" sx={{ padding: 0, width: '100vw', textAlign: 'center', overflowX: 'hidden' }}>
       <Box 
         component="img"
         src={diary.img!}
