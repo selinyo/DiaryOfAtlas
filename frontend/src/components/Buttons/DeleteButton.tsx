@@ -2,7 +2,7 @@ import { useMutation } from '@apollo/client';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { IconButton } from '@mui/material';
 import { DELETE_DIARY } from '../../api/apolloQueries';
-import { changeFavoriteState } from '../../utils/FavoritesUtils';
+import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { Diary } from '../../models/ApiSchema';
 
 export function DeleteButton({ diary }: {diary: Diary}){
@@ -15,7 +15,9 @@ export function DeleteButton({ diary }: {diary: Diary}){
               id: diary._id.toString(),  
             },
           });
-          changeFavoriteState(diary);
+          if(getFavoriteState(diary)){
+            changeFavoriteState(diary);
+          }
           window.location.reload()
         } catch (error) {
           console.error("Failed to delete diary:", error);
