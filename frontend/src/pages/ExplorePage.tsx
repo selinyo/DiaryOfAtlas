@@ -26,6 +26,7 @@ export default function ExplorePage() {
 
   const handleSorting = (criteria: string) => {
     setSorting(criteria);
+    resetOffset();
   }
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor

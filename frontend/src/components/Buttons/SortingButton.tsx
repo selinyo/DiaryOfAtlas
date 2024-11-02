@@ -14,7 +14,7 @@ const SortingButton: React.FC<SortingButtonProps> = ({onClick}) => {
     }
 
     return (
-        <Box>
+        <Box sx={{color: 'primary.contrastText'}}>
             <List>
                 <ListItemButton onClick={handleMenu}>
                     <ListItemText primary="Sort by"/>
