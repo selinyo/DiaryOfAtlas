@@ -35,6 +35,9 @@ When searching and pressing enter, the input should not disappear. However, it d
 
 We aim to fix these bugs in the next iteration.
 
+#### Filtering:
+When filtering, if you press on a filter and then search, it will search for alligible diaries in the database aswell as showing the filter and keep filtered item. This means if you filter, and then search for unalligable diaries, then all filtered diaries should still show. We want to change this so that the search is within the filter for the next iteration. Same for oppospite scenario of searching and then filtering.
+
 ## Tech Stack
 ### Frontend
 The project is made with TypeScript, React and Vite. For styling of components, MaterialUI and CSS was used. MaterialUI is an open-source React component library that provides building blocks for easy styling of components, through their Emotion-based styling solution.
@@ -45,7 +48,6 @@ For fetching the countries and continents, we used the [Countries by Continent](
 This project uses MongoDB as its NoSQL database, and data querying/modification is done with a GraphQL API. To make use of GraphQL API, an Apollo Server is used to provide the environment for managing and serving these API requests.
 
 We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
-
 
 # Run the project
 To run the project, first clone the project:

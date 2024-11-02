@@ -2,6 +2,7 @@ import { gql } from 'graphql-tag';
 import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
 import mongoose, { Types } from 'mongoose';
+import { parseStringToObject } from './parseStringToObject';
 
 const typeDefs = gql`
   type Country {
@@ -46,7 +47,7 @@ const typeDefs = gql`
     getDiaries: [Diary]
     getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
-    getDiariesSearch(term: String,limit: Int, offset: Int): [Diary]
+    getDiariesSearch(term: String,limit: Int, offset: Int, selectedContinent: String, selectedCountry: String, sorting: String): [Diary]
   }
 
   type Mutation {
@@ -89,6 +90,8 @@ const typeDefs = gql`
 
 `;
 
+
+
 const resolvers = {
   Query: {
     getCountries: async () => {
@@ -104,21 +107,47 @@ const resolvers = {
       const diary = await DiaryModel.findById(diaryID);
       return diary ? diary.comments : [];
     },
-    getDiariesSearch: async (_, { term, limit, offset }) => {
+    getDiariesSearch: async (_, { term, limit, offset, selectedCountry, selectedContinent, sorting}) => {
       try {
+        
+        const query = {
+          $or: [],
+        };
+        
         if (term) {
-          return await DiaryModel.find(
-            {$or:[
-                {description: new RegExp(term, 'i') },
-                {country: new RegExp(term, 'i')  },
-                {continent: new RegExp(term, 'i') },
-                {title: new RegExp(term, 'i')  },
-              ]}
-          ).sort({ title: 1,country:1,continent:1,description:1 }).skip(offset).limit(limit)
+          query.$or.push(
+            { description: new RegExp(term, 'i') },
+            { country: new RegExp(term, 'i') },
+            { continent: new RegExp(term, 'i') },
+            { title: new RegExp(term, 'i') }
+          );
         }
-        else{
-          return await DiaryModel.find().skip(offset).limit(limit);
+    
+        if (selectedCountry) {
+          query.$or.push(
+            { description: new RegExp(selectedCountry, 'i') },
+            { country: new RegExp(selectedCountry, 'i') },
+            { continent: new RegExp(selectedCountry, 'i') },
+            { title: new RegExp(selectedCountry, 'i') }
+          );
         }
+    
+        if (selectedContinent) {
+          query.$or.push(
+            { description: new RegExp(selectedContinent, 'i') },
+            { country: new RegExp(selectedContinent, 'i') },
+            { continent: new RegExp(selectedContinent, 'i') },
+            { title: new RegExp(selectedContinent, 'i') }
+          );
+        }
+
+        const sortedObject = parseStringToObject(sorting)
+        // If no search term or filters are provided, fetch all diaries
+        if (query.$or.length === 0) {
+          return await DiaryModel.find().sort(sortedObject).skip(offset).limit(limit);
+        }
+
+        return await DiaryModel.find(query).sort(sortedObject).skip(offset).limit(limit);
       } catch (error) {
         throw new Error('Error fetching diaries');
       }
@@ -141,7 +170,6 @@ const resolvers = {
         throw new Error('Failed to add diary: ' + error.message);
       }
     },
-
     addComment: async (_, {diaryID, userName, text}) => {
         const comment = {userName, text};
         return await DiaryModel.findByIdAndUpdate(
