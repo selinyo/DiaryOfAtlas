@@ -7,55 +7,59 @@ import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 import SortingButton from '../components/Buttons/SortingButton.tsx';
+//@ts-ignore
 import FilterButton from '../components/Buttons/FilterButton.tsx';
-
 
 export default function ExplorePage() {
   const [offset, setOffset] = useState(0);
   const [diaries, setDiaries] = useState<Diary[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [selectedCountry, setSelectedCountry] = useState<string>('');
   const [sorting, setSorting] = useState<string>('');
-  const [selectedContinent, setSelectedContinent] = useState<string>('');
   const lastItemRef = useRef<HTMLDivElement | null>(null);
-
-  const resetOffset = () => {
-    setOffset(0)
-  }
-
-  const sortingOptionsValues = ['createdAt:Ascending','createdAt:Descending', '']
+  const [country, setCountry] = useState<string>('');
+  const [continent, setContinent] = useState<string>('');
 
   const handleSorting = (criteria: string) => {
     setSorting(criteria);
-    resetOffset();
-  }
+    setOffset(0);
+  };
+
+  const handleFilterChange = (newCountry: string, newContinent: string) => {
+    setCountry(newCountry);
+    setContinent(newContinent);
+    setOffset(0);
+    getDiariesSearch({
+      variables: { term: searchTerm, limit: 4, offset: 0, country: newCountry, continent: newContinent, sorting },
+    });
+  };
+
   /**useLazyQuery allows for data to wait for laod before the OK
    * the search has added pagination functionality simialar to cursor
    * starts with '', limit:5 and offest as their variables.
    * */
-  const [getDiariesSearch, { data: data, loading: loading, error: error }] =
-  
-    useLazyQuery(SEARCH_FOR_DIARIES, {
-      variables: { term: searchTerm, limit: 4, offset: offset, selectedCountry, selectedContinent, sorting}
-    });
+  const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
+    variables: { term: searchTerm, limit: 4, offset: offset, sorting, country: country, continent: continent },
+  });
 
   useEffect(() => {
-      getDiariesSearch(
-        { variables: { term: searchTerm, limit: 4, offset: offset, selectedContinent, selectedCountry,sorting } });
-  }, [searchTerm, getDiariesSearch, offset, selectedContinent, selectedCountry,sorting]);
+    if (country || continent) {
+      getDiariesSearch({
+        variables: { term: searchTerm, limit: 4, offset, country, continent, sorting },
+      });
+    }
+  }, [searchTerm, getDiariesSearch, offset, country, continent, sorting]);
 
   useEffect(() => {
     if (data?.getDiariesSearch) {
-      if(offset == 0){
-        setDiaries(data?.getDiariesSearch)
-      }
-      else{
+      if (offset == 0) {
+        setDiaries(data?.getDiariesSearch);
+      } else {
         setDiaries((prevDiaries) => [...prevDiaries, ...data.getDiariesSearch]);
       }
     }
   }, [data]);
 
-// Handles pagination of the diaries
+  // Handles pagination of the diaries
   useEffect(() => {
     if (loading || error) return;
     const observerInstance = new IntersectionObserver((entries) => {
@@ -94,29 +98,33 @@ export default function ExplorePage() {
         margin: '0 auto',
         overflowY: 'auto',
         padding: '20px',
-        bgcolor: 'background.default'
+        bgcolor: 'background.default',
       }}
     >
-      <Typography variant='h4' sx={{ marginBottom: 5, color: 'text.primary', fontSize:"calc(10px + 2vw)",fontWeight: 'medium'}}>
+      <Typography
+        variant="h4"
+        sx={{ marginBottom: 5, color: 'text.primary', fontSize: 'calc(10px + 2vw)', fontWeight: 'medium' }}
+      >
         Explore diaries written by different users:
       </Typography>
       <FilterButton
-        setSelectedCountry={setSelectedCountry}
-        setSelectedContinent={setSelectedContinent} 
-        selectedCountry={selectedCountry}
-        selectedContinent={selectedContinent}
-        resetOffset={resetOffset} 
+        country={country}
+        continent={continent}
+        onFilterChange={handleFilterChange}
       />
-      <SortingButton onClick={handleSorting}/>
-      <Searchbar onSearch={(term) => {
-        setSearchTerm(term);
-        setOffset(0);
-      }} />
-      <Grid container spacing={6} alignItems='center' justifyContent='center'>
+      <SortingButton onClick={handleSorting} />
+      <Searchbar
+        onSearch={(term) => {
+          setSearchTerm(term);
+          setOffset(0);
+          getDiariesSearch({
+            variables: { term, limit: 4, offset: 0, country, continent, sorting },
+          });
+        }}
+      />
+      <Grid container spacing={6} alignItems="center" justifyContent="center">
         {diaries.length > 0 ? (
-          diaries.map((diary: Diary) => (
-            <DiaryCard key={diary.id} destination={diary} />
-          ))
+          diaries.map((diary: Diary) => <DiaryCard key={diary.id} destination={diary} />)
         ) : (
           <Typography>No diaries available.</Typography>
         )}

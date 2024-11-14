@@ -1,5 +1,5 @@
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Box, Collapse, List, ListItem, ListItemButton, ListItemText, Typography } from "@mui/material";
+import { Box, Collapse, List, ListItem, ListItemButton, ListItemText} from "@mui/material";
 import { useState } from "react";
 
 interface SortingButtonProps {
@@ -24,13 +24,13 @@ const SortingButton: React.FC<SortingButtonProps> = ({onClick}) => {
             <Collapse in={open} timeout="auto" unmountOnExit>
                 <List>
                     <ListItem disablePadding>
-                        <ListItemButton onClick={() => onClick("createdAt:Descending")}>
-                            <ListItemText primary="Newest diaries" />
+                        <ListItemButton onClick={() => onClick("updatedAt:Ascending")}>
+                            <ListItemText primary="Oldest diaries" />
                         </ListItemButton>
                     </ListItem>
                     <ListItem disablePadding>
-                    <ListItemButton onClick={() => onClick("createdAt:Ascending")}>
-                            <ListItemText primary="Oldest diaries" />
+                    <ListItemButton onClick={() => onClick("updatedAt:Descending")}>
+                            <ListItemText primary="Newest diaries" />
                         </ListItemButton>
                     </ListItem>
                     <ListItem>
