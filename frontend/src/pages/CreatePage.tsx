@@ -54,6 +54,10 @@ function CreatePage() {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+
+  const handleNavigate = () => {
+    navigate('/ExplorePage', { state: { refresh: Date.now() } });
+  };
   
 
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -78,7 +82,7 @@ function CreatePage() {
   //When closing the Dialog, the user will be redirected to the Explore Page.
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    navigate('/ExplorePage')
+    handleNavigate();
   };
 
   return (

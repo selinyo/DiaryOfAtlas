@@ -120,7 +120,7 @@ const resolvers = {
           ];
         }
     
-        const sortedObject = sorting ? parseStringToObject(sorting) : { createdAt: -1 };
+        const sortedObject = sorting ? parseStringToObject(sorting) : { updatedAt: -1 };
     
         return await DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
       } catch (error) {
@@ -190,7 +190,7 @@ const resolvers = {
         return { affectedRows: 1, returning: updatedDiary };
       } catch (error) {
         console.error('Sooo, there was an error updating the diary:', error);
-        throw new Error('Failed to update diary entry, please try agai');
+        throw new Error('Failed to update diary entry, please try again');
       }
     },
     deleteDiary: async (parent, { _id }) => {

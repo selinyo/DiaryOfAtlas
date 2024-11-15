@@ -39,12 +39,17 @@ export default function ExplorePage() {
    * */
   const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
     variables: { term: searchTerm, limit: 4, offset: offset, sorting, country: country, continent: continent },
+    fetchPolicy: 'network-only'
   });
 
   useEffect(() => {
-    if (country || continent) {
+    if (country || continent || searchTerm) {
       getDiariesSearch({
         variables: { term: searchTerm, limit: 4, offset, country, continent, sorting },
+      });
+    } else{
+      getDiariesSearch({
+        variables: { limit: 4, offset, sorting },
       });
     }
   }, [searchTerm, getDiariesSearch, offset, country, continent, sorting]);
@@ -117,9 +122,6 @@ export default function ExplorePage() {
         onSearch={(term) => {
           setSearchTerm(term);
           setOffset(0);
-          getDiariesSearch({
-            variables: { term, limit: 4, offset: 0, country, continent, sorting },
-          });
         }}
       />
       <Grid container spacing={6} alignItems="center" justifyContent="center">
