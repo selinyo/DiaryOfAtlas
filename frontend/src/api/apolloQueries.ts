@@ -37,6 +37,29 @@ export const GET_COMMENTS = gql`
     }
 `;
 
+export const GET_DIARIES_BY_ID = gql`
+    query GetDiariesByID($diaryId: [ID]) {
+  getDiariesByID(diaryID: $diaryId) {
+    _id
+    title
+    continent
+    country
+    username
+    img
+    description
+    comments {
+      _id
+      userName
+      text
+      createdAt
+      updatedAt
+    }
+    createdAt
+    updatedAt
+  }
+}
+`
+
 export const ADD_DIARY = gql`
   mutation AddDiary(
     $title: String!

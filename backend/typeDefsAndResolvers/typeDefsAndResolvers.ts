@@ -44,7 +44,7 @@ const typeDefs = gql`
 
   type Query {
     getCountries: [Country]
-    getDiaries: [Diary]
+    getDiariesByID(diaryID: [ID]): [Diary]
     getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(
@@ -93,8 +93,11 @@ const resolvers = {
     getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
     },
-    getDiaries: async () => {
-      return await DiaryModel.find();
+    getDiariesByID: async (_, { diaryID }) => {
+      if (diaryID == null){
+        return await DiaryModel.find();
+      }
+      return await DiaryModel.find({_id: {$in: diaryID}});
     },
     getComments: async (_, { diaryID }) => {
       const diary = await DiaryModel.findById(diaryID);

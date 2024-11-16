@@ -3,12 +3,30 @@ import DiaryCard from '../components/TravelDiaryCard';
 import { Container, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
+import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
+import { useQuery } from '@apollo/client';
 
 export default function FavoritePage() {
   const [favorites, setFavorites] = useState<Diary[]>([]);
+  const storedFavorites = localStorage.getItem('favoriteDiaries');
+  const ObjectId = require('mongodb').ObjectID;
+
+  let arr: any = []
+  JSON.parse(storedFavorites!).map((id: string) => arr.push(ObjectId(id)));
+  const {loading, data, error} = useQuery(GET_DIARIES_BY_ID, {
+    variables: { arr },
+    fetchPolicy: 'network-only',
+  });
+
+  setFavorites(data);
+
+  console.log(data)
+
+
 
   function fetchFavoriteRecipes() {
     let arr: Diary[] = [];
+    let likedDiaries: Diary[] = [];
 
     // Favorited diaries will be added to localStorage.
     // So, on render, the component will fetch the diaries from localStorage
@@ -17,17 +35,24 @@ export default function FavoritePage() {
       const storedFavorites = localStorage.getItem('favoriteDiaries');
       if (storedFavorites) {
         arr = JSON.parse(storedFavorites); 
+        likedDiaries = data;
       }
     } catch (e) {
       console.error('Error parsing favorites from localStorage', e);
     }
 
-    setFavorites(arr);
+    setFavorites(likedDiaries);
+  }
+
+  function noe(){
+    console.log("hello")
   }
 
   useEffect(() => {
+   // removeNonexistentDiaries();
+   console.log(favorites);
     fetchFavoriteRecipes();
-  }, []);
+  }, [data]);
 
   return (
     <Container
