@@ -32,19 +32,24 @@ export default function FavoritePage() {
     }
   */
   const [favorites, setFavorites] = useState<Diary[]>([]);
+  const [localStorageArr, setLocalStorageArr] = useState<string[]>(JSON.parse(localStorage.getItem('favoriteDiaries')!))
   const { data: data, loading: loading, error: error } = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) }
+    variables: { diaryId: localStorageArr}
   });
 
   useEffect(() => {
     if(data){
-      console.log(data);
+      console.log(data!);
       console.log("error" + error);
       console.log("load" + loading);
       console.log(data.getDiariesById)
       setFavorites(data.getDiariesById);
     }
   }, [data,favorites]);
+  useEffect(()=>{
+      setLocalStorageArr(JSON.parse(localStorage.getItem('favoriteDiaries')!))
+  },[data,favorites,localStorageArr])
+
 
 
 
