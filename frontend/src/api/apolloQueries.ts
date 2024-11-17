@@ -38,8 +38,8 @@ export const GET_COMMENTS = gql`
 `;
 
 export const GET_DIARIES_BY_ID = gql`
-    query GetDiariesByID($diaryId: [ID]) {
-  getDiariesByID(diaryID: $diaryId) {
+    query GetDiariesById($diaryId: [String]) {
+  getDiariesById(diaryId: $diaryId) {
     _id
     title
     continent

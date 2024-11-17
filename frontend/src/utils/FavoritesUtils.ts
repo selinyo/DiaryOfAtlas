@@ -23,7 +23,7 @@ export function changeFavoriteState(diary: Diary) {
     // If the diary has not been liked, it will be pushed to localStorage and change state to "liked".
     // Else, the diary will be removed from localStorage.
     if (!diaryExists) {
-        favorites.push(diary._id);
+        favorites.push(diary._id.toString());
     } else {
         const updatedFavorites = favorites.filter((fav: string) => fav !== diary._id.toString());
         localStorage.setItem(FAVORITES_KEY, JSON.stringify(updatedFavorites));

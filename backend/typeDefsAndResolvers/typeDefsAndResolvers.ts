@@ -1,8 +1,9 @@
 import { gql } from 'graphql-tag';
 import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
-import mongoose, { Types } from 'mongoose';
+import mongoose from 'mongoose';
 import { parseStringToObject } from './parseStringToObject';
+import {ObjectId, Types} from 'mongoose';
 
 const typeDefs = gql`
   type Country {
@@ -44,7 +45,7 @@ const typeDefs = gql`
 
   type Query {
     getCountries: [Country]
-    getDiariesByID(diaryID: [ID]): [Diary]
+    getDiariesById(diaryId: [String]): [Diary]
     getComments(diaryID: ID!): [Comment]
     getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(
@@ -93,11 +94,15 @@ const resolvers = {
     getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
       return await DiaryModel.find().skip(offset).limit(limit);
     },
-    getDiariesByID: async (_, { diaryID }) => {
-      if (diaryID == null){
+    getDiariesById: async (_, { diaryId }) => {
+      const arr: string[] = diaryId;
+      const objectIdArray = arr.map((id) =>  new mongoose.Types.ObjectId(id));
+      console.log(objectIdArray)
+      console.log(arr)
+      if (diaryId == null || diaryId.length < 0){
         return await DiaryModel.find();
       }
-      return await DiaryModel.find({_id: {$in: diaryID}});
+      return await DiaryModel.find({ _id: { $in: objectIdArray } });
     },
     getComments: async (_, { diaryID }) => {
       const diary = await DiaryModel.findById(diaryID);
