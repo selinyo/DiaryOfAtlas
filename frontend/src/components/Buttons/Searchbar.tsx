@@ -5,41 +5,39 @@ import IconButton from '@mui/material/IconButton';
 //@ts-ignore
 import SearchIcon from '@mui/icons-material/Search';
 
-export default function Searchbar({ onSearch }: {onSearch: (term: string) => void}) {
+export default function Searchbar({ onSearch }: { onSearch: (term: string) => void }) {
   const [inputValue, setInputValue] = useState('');
 
-  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); 
-    onSearch(inputValue);
-    setInputValue(inputValue);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const term = e.target.value;
+    setInputValue(term);
+    onSearch(term);
+    console.log(term)
   };
 
   return (
     <Paper
-      component="form"
-      sx={{ p: '2px 4px',
-        display: 'flex',
-        alignItems: 'center',
-        width: "90%",
-        margin: "2vh",
-        bgcolor: 'secondary.light',
-      }}
-      onSubmit={handleSearch}
-    >
-      <InputBase
-        sx={{ ml: 1, flex: 1,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-        placeholder="Search for diaries"
-        inputProps={{ 'aria-label': 'search for diaries' }}
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
+    component="div"
+    sx={{
+      p: '2px 4px',
+      display: 'flex',
+      alignItems: 'center',
+      width: '90%',
+      margin: '2vh',
+      bgcolor: 'secondary.light',
+    }}
+  >
+    <InputBase
+      sx={{ ml: 1, flex: 1, alignItems: 'center', justifyContent: 'center' }}
+      placeholder="Search for diaries"
+      inputProps={{ 'aria-label': 'search for diaries' }}
+      value={inputValue}
+      onChange={handleInputChange}
+    />
+    <IconButton type="button" sx={{ p: '10px' }} aria-label="search">
+      <SearchIcon />
+    </IconButton>
+  </Paper>
 
-      />
-      <IconButton type="submit" sx={{ p: '10px' }} aria-label="search">
-        <SearchIcon />
-      </IconButton>
-    </Paper>
   );
 }

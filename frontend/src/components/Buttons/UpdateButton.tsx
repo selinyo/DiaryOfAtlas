@@ -17,8 +17,10 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
     img: '',
     description: '',
   });
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
+  
+  // When saving the edit, a GraphQL mutation will change the specific diaries' details.
   const [updateDiary] = useMutation(UPDATE_DIARY, {
     onCompleted: () => {
       handleClose();
@@ -28,6 +30,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
     },
   });
 
+  // Opens a MaterialUI Dialog with the text fields to be edited.
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -36,6 +39,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
     setOpen(false);
   };
 
+  // Handles the field inputs and passes it to a Form.
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });

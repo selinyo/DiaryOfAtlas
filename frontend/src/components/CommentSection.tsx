@@ -25,6 +25,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         }
     }*/
 
+        // Adds a new comment to the database under the specific diaries' "comments"-field.
     const handleAddComment = async (userName: String, text: String) => {
         try {
             await addComment({variables: {diaryID, userName, text}});
@@ -39,11 +40,12 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         e.preventDefault();
 
         const user: string = "Anonymous";
-        if (newComment.trim()) {
+        if (newComment) {
             handleAddComment(user, newComment);
         }
     }
 
+    // Triggers a rerender each time data changes (whenever a comment is added/deleted/edited)
     useEffect(() => {
         if (data && data.getComments){
             setComments((data.getComments));
@@ -53,7 +55,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
     if(loading || error) return
     return (
         <>
-        <Container sx={{
+        <Container aria-label="Comment section" sx={{
             padding:10,
             margin:"auto",
             width:"100",

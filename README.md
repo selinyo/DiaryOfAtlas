@@ -2,6 +2,8 @@
 
 Group 30: IT2810
 
+Link to project: http://it2810-30.idi.ntnu.no/project2/ 
+
 This is a website for writing and viewing travel diaries. Users are able to write a diary entry about a chosen country. It is also possible to interact with diary entries through favoriting, commenting and viewing them on the Explore page. There is no functionality for signup/logging in, so whenever a new diary entry is made, it will belong to a default user "Anonymous". The same holds for commenting, where all comments will be made by a default user "Anonymous" as well. 
 Users are able to switch between darkmode and lightmode by clicking the toggle button to the right in the navbar.
 
@@ -24,16 +26,28 @@ The page where users can create new diary entries.
 ![info](frontend/src/assets/info.png)
 The info page of a diary entry, where users can read more about the entry, and also leave comments.
 
+## Bugs
+#### Favoriting TravelDiaries: 
+As of now the favorite function works by inserting the entire favorited diary into localStorage, and using the information to both render and check the favorited state. This however means that if a user favorites a diary, and another user deletes said diary, then that diary will still show up on the first user's computer, but not on the second user's. This is because the favorite function passes an entire diary into localStorage, which allows it to render full diaries that should not exist. A way to counteract this would be to insert only the diary ID (taken from the database) into localStorage, and check if said ID exists in the database. Then, query the resulting diaries out.
+
+#### Search bar:
+When searching and pressing enter, the input should not disappear. However, it disappears if the input results in zero matching diaries, and if inputs with no matches are searched on multiple times. The entire page rerenders with a "loading.." message also, instead of just modifying the search result.
+
+We aim to fix these bugs in the next iteration.
+
+#### Filtering:
+When filtering, if you press on a filter and then search, it will search for alligible diaries in the database aswell as showing the filter and keep filtered item. This means if you filter, and then search for unalligable diaries, then all filtered diaries should still show. We want to change this so that the search is within the filter for the next iteration. Same for oppospite scenario of searching and then filtering.
+
 ## Tech Stack
 ### Frontend
 The project is made with TypeScript, React and Vite. For styling of components, MaterialUI and CSS was used. MaterialUI is an open-source React component library that provides building blocks for easy styling of components, through their Emotion-based styling solution.
 We have used images from Unsplash API for some of the diaries in our database.
+For fetching the countries and continents, we used the [Countries by Continent](https://www.kaggle.com/datasets/hserdaraltan/countries-by-continent?resource=download) dataset from Kaggle.
 
 ### Backend
 This project uses MongoDB as its NoSQL database, and data querying/modification is done with a GraphQL API. To make use of GraphQL API, an Apollo Server is used to provide the environment for managing and serving these API requests.
 
 We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
-
 
 # Run the project
 To run the project, first clone the project:
@@ -148,6 +162,8 @@ App.tsx is where all Routes for the different pages in the project are contained
 #### [Main.tsx](T30-Project-2/frontend/src/Main.tsx)
 Main.tsx contains App.tsx within a HashRouter, and also sets up connection with Apollo server.
 
+## Dataset
+[Countries by Continent](https://www.kaggle.com/datasets/hserdaraltan/countries-by-continent?resource=download)
 
 
 

@@ -15,6 +15,8 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
     }
   }, [Diary]);
 
+  // Manages the state; if the diary is liked, it will be stored in localStorage.
+  // if the diary is un-liked, it will be removed from localStorage.
   const handleFavoriteChange = () => {
     changeFavoriteState(Diary);
     setIsLiked((prev) => !prev);
