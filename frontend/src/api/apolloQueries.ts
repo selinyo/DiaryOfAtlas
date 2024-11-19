@@ -25,22 +25,6 @@ export const GET_DIARIES_CURSOR = gql`
   }
 `;
 
-export const GET_DIARIES = gql`
-  query GetDiaries {
-    getDiaries {
-      _id
-      title
-      continent
-      country
-      username
-      img
-      description
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
 export const GET_COMMENTS = gql`
     query GetComments($diaryID: ID!) {
         getComments(diaryID: $diaryID) {
@@ -52,6 +36,29 @@ export const GET_COMMENTS = gql`
         }
     }
 `;
+
+export const GET_DIARIES_BY_ID = gql`
+    query GetDiariesById($diaryId: [String]) {
+  getDiariesById(diaryId: $diaryId) {
+    _id
+    title
+    continent
+    country
+    username
+    img
+    description
+    comments {
+      _id
+      userName
+      text
+      createdAt
+      updatedAt
+    }
+    createdAt
+    updatedAt
+  }
+}
+`
 
 export const ADD_DIARY = gql`
   mutation AddDiary(
@@ -82,8 +89,8 @@ export const ADD_DIARY = gql`
 `;
 
 export const SEARCH_FOR_DIARIES = gql`
-  query GetDiariesSearch($term: String, $limit: Int, $offset: Int, $selectedCountry: String, $selectedContinent: String, $sorting: String) {
-    getDiariesSearch(term: $term, limit: $limit, offset: $offset, selectedCountry: $selectedCountry, selectedContinent: $selectedContinent, sorting: $sorting) {
+  query GetDiariesSearch($term: String, $limit: Int, $offset: Int, $sorting: String, $country: String, $continent: String) {
+    getDiariesSearch(term: $term, limit: $limit, offset: $offset, sorting: $sorting, country: $country, continent: $continent) {
       _id
       continent
       country

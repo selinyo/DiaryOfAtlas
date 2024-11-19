@@ -19,12 +19,14 @@ import {
 import { ADD_DIARY, GET_COUNTRIES } from '../api/apolloQueries';
 import { useMutation, useQuery } from '@apollo/client';
 import { Country } from '../models/ApiSchema';
+import { useFilterStore } from '../store/DiariesChangeStore';
 
 function CreatePage() {
   const [error, setError] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<String>();
   const [selectedContinent, setSelectedContinent] = useState<String>();
+  const {setOffset} = useFilterStore();
 
   const navigate = useNavigate();
 
@@ -54,6 +56,11 @@ function CreatePage() {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+
+  const handleNavigate = () => {
+    setOffset(0);
+    navigate('/ExplorePage', { state: { refresh: Date.now() } });
+  };
   
 
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -78,7 +85,7 @@ function CreatePage() {
   //When closing the Dialog, the user will be redirected to the Explore Page.
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    navigate('/ExplorePage')
+    handleNavigate();
   };
 
   return (
@@ -121,7 +128,7 @@ function CreatePage() {
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => navigate('/ExplorePage')}>OK</Button>
+          <Button onClick={(handleNavigate)}>OK</Button>
         </DialogActions>
       </Dialog>
     </>

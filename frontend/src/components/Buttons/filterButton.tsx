@@ -12,28 +12,26 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useQuery } from '@apollo/client';
 import { GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
+import { useFilterStore } from '../../store/DiariesChangeStore';
 
-interface FilterButtonProps {
-  setSelectedCountry: (country: string) => void;
-  setSelectedContinent: (continent: string) => void;
-  selectedCountry: string;
-  selectedContinent: string;
-  resetOffset: () => void,
-}
-
-export default function FilterButton({
-  setSelectedCountry,
-  setSelectedContinent,
-  selectedCountry,
-  selectedContinent,
-  resetOffset, 
-}: FilterButtonProps) {
+export default function FilterButton() {
   const [anchorEl, setAnchorEl] = React.useState<{ [key: string]: HTMLElement | null }>({
     country: null,
     continent: null,
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
-  const allCountries: string[] = [];
+  const { country, setCountry } = useFilterStore();
+  const { continent, setContinent } = useFilterStore();
+  const { setOffset } = useFilterStore();
+
+  const handleFilterChange = (newCountry: string, newContinent: string) => {
+    const currentContinent = continent == newContinent ? '' : newContinent;
+    const currentCountry = country == newCountry ? '' : newCountry;
+    setContinent(currentContinent);
+    setCountry(currentCountry);
+    setOffset(0);
+    setAnchorEl({ ...anchorEl, continent: null });
+  };
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
@@ -45,55 +43,71 @@ export default function FilterButton({
     setAnchorEl({ ...anchorEl, [menuType]: event.currentTarget });
   };
 
+  const filteredCountries = continent
+    ? data?.getCountries.filter((countryItem: Country) => countryItem.Continent === continent)
+    : data?.getCountries;
+
   const handleClose = () => {
-    setDrawerOpen(false)
+    setDrawerOpen(false);
     setAnchorEl({ country: null, continent: null });
   };
 
   const handleOpen = () => {
-    console.log("Drawer opened"); 
+    console.log('Drawer opened');
   };
 
   const countryOpen = Boolean(anchorEl.country);
   const continentOpen = Boolean(anchorEl.continent);
 
-  const handleMenuItemCountryClick = (country: Country) => {
-    if (selectedCountry == country.Country) {
-      setSelectedCountry('');
-    } else {
-      allCountries.push(country.Country)
-      console.log(allCountries);
-      setSelectedCountry(allCountries?.at(-1) || '');
-      setSelectedContinent('');
-    }
-    resetOffset();
-    setSelectedContinent(''); 
-    handleClose();
-  };
-
-  const handleMenuItemContClick = (continent: string) => {
-    if (selectedContinent === continent) {
-      setSelectedContinent('');
-    } else {
-      setSelectedContinent(continent);
-      setSelectedCountry('');
-    }
-    resetOffset();
-    setSelectedCountry(''); 
-    handleClose();
-  };
-
   const list = () => (
     <Box sx={{ width: 250 }} role="presentation" onKeyDown={handleClose}>
       <List>
         <ListItem>
-          <Typography variant="h6">Filter by a country:</Typography>
+          <Typography variant="h6">Filter by a continent:</Typography>
+        </ListItem>
+        <ListItem disablePadding>
+          <ListItemButton onClick={handleMenuClick('continent')}>
+            <ListItemIcon>
+              <Button
+                aria-controls={continentOpen ? 'menu1' : undefined}
+                aria-haspopup="true"
+                aria-expanded={continentOpen ? 'true' : undefined}
+                variant="contained"
+                disableElevation
+                endIcon={<ArrowDownwardIcon />}
+              >
+                Continent
+              </Button>
+            </ListItemIcon>
+          </ListItemButton>
+          <Menu id="menu1" anchorEl={anchorEl.continent} open={continentOpen} onClose={handleClose}>
+            {continents.map((continentItem: string) => (
+              <MenuItem
+                key={continentItem}
+                selected={continent === continentItem}
+                onClick={() => {
+                  handleFilterChange('', continentItem);
+                }}
+              >
+                {continentItem}
+              </MenuItem>
+            ))}
+          </Menu>
+        </ListItem>
+        <ListItem>
+          <Typography>{continent || 'No continents selected'}</Typography>
+        </ListItem>
+      </List>
+      <Divider />
+      <List>
+        <ListItem>
+          <Typography variant="h6">Filter by countries:</Typography>
         </ListItem>
         <ListItem disablePadding>
           <ListItemButton onClick={handleMenuClick('country')}>
             <ListItemIcon>
               <Button
-                aria-controls={countryOpen ? 'menu1' : undefined}
+                aria-controls={countryOpen ? 'menu2' : undefined}
                 aria-haspopup="true"
                 aria-expanded={countryOpen ? 'true' : undefined}
                 variant="contained"
@@ -104,56 +118,22 @@ export default function FilterButton({
               </Button>
             </ListItemIcon>
           </ListItemButton>
-          <Menu id="menu1" anchorEl={anchorEl.country} open={countryOpen} onClose={handleClose}>
-            {data?.getCountries.map((country: Country) => (
+          <Menu id="menu2" anchorEl={anchorEl.country} open={countryOpen} onClose={handleClose}>
+            {filteredCountries.map((countryItem: Country) => (
               <MenuItem
-                key={country.Country}
-                onClick={() => handleMenuItemCountryClick(country)}
-                selected={selectedCountry === country.Country} 
+                key={countryItem.Country}
+                selected={country === countryItem.Country}
+                onClick={() => {
+                  handleFilterChange(countryItem.Country, continent!);
+                }}
               >
-                {country.Country}
+                {countryItem.Country}
               </MenuItem>
             ))}
           </Menu>
         </ListItem>
         <ListItem>
-          <Typography>{selectedCountry || 'No countries selected'}</Typography>
-        </ListItem>
-      </List>
-      <Divider />
-      <List>
-        <ListItem>
-          <Typography variant="h6">Filter by continents:</Typography>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton onClick={handleMenuClick('continent')}>
-            <ListItemIcon>
-              <Button
-                aria-controls={continentOpen ? 'menu2' : undefined}
-                aria-haspopup="true"
-                aria-expanded={continentOpen ? 'true' : undefined}
-                variant="contained"
-                disableElevation
-                endIcon={<ArrowDownwardIcon />}
-              >
-                Continents
-              </Button>
-            </ListItemIcon>
-          </ListItemButton>
-          <Menu id="menu2" anchorEl={anchorEl.continent} open={continentOpen} onClose={handleClose}>
-            {continents.map((continent: string) => (
-              <MenuItem
-                key={continent}
-                onClick={() => handleMenuItemContClick(continent)}
-                selected={selectedContinent === continent}
-              >
-                {continent}
-              </MenuItem>
-            ))}
-          </Menu>
-        </ListItem>
-        <ListItem>
-          <Typography>{selectedContinent || 'No continents selected'}</Typography>
+          <Typography>{country || 'No countries selected'}</Typography>
         </ListItem>
       </List>
     </Box>
@@ -161,15 +141,10 @@ export default function FilterButton({
 
   return (
     <div>
-    <Button onClick={() => setDrawerOpen(true)}>FILTERS</Button>
-    <SwipeableDrawer
-      anchor='left'
-      onOpen={handleOpen}
-      open={drawerOpen} 
-      onClose={handleClose} 
-    >
-      {list()}
-    </SwipeableDrawer>
-  </div>
+      <Button onClick={() => setDrawerOpen(true)}>FILTERS</Button>
+      <SwipeableDrawer anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
+        {list()}
+      </SwipeableDrawer>
+    </div>
   );
 }

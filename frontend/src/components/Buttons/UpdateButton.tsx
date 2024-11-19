@@ -10,8 +10,10 @@ import DialogTitle from '@mui/material/DialogTitle';
 import React, { useState } from 'react';
 import { UPDATE_DIARY } from '../../api/apolloQueries';
 import { useMutation } from '@apollo/client';
+import { useFilterStore } from '../../store/DiariesChangeStore';
 
 export function UpdateButton({ diaryId }: {diaryId: String}) {
+  const { setOffset } = useFilterStore();
   const [formData, setFormData] = useState({
     title: '',
     img: '',
@@ -23,6 +25,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
   // When saving the edit, a GraphQL mutation will change the specific diaries' details.
   const [updateDiary] = useMutation(UPDATE_DIARY, {
     onCompleted: () => {
+      setOffset(0);
       handleClose();
     },
     onError: (error: any) => {
@@ -57,7 +60,6 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
           description: formData.description,
         },
       });
-      window.location.reload()
     } catch (error) {
       console.error("Failed to update diary:", error);
     }
@@ -81,7 +83,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
         <DialogTitle>Edit diary: </DialogTitle>
         <DialogContent>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
+          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange}/>
           <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
           <TextField
             label="Description"
