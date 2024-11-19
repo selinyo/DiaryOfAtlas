@@ -9,7 +9,12 @@ export default defineConfig({
     open: true,
   },
   test: {
-    globals: true,
     environment: 'jsdom',
-  },
+    setupFiles: ['./src/test/setup.ts'],
+    globals: true,
+    coverage: {
+      provider: 'v8', // or 'v8',
+      reporter: ['text', 'json', 'html'],
+    },
+  }
 });

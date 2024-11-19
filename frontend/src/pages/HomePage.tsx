@@ -25,10 +25,9 @@ export default function HomePage() {
           pd: '2px',
           mx: 2,
         }}>
-          <Typography variant={'h2'}
+          <Typography id={'title'} variant={'h2'}
                       sx={{ fontSize:"calc(30px + 2vw)",
-                        color: 'inherit',
-                        '&:hover': { color: 'primary.dark' },
+                        color: 'inherit'
                             }}>
             Welcome to Diary of Atlas
           </Typography>

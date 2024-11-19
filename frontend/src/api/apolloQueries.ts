@@ -47,13 +47,6 @@ export const GET_DIARIES_BY_ID = gql`
     username
     img
     description
-    comments {
-      _id
-      userName
-      text
-      createdAt
-      updatedAt
-    }
     createdAt
     updatedAt
   }

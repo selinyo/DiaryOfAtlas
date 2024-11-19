@@ -97,8 +97,6 @@ const resolvers = {
     getDiariesById: async (_, { diaryId }) => {
       const arr: string[] = diaryId;
       const objectIdArray = arr.map((id) =>  new mongoose.Types.ObjectId(id));
-      console.log(objectIdArray)
-      console.log(arr)
       if (diaryId == null || diaryId.length < 0){
         return await DiaryModel.find();
       }

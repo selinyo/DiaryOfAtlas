@@ -6,12 +6,12 @@ export interface Diary {
   title: string;
   continent: string,
   country: string,
-  userId: string | null,
-  username: string | null;
-  img: string | null;
-  description: string;
-  createdAt: string,
-  updatedAt: string,
+  username: string,
+  img: string | null,
+  description: string,
+  //comments: [CommentProps],
+  createdAt: number,
+  updatedAt: number,
 }
 
 export interface Country {
@@ -25,10 +25,9 @@ export interface Country {
 export interface CommentProps {
   userName: string;
   _id: ObjectId;
-  //diaryID: ObjectId,
   text: string,
-  createdAt: String;
-  updatedAt: String;
+  createdAt: number;
+  updatedAt: number;
   onUpdate?: any;
   onDelete?: any;
 };

@@ -81,6 +81,8 @@ function Navbar() {
                 backgroundColor: 'primary.dark',
                 color: 'secondary.light'
               },
+              cursor: 'pointer'
+
             }}
           >
             <PublicIcon sx={{
@@ -153,6 +155,7 @@ function Navbar() {
                 backgroundColor: 'primary.dark',
                 color: 'secondary.light'
               },
+              cursor: 'pointer'
             }}
           >
             <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
