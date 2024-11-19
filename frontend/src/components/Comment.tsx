@@ -12,32 +12,30 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
     // const handleDelete = () => {
     //     onDelete(diaryID, _id);
     // };
+  const createdAt = new Date(0);
+  createdAt.setUTCMilliseconds(updatedAt)
 
-
-
-    return (
-
-        <Container aria-label="comment" sx={{color:"primary.contrastText"}}>
+  return (
+    <Container aria-label="comment" sx={{color:"primary.contrastText"}}>
             <h4>By: {userName}</h4>
             <Typography>
                 {//@ts-ignore
-                }Written {new Date(updatedAt).toLocaleString()}
+                }Written at:  {createdAt.toDateString()}
             </Typography>
             <br/>
             <Typography>
                 {text}
             </Typography>
-
-        </Container>
+    </Container>
     )
 }
 /*
-           <IconButton>
-               <EditIcon />
-           </IconButton>
-           <IconButton>
-               <DeleteIcon />
-           </IconButton>
-           */
+<IconButton>
+   <EditIcon />
+</IconButton>
+<IconButton>
+   <DeleteIcon />
+</IconButton>
+*/
 export default Comment;
 

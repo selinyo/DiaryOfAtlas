@@ -16,6 +16,8 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         variables: {diaryID}
     });
 
+
+
     /*
     const handleDelete = async (_id: string) => {
         try {
@@ -53,6 +55,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
         }
         
     }, [data]);
+
     if(loading || error) return
     return (
         <>
@@ -92,7 +95,8 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
             
             {Object.values(comments).reverse().map((comment: CommentProps) =>
                 <Comment key={comment._id.toString()}userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
-                text={comment.text} onUpdate={undefined} onDelete={undefined}  createdAt={comment.createdAt}/>
+                text={comment.text} onUpdate={undefined} onDelete={undefined}
+                         createdAt={comment.createdAt}/>
             )}
             
         </Container>
