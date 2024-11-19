@@ -3,6 +3,10 @@ import { Diary } from '../models/ApiSchema.ts';
 import CommentSection from './CommentSection.tsx';
 
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
+  const createdAt = new Date(0);
+  const updatedAt = new Date(0);
+  createdAt.setUTCMilliseconds(diary.createdAt!)
+  updatedAt.setUTCMilliseconds(diary.updatedAt!)
 
   return(
     <Container maxWidth={false} disableGutters
@@ -33,12 +37,12 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
         <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
           Time the diary was created:
         </Typography>
-        {new Date(diary.createdAt!).toDateString()}
+        {createdAt.toDateString()}
         <br/>
         <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
           Time the diary was updated:
         </Typography>
-          {new Date(diary.updatedAt!).toDateString()}
+          {updatedAt.toDateString()}
           <br/>
         <Typography variant="body2" sx={{ textAlign: 'justify', marginTop: 2 }}>
           {diary.description}
