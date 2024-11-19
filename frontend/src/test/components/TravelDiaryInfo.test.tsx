@@ -109,9 +109,7 @@ describe('TravelDiaryInfoRender', () => {
   beforeEach(() => {
     render(
       <MockedProvider mocks={mocks} addTypename={false}>
-        <MemoryRouter>
         <TravelDiaryInfo diary={mockDiary} />
-        </MemoryRouter>
       </MockedProvider>
 
     );
