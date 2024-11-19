@@ -81,7 +81,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
         <DialogTitle>Edit diary: </DialogTitle>
         <DialogContent>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
+          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange}/>
           <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
           <TextField
             label="Description"

@@ -120,7 +120,7 @@ const resolvers = {
           ];
         }
     
-        const sortedObject = sorting ? parseStringToObject(sorting) : { updatedAt: -1 };
+        const sortedObject = sorting ? parseStringToObject(sorting) : { createdAt: -1 };
     
         return await DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
       } catch (error) {

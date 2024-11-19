@@ -1,18 +1,19 @@
-import { useState } from 'react';
 import Paper from '@mui/material/Paper';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
 //@ts-ignore
 import SearchIcon from '@mui/icons-material/Search';
+import { useFilterStore } from '../../store/FilterStore';
 
-export default function Searchbar({ onSearch }: { onSearch: (term: string) => void }) {
-  const [inputValue, setInputValue] = useState('');
+export default function Searchbar() {
+  const { searchTerm, setSearchTerm } = useFilterStore();
+  const { setOffset } = useFilterStore();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const term = e.target.value;
-    setInputValue(term);
-    onSearch(term);
-    console.log(term)
+    setSearchTerm(term);
+    sessionStorage.setItem("search", term);
+    setOffset(0);
   };
 
   return (
@@ -31,7 +32,7 @@ export default function Searchbar({ onSearch }: { onSearch: (term: string) => vo
       sx={{ ml: 1, flex: 1, alignItems: 'center', justifyContent: 'center' }}
       placeholder="Search for diaries"
       inputProps={{ 'aria-label': 'search for diaries' }}
-      value={inputValue}
+      value={searchTerm || ""}
       onChange={handleInputChange}
     />
     <IconButton type="button" sx={{ p: '10px' }} aria-label="search">

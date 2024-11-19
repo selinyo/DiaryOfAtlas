@@ -12,19 +12,26 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useQuery } from '@apollo/client';
 import { GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
+import { useFilterStore } from '../../store/FilterStore';
 
-interface FilterButtonProps {
-  country: string;
-  continent: string;
-  onFilterChange: (country: string, continent: string) => void;
-}
-
-export default function FilterButton({country, continent, onFilterChange}:FilterButtonProps){
+export default function FilterButton(){
   const [anchorEl, setAnchorEl] = React.useState<{ [key: string]: HTMLElement | null }>({
     country: null,
     continent: null,
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
+  const {country, setCountry} = useFilterStore();
+  const {continent, setContinent} = useFilterStore();
+  const {setOffset} = useFilterStore();
+
+  const handleFilterChange = (newCountry: string, newContinent: string) => {
+    const currentContinent = continent == newContinent? '' :  newContinent;
+    const currentCountry = country == newCountry? '' :  newCountry;
+    setContinent(currentContinent);
+    setCountry(currentCountry);
+    setOffset(0);
+    setAnchorEl({ ...anchorEl, continent: null });
+  };
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
@@ -77,13 +84,9 @@ export default function FilterButton({country, continent, onFilterChange}:Filter
             {continents.map((continentItem: string) => (
               <MenuItem
                 key={continentItem}
+                selected={continent===continentItem}
                 onClick={() => {
-                  onFilterChange(
-                    '',
-                    continent == continentItem ? '' : 
-                    continentItem
-                  );
-                  setAnchorEl({ ...anchorEl, continent: null });
+                  handleFilterChange("", continentItem);
                 }}
               >
                 {continentItem}
@@ -119,12 +122,9 @@ export default function FilterButton({country, continent, onFilterChange}:Filter
             {filteredCountries.map((countryItem: Country) => (
               <MenuItem
                 key={countryItem.Country}
+                selected={country === countryItem.Country}
                 onClick={() => {
-                  onFilterChange(
-                    country == countryItem.Country ? '' : countryItem.Country,
-                    continent
-                  );
-                  setAnchorEl({ ...anchorEl, country: null });
+                  handleFilterChange(countryItem.Country, continent!);
                 }}
               >
                 {countryItem.Country}
