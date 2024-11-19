@@ -16,7 +16,7 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
 
 
     return (
-        <>
+
         <Container aria-label="comment" sx={{color:"primary.contrastText"}}>
             <h4>By: {userName}</h4>
             <Typography>
@@ -29,7 +29,6 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
             </Typography>
 
         </Container>
-        </>
     )
 }
 /*

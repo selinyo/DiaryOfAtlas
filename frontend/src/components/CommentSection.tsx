@@ -6,6 +6,7 @@ import { CommentProps, CommentSectionProps } from '../models/ApiSchema';
 import { Button, Container, TextField } from '@mui/material';
 
 const CommentSection = ({diaryID}: CommentSectionProps) => {
+
     const [newComment, setNewComment] = useState('');
     const [comments, setComments] = useState<CommentProps[]>([]);
     const [addComment] = useMutation(ADD_COMMENT);
@@ -55,7 +56,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
     if(loading || error) return
     return (
         <>
-        <Container aria-label="Comment section" sx={{
+        <Container key={"CommentSectionContainer"} aria-label="Comment section" sx={{
             padding:10,
             margin:"auto",
             width:"100",
@@ -90,7 +91,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
             
             
             {Object.values(comments).reverse().map((comment: CommentProps) =>
-                <Comment userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
+                <Comment key={comment._id.toString()}userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
                 text={comment.text} onUpdate={undefined} onDelete={undefined}  createdAt={comment.createdAt}/>
             )}
             

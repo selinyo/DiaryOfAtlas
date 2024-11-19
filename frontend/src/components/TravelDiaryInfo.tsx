@@ -33,12 +33,12 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
         <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
           Time the diary was created:
         </Typography>
-        {new Date(diary.createdAt!).toLocaleString()}
+        {new Date(diary.createdAt!).toDateString()}
         <br/>
         <Typography variant="body1" sx={{ color: 'text.primary', marginBottom: 2 }}>
           Time the diary was updated:
         </Typography>
-          {new Date(diary.updatedAt!).toLocaleString()}
+          {new Date(diary.updatedAt!).toDateString()}
           <br/>
         <Typography variant="body2" sx={{ textAlign: 'justify', marginTop: 2 }}>
           {diary.description}
