@@ -26,6 +26,7 @@ export default function TravelDiaryCard(
     <>
     {matches ? (
         <Card
+          className={destination.title}
           sx={{
             bgcolor: 'secondary.dark',
             padding: 5,
