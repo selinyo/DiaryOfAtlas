@@ -12,21 +12,21 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useQuery } from '@apollo/client';
 import { GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
-import { useFilterStore } from '../../store/FilterStore';
+import { useFilterStore } from '../../store/DiariesChangeStore';
 
-export default function FilterButton(){
+export default function FilterButton() {
   const [anchorEl, setAnchorEl] = React.useState<{ [key: string]: HTMLElement | null }>({
     country: null,
     continent: null,
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
-  const {country, setCountry} = useFilterStore();
-  const {continent, setContinent} = useFilterStore();
-  const {setOffset} = useFilterStore();
+  const { country, setCountry } = useFilterStore();
+  const { continent, setContinent } = useFilterStore();
+  const { setOffset } = useFilterStore();
 
   const handleFilterChange = (newCountry: string, newContinent: string) => {
-    const currentContinent = continent == newContinent? '' :  newContinent;
-    const currentCountry = country == newCountry? '' :  newCountry;
+    const currentContinent = continent == newContinent ? '' : newContinent;
+    const currentCountry = country == newCountry ? '' : newCountry;
     setContinent(currentContinent);
     setCountry(currentCountry);
     setOffset(0);
@@ -48,12 +48,12 @@ export default function FilterButton(){
     : data?.getCountries;
 
   const handleClose = () => {
-    setDrawerOpen(false)
+    setDrawerOpen(false);
     setAnchorEl({ country: null, continent: null });
   };
 
   const handleOpen = () => {
-    console.log("Drawer opened"); 
+    console.log('Drawer opened');
   };
 
   const countryOpen = Boolean(anchorEl.country);
@@ -69,12 +69,12 @@ export default function FilterButton(){
           <ListItemButton onClick={handleMenuClick('continent')}>
             <ListItemIcon>
               <Button
-                 aria-controls={continentOpen ? 'menu1' : undefined}
-                 aria-haspopup="true"
-                 aria-expanded={continentOpen ? 'true' : undefined}
-                 variant="contained"
-                 disableElevation
-                 endIcon={<ArrowDownwardIcon />}
+                aria-controls={continentOpen ? 'menu1' : undefined}
+                aria-haspopup="true"
+                aria-expanded={continentOpen ? 'true' : undefined}
+                variant="contained"
+                disableElevation
+                endIcon={<ArrowDownwardIcon />}
               >
                 Continent
               </Button>
@@ -84,9 +84,9 @@ export default function FilterButton(){
             {continents.map((continentItem: string) => (
               <MenuItem
                 key={continentItem}
-                selected={continent===continentItem}
+                selected={continent === continentItem}
                 onClick={() => {
-                  handleFilterChange("", continentItem);
+                  handleFilterChange('', continentItem);
                 }}
               >
                 {continentItem}
@@ -141,15 +141,10 @@ export default function FilterButton(){
 
   return (
     <div>
-    <Button onClick={() => setDrawerOpen(true)}>FILTERS</Button>
-    <SwipeableDrawer
-      anchor='left'
-      onOpen={handleOpen}
-      open={drawerOpen} 
-      onClose={handleClose} 
-    >
-      {list()}
-    </SwipeableDrawer>
-  </div>
+      <Button onClick={() => setDrawerOpen(true)}>FILTERS</Button>
+      <SwipeableDrawer anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
+        {list()}
+      </SwipeableDrawer>
+    </div>
   );
 }

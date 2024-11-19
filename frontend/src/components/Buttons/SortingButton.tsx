@@ -1,12 +1,12 @@
 import { ExpandLess, ExpandMore } from '@mui/icons-material';
 import { Box, Collapse, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { useState } from 'react';
-import { useFilterStore } from '../../store/FilterStore';
+import { useFilterStore } from '../../store/DiariesChangeStore';
 
 const SortingButton = () => {
   const [open, setOpen] = useState(false);
-  const {setSorting} = useFilterStore();
-  const {setOffset} = useFilterStore();
+  const { setSorting } = useFilterStore();
+  const { setOffset } = useFilterStore();
 
   const handleMenu = () => {
     setOpen(!open);
@@ -14,7 +14,7 @@ const SortingButton = () => {
 
   const handleSorting = (criteria: string) => {
     setSorting(criteria);
-    sessionStorage.setItem("sorting", criteria)
+    sessionStorage.setItem('sorting', criteria);
     setOffset(0);
   };
 

@@ -26,6 +26,7 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
     country: "",
     continent: "",
     offset: 0,
+    favorites: [],
     setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
     setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
     setSorting: (sorting: string) => set(() => ({ sorting })),

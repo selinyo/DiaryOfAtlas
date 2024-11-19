@@ -5,7 +5,7 @@ import { Diary } from '../models/ApiSchema';
 import { Container, Grid2, Typography } from '@mui/material';
 import DiaryCard from '../components/TravelDiaryCard';
 import { useDebounce } from 'use-debounce';
-import { useFilterStore } from '../store/FilterStore';
+import { useFilterStore } from '../store/DiariesChangeStore';
 
 const ExplorePageContents = () => {
   const { diaries, setDiaries } = useFilterStore();
@@ -71,35 +71,35 @@ const ExplorePageContents = () => {
 
   return (
     <Container maxWidth="xl">
-    <Grid2
-      container
-      spacing={3}
-      alignItems="stretch"
-      justifyContent="center"
-      sx={{
-        padding: '16px',
-      }}
-    >
-      {diaries.length > 0 ? (
-        diaries.map((diary: Diary) => {
-          return (
-            <Grid2
-              key={diary.id}
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-              }}
-            >
+      <Grid2
+        container
+        spacing={3}
+        alignItems="stretch"
+        justifyContent="center"
+        sx={{
+          padding: '16px',
+        }}
+      >
+        {diaries.length > 0 ? (
+          diaries.map((diary: Diary) => {
+            return (
+              <Grid2
+                key={diary.id}
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
                 <DiaryCard destination={diary} />
-            </Grid2>
-          );
-        })
-      ) : (
-        <Typography>No diaries available.</Typography>
-      )}
-    </Grid2>
-    <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />
-  </Container>
+              </Grid2>
+            );
+          })
+        ) : (
+          <Typography>No diaries available.</Typography>
+        )}
+      </Grid2>
+      <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />
+    </Container>
   );
 };
 

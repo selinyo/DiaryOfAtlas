@@ -1,4 +1,4 @@
-import ExplorePageContents from '../components/ExplorePageContents.tsx';
+import ExplorePageContents from '../hooks/ExplorePageContents.tsx';
 import { Container, Typography } from '@mui/material';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 //@ts-ignore

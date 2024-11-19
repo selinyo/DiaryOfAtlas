@@ -1,15 +1,14 @@
-import { ObjectId, MongoClient } from 'mongodb';
 import Grid from '@mui/material/Grid2';
 import DiaryCard from '../components/TravelDiaryCard';
 import { Container, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect} from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
 import { changeFavoriteState } from '../utils/FavoritesUtils.ts';
+import { useFavoriteStore } from '../store/FavoriteStore.ts';
 
 export default function FavoritePage() {
-
   //const readFileAsync = util.promisify(fs.readFile)
   /*
     function fetchFavoriteRecipes() {
@@ -31,22 +30,17 @@ export default function FavoritePage() {
       setFavorites(likedDiaries);
     }
   */
-  const [favorites, setFavorites] = useState<Diary[]>([]);
-  const { data: data, loading: loading, error: error } = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) }
+
+  const {favorites, setFavorites} = useFavoriteStore();
+  const { data: data } = useQuery(GET_DIARIES_BY_ID, {
+    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) },
   });
 
   useEffect(() => {
-    if(data){
-      console.log(data);
-      console.log("error" + error);
-      console.log("load" + loading);
-      console.log(data.getDiariesById)
+    if (data) {
       setFavorites(data.getDiariesById);
     }
-  }, [data,favorites]);
-
-
+  }, [data, favorites]);
 
   return (
     <Container
@@ -61,21 +55,24 @@ export default function FavoritePage() {
         margin: '0 auto',
         overflowY: 'auto',
         padding: '20px',
-        bgcolor: 'background.default'
+        bgcolor: 'background.default',
       }}
     >
-      <Typography variant='h4'
-                  sx={{ marginBottom: 3, color: 'text.primary', fontSize: 'calc(10px + 2vw)', fontWeight: 'medium' }}>
+      <Typography
+        variant="h4"
+        sx={{ marginBottom: 3, color: 'text.primary', fontSize: 'calc(10px + 2vw)', fontWeight: 'medium' }}
+      >
         These are your favorites:
       </Typography>
-      <Grid alignItems='center' justifyContent='center' container spacing={6} direction='row'>
+      <Grid alignItems="center" justifyContent="center" container spacing={6} direction="row">
         {favorites && favorites.length > 0 ? (
-          favorites.map((diary: Diary) => <DiaryCard key={diary.id} destination={diary}
-                                                     onFavoriteChanged={changeFavoriteState} />)
+          favorites.map((diary: Diary) => (
+            <DiaryCard key={diary.id} destination={diary} onFavoriteChanged={() => changeFavoriteState} />
+          ))
         ) : (
           <Typography>No diaries available.</Typography>
         )}
       </Grid>
     </Container>
   );
-};
+}

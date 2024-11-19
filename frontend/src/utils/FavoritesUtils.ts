@@ -16,7 +16,6 @@ export function getFavoriteState(diary: Diary): boolean {
 }
 
 export function changeFavoriteState(diary: Diary) {
-    
     const favorites = getFavorites();
     const diaryExists = favorites.some((fav: string) => fav === diary._id.toString());
 
@@ -35,7 +34,7 @@ export function changeFavoriteState(diary: Diary) {
 
 // Remove all diaries from localStorage that doesn't exist in the database
 export function removeNonexistentDiaries() {
-    const { getDiariesSearch, loading, data, error } = FetchAllDiaries();
+    const { data, error } = FetchAllDiaries();
     const diaries = data?.getDiariesSearch || [];
     const localDiaries = getFavorites();
 

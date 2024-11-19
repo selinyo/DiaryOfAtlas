@@ -1,4 +1,4 @@
-import { useLazyQuery, useQuery } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client";
 import { SEARCH_FOR_DIARIES } from "../api/apolloQueries";
 
 export default function FetchAllDiaries() {
