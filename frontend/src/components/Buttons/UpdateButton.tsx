@@ -57,7 +57,6 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
           description: formData.description,
         },
       });
-      window.location.reload()
     } catch (error) {
       console.error("Failed to update diary:", error);
     }

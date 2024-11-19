@@ -30,12 +30,12 @@ const SortingButton = () => {
         <List>
           <ListItem disablePadding>
             <ListItemButton onClick={() => handleSorting('createdAt:Ascending')}>
-              <ListItemText primary="Newest diaries" />
+              <ListItemText primary="Oldest diaries" />
             </ListItemButton>
           </ListItem>
           <ListItem disablePadding>
             <ListItemButton onClick={() => handleSorting('createdAt:Descending')}>
-              <ListItemText primary="Oldest diaries" />
+              <ListItemText primary="Newest diaries" />
             </ListItemButton>
           </ListItem>
           <ListItem>

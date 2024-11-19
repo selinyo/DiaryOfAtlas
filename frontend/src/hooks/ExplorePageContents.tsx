@@ -24,16 +24,10 @@ const ExplorePageContents = () => {
   });
 
   useEffect(() => {
-    if (country || continent || searchTerm) {
-      getDiariesSearch({
-        variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting },
-      });
-    } else {
-      getDiariesSearch({
-        variables: { limit: 4, offset: offset, sorting },
-      });
-    }
-  }, [debounceTerm, offset, country, continent, sorting]);
+        getDiariesSearch({
+          variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting }
+        });
+  }, [debounceTerm, offset, country, continent, sorting, diaries]);
 
   useEffect(() => {
     if (data?.getDiariesSearch) {
