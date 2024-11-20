@@ -2,18 +2,20 @@ import { useLazyQuery } from '@apollo/client';
 import { SEARCH_FOR_DIARIES } from '../api/apolloQueries';
 import { useEffect, useRef } from 'react';
 import { Diary } from '../models/ApiSchema';
-import { Container, Grid2, Typography } from '@mui/material';
-import DiaryCard from '../components/TravelDiaryCard';
+import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
+import DiaryCard from '../components/DiaryCard.tsx';
 import { useDebounce } from 'use-debounce';
 import { useFilterStore } from '../store/DiariesChangeStore';
 
 const ExplorePageContents = () => {
+
   const { diaries, setDiaries } = useFilterStore();
   const { country } = useFilterStore();
   const { continent } = useFilterStore();
   const { searchTerm } = useFilterStore();
   const { offset, setOffset } = useFilterStore();
   const { sorting } = useFilterStore();
+  const matches = useMediaQuery('(min-width:600px)')
 
   const lastItemRef = useRef<HTMLDivElement | null>(null);
   const [debounceTerm] = useDebounce(searchTerm, 500);
@@ -22,6 +24,7 @@ const ExplorePageContents = () => {
     variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
     fetchPolicy: 'network-only',
   });
+
 
   useEffect(() => {
         getDiariesSearch({
@@ -84,7 +87,7 @@ const ExplorePageContents = () => {
                   flexDirection: 'column',
                 }}
               >
-                <DiaryCard destination={diary} />
+                <DiaryCard destination={diary} desktop={matches} />
               </Grid2>
             );
           })
