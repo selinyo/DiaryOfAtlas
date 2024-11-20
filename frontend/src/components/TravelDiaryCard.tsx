@@ -73,11 +73,10 @@ export default function TravelDiaryCard(
       <Card
         sx={{
           bgcolor: 'secondary.dark',
-          padding: 2,
+          padding: 1,
           justifyContent: 'center',
           alignItems: 'center',
           textAlign: 'center',
-          width: '70vw',
           borderRadius: '10px',
           transition: 'transform 0.2s ease',
           '&:hover': {

@@ -90,7 +90,7 @@ function CreatePageContents() {
 
   return (
     <>
-      <Box component="form" onSubmit={handleCreateDiary} sx={{ textAlign: 'center', padding: 20, overflowY: "scroll",
+      <Box component="form" onSubmit={handleCreateDiary} sx={{ width: "50vw", height: "100vh",margin: "auto", borderRadius: "50px", justifyContent: "center", textAlign: 'center', padding: 5, overflowY: "scroll",
       bgcolor:"secondary.dark", color:"primary.contrastText"}}>
         <h2>Create a new Diary</h2>
         <TextField label="Title" name="title" fullWidth sx={{ mb: 4 , color:"primary.contrastText", bgcolor:"primary.light",}} onChange={handleInputChange} />

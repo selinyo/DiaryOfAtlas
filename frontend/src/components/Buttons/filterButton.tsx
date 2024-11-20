@@ -57,7 +57,7 @@ export default function FilterButton() {
   const continentOpen = Boolean(anchorEl.continent);
 
   const list = () => (
-    <Box sx={{ width: 250 }} role="presentation" onKeyDown={handleClose}>
+    <Box sx={{ width: 250 }} role="presentation">
       <List>
         <ListItem>
           <Typography variant="h6">Filter by a continent:</Typography>
@@ -84,7 +84,7 @@ export default function FilterButton() {
                 selected={continent === continentItem}
                 onClick={() => {
 
-                  handleFilterChange(country!? "" : country!, continent === continentItem?"":continentItem);
+                  handleFilterChange(country!? "" : country!, continent === continentItem? "" : continentItem);
                   setAnchorEl({ ...anchorEl, continent: null });
                 }}
               >
