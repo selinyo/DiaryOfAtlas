@@ -5,8 +5,8 @@ import CommentSection from './CommentSection.tsx';
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
   const createdAt = new Date(0);
   const updatedAt = new Date(0);
-  createdAt.setUTCMilliseconds(diary.createdAt!)
-  updatedAt.setUTCMilliseconds(diary.updatedAt!)
+  createdAt.setUTCMilliseconds(diary.createdAt! as number)
+  updatedAt.setUTCMilliseconds(diary.updatedAt! as number)
 
   return(
     <Container maxWidth={false} disableGutters

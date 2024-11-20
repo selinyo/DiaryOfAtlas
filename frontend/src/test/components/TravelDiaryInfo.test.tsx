@@ -4,9 +4,8 @@ import { ObjectId } from 'bson';
 import { Diary, CommentProps } from '../../models/ApiSchema.ts';
 import { GET_COMMENTS, GET_DIARIES_BY_ID } from '../../api/apolloQueries.ts';
 import TravelDiaryInfo from '../../components/TravelDiaryInfo.tsx';
-import { describe, expect, test, beforeAll, vi } from 'vitest';
+import { describe, expect} from 'vitest';
 import { MockedProvider } from '@apollo/client/testing';
-import { MemoryRouter } from 'react-router-dom';
 
 
 const mockID = new ObjectId('6723792e737ce3a606ea3c94');
@@ -104,6 +103,17 @@ const mocks =
     }
   ];
 
+describe('TravelDiaryInfo.tsx snapshot test', () => {
+  test('matches snapshot', () => {
+    const { asFragment } = render(
+      <MockedProvider mocks={mocks} addTypename={false}>
+        <TravelDiaryInfo diary={mockDiary} />
+      </MockedProvider>
+    );
+    expect(asFragment()).toMatchSnapshot();
+  });
+});
+
 describe('TravelDiaryInfoRender', () => {
 
   beforeEach(() => {
@@ -126,4 +136,5 @@ describe('TravelDiaryInfoRender', () => {
     expect(await screen.findByText(mockComment[1].text)).toBeInTheDocument();
     expect(await screen.findByText(mockComment[2].text)).toBeInTheDocument();
   });
+
 });

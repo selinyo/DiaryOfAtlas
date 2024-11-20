@@ -9,21 +9,7 @@ export const GET_COUNTRIES = gql`
     }
   }
 `;
-export const GET_DIARIES_CURSOR = gql`
-  query GetDiariesCursor($limit: Int, $offset: Int) {
-    getDiariesCursor(limit: $limit, offset: $offset) {
-      _id
-      title
-      continent
-      country
-      username
-      img
-      description
-      createdAt
-      updatedAt
-    }
-  }
-`;
+
 
 export const GET_COMMENTS = gql`
     query GetComments($diaryID: ID!) {
