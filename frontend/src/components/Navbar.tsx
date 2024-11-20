@@ -124,7 +124,7 @@ function Navbar() {
               {pages.map((page) => {
                   const Icon = page.icon;
                   return (
-                    <MenuItem key={page.label} onClick={()=> navigate(page.path)}>
+                    <MenuItem id={page.label} key={page.label} onClick={()=> navigate(page.path)}>
                       <Icon sx={{
                         margin: '0',}}/>
                       <Typography  sx={{
@@ -166,6 +166,7 @@ function Navbar() {
               const Icon = page.icon;
               return(
               <Button
+                id={page.label}
               key={page.label}
               onClick={()=>navigate(page.path)}
               sx={{ my: 2, color: 'inherit', display: 'block' }}
