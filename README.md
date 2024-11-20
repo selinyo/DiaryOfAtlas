@@ -118,7 +118,7 @@ The folder structure is as follows:
             │   ├── Comment.tsx
             │   ├── CommentSection.tsx
             │   ├── Navbar.tsx
-            │   ├── TravelDiaryCard.tsx
+            │   ├── DiaryCard.tsx
             │   └── TravelDiaryInfo.tsx
             ├── models
             │   └── ApiSchema.ts

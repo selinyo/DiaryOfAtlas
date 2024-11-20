@@ -10,8 +10,6 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
     const [newComment, setNewComment] = useState('');
     const [comments, setComments] = useState<CommentProps[]>([]);
     const [addComment] = useMutation(ADD_COMMENT);
-   // const [editComment] = useMutation(EDIT_COMMENT);
-    //const [deleteComment] = useMutation(DELETE_COMMENT);
     const {data, loading, error, refetch} = useQuery(GET_COMMENTS, {
         variables: {diaryID}
     });
