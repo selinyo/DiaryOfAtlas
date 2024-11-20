@@ -27,6 +27,7 @@ const ExplorePageContents = () => {
         getDiariesSearch({
           variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting }
         });
+        console.log(diaries)
   }, [debounceTerm, offset, country, continent, sorting, diaries]);
 
   useEffect(() => {
