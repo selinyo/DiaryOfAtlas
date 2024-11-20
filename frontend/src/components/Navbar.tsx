@@ -166,6 +166,7 @@ function Navbar() {
               const Icon = page.icon;
               return(
               <Button
+                id={page.label}
               key={page.label}
               aria-label={page.label}
               onClick={()=>navigate(page.path)}
