@@ -1,5 +1,5 @@
 import Grid from '@mui/material/Grid2';
-import DiaryCard from '../components/TravelDiaryCard';
+import DiaryCard from '../components/DiaryCard.tsx';
 import { Container, Typography } from '@mui/material';
 import { useEffect} from 'react';
 import { Diary } from '../models/ApiSchema.ts';

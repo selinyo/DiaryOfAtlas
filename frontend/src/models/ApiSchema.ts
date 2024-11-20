@@ -9,7 +9,6 @@ export interface Diary {
   username: string,
   img: string | null,
   description: string,
-  //comments: [CommentProps],
   createdAt: number | string,
   updatedAt: number | string,
 }
