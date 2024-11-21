@@ -65,22 +65,23 @@ This project uses MongoDB as its NoSQL database, and data querying/modification 
 
 We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
 
-### State management
+## State management
 
-#### Zustand
+### Zustand
 
 For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to set up unlike other state management solutions. As Zustands library is quite small, our main focus with using Zustand has been to enhance performance.
 
-### Accessibility
+##  Accessibility
+For accessibility, we have made sure that using tab and arrow-keys should be an alternative for navigation within the application.
 
-### Sustainability
-For sustainability we have added a light mode aswell as a dark mode.
+## Sustainability
+For sustainability we have added a light mode aswell as a dark mode. We have also implemented debounce on search, so unecessary data does not get fetched on each search-letter.
 
-### Testing
-#### Vitest
+## Testing
+### Vitest
 This project uses Vitest together with jest for component testing. We chose this because it is efficient with a vite-setup as it fits Vite's configuration. project aswell as it being a requirement for this project. 
 
-#### Cypress
+### Cypress
 To be able to perform automated E2E tests, we chose to use Cypress. Cypress is able to run end-to-end tests the same way a user would interact with the tested app. Cypress's end to end tests works fast and seamlessly, and setting up tests did not require much effort. As the E2E testing architecture is designed to run tests in the same envionment as the app, the tests would simulate real user stories which helps to find issues.
 
 ## Dependencies
