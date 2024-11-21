@@ -2,7 +2,19 @@ import { Box, Container, Typography } from '@mui/material';
 import { Diary } from '../models/ApiSchema.ts';
 import CommentSection from './CommentSection.tsx';
 
+/**
+ * TravelDiaryInfo Component
+ * 
+ * A functional component that renders the details of a DiaryCard.tsx. 
+ * Users can read the contents of the diary entry, and interact with it via the comment section.
+ * 
+ * @component
+ * @param {Diary} props.diary - The diary whose details will be displayed.
+ * @returns {JSX.Element} - A React page containing the actual details of the diary entry, and a comment section.
+ */
+
 export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
+  // Initialize the creation and update dates of the diary, then assign them the diary's dates.
   const createdAt = new Date(0);
   const updatedAt = new Date(0);
   createdAt.setUTCMilliseconds(diary.createdAt! as number)

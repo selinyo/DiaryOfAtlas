@@ -1,14 +1,30 @@
 import Paper from '@mui/material/Paper';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
-//@ts-expect-error The Icon is found but it says it isn't
+// @ts-expect-error The Icon is found but it says it isn't
 import SearchIcon from '@mui/icons-material/Search';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 
+/**
+ * Searchbar Component
+ * 
+ * A functional component that returns a search bar, where users can type in words. 
+ * The resulting diaries will contain the search term in its displayed text.
+ * @returns {JSX.Element} A MaterialUI search bar that will take in a user input, and display the diaries that contain the input.
+ */
+
 export default function Searchbar() {
+
+  // Gets the state from the global state management for filtering.
   const { searchTerm, setSearchTerm } = useFilterStore();
   const { setOffset } = useFilterStore();
 
+  /**
+   * Handles input change in the searchbar, and stores the input in SessionStorage for persistence.
+   * Pagination offset is reset to refresh the display of data after searching on some term.
+   * 
+   * @param {React.ChangeEvent} e - The element whose event listener triggered the event
+  */
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const term = e.target.value;
     setSearchTerm(term);

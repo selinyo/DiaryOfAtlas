@@ -12,17 +12,33 @@ import { UPDATE_DIARY } from '../../api/apolloQueries';
 import { useMutation } from '@apollo/client';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 
-export function UpdateButton({ diaryId }: {diaryId: string}) {
+/**
+ * UpdateButton Component
+ * 
+ * A functional component that renders a button to update the contents of a diary object.
+ * It renders an edit button that, when clicked, opens a dialog with a form for editing the diary's title, image URL, and description.
+ * The updated information is submitted through a GraphQL mutation.
+ * The pagination offset is reset to reload diaries after an update.
+ * 
+ * @component
+ * @param {String} props.diaryId - The ID of the diary object to be edited.
+ * @returns {JSX.Element} A MaterialUI button with an edit icon and a MaterialUI dialog for updating the diary.
+ */
+
+export function UpdateButton({ diaryId }: {diaryId: String}) {
+  // Gets the state from the global state management for filtering.
   const { setOffset } = useFilterStore();
+  // State management for the form input.
   const [formData, setFormData] = useState({
     title: '',
     img: '',
     description: '',
   });
+  // State management when the dialog should open.
   const [open, setOpen] = useState(false);
 
   
-  // When saving the edit, a GraphQL mutation will change the specific diaries' details.
+  // When saving the edit, the GraphQL mutation UPDATE_DIARY will change the specific diaries' details.
   const [updateDiary] = useMutation(UPDATE_DIARY, {
     onCompleted: () => {
       setOffset(0);
@@ -38,16 +54,18 @@ export function UpdateButton({ diaryId }: {diaryId: string}) {
     setOpen(true);
   };
 
+  // Closes the dialog
   const handleClose = () => {
     setOpen(false);
   };
 
-  // Handles the field inputs and passes it to a Form.
+  // Handles the field inputs and passes it to a Form. Updates the form state.
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Submits the form data via the GraphQL mutation.
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
