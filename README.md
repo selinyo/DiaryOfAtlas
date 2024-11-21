@@ -72,7 +72,7 @@ We chose MongoDB for our database as we had no need to keep track of relations b
 For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to set up unlike other state management solutions. As Zustands library is quite small, our main focus with using Zustand has been to enhance performance.
 
 ### Accessibility
-
+For Accessability we tried our best to have a tabular key navigatable website, by allowing the use of arrow keys and enter, as well as tab to navigate between different elements, without ever having to use mouseclicks. This is not as smooth of a user experience if website was navigated with a mouse, but it is adequate in its performance. Furthermore we have take use of aria-labeling as well as alt-text on pictures to let it be easier to navigate with through text to speech, this sadly does not have as broad of an implementation as we would have wished for, and wil look forward to complete it fully in the next iteration
 ### Sustainability
 For sustainability we have added a light mode aswell as a dark mode.
 
@@ -86,27 +86,31 @@ To be able to perform automated E2E tests, we chose to use Cypress. Cypress is a
 ## Dependencies
 The main dependencies used were as follows:
 
-| Name                 | Version | 
-|----------------------|---------|
-| Node                 | 22.6.0  |
-| npm                  | 10.4.0  |
-| Eslint               | 9.11.1  |
-| TypeScript-Eslint    | 8.8.0   |
-| Vite                 | 5.4.8   |
-| GraphQL              | 16.9.0  |
-| MongoDB              | 6.9.0   |
-| Express              | 4.21.1  |
-| Apollo Client        | 3.11.8  |
-| React-Dom            | 18.3.1  |
-| React-Router-Dom     | 6.26.2  |
-| Prettier             | 3.3.3   |
-| MaterialUI           | 6.1.2   |
-| Emotion              | 13.3.3  |
-| React                | 18.3.1  |
+| Name              | Version | 
+|-------------------|---------|
+| Node              | 22.6.0  |
+| npm               | 10.4.0  |
+| Eslint            | 9.11.1  |
+| TypeScript-Eslint | 8.8.0   |
+| Vite              | 5.4.8   |
+| GraphQL           | 16.9.0  |
+| MongoDB           | 6.9.0   |
+| Express           | 4.21.1  |
+| Apollo Client     | 3.11.8  |
+| React-Dom         | 18.3.1  |
+| React-Router-Dom  | 6.26.2  |
+| Prettier          | 3.3.3   |
+| MaterialUI        | 6.1.2   |
+| Emotion           | 13.3.3  |
+| React             | 18.3.1  |
+| Cypress           | 13.16.8 |
+| Jest              | 29.7.0  |
+| Jest              | 29.7.0  |
 
 #### Prettier
 Prettier was used for reformatting code and ensuring a standardized way of writing, with the config.
 The group decided the project example for the [Prettier Config](.prettierrc), was a good standard to follow.
+
 #### Eslint
 Eslint was implemented as a highlighter against, errors, weaknesses and warnings.
 Eslint ensured that the `npm run build`, would almost certainly run without fault.
