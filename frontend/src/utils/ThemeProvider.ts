@@ -1,5 +1,15 @@
 import { createTheme } from '@mui/material/styles';
 
+
+/***
+ * The ThemeProvider used from MUI is
+ *  what gives us the ability to universally form
+ *  and provide the same color palette for all componenents and pages,
+ *  giving a uniform design.
+ * @const
+ * @export
+ */
+
 export const theme = createTheme({
   colorSchemes: {
     light: {

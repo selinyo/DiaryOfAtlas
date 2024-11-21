@@ -7,8 +7,6 @@ Link to project: http://it2810-30.idi.ntnu.no/project2/
 This is a website for writing and viewing travel diaries. Users are able to write a diary entry about a chosen country. It is also possible to interact with diary entries through favoriting, commenting and viewing them on the Explore page. There is no functionality for signup/logging in, so whenever a new diary entry is made, it will belong to a default user "Anonymous". The same holds for commenting, where all comments will be made by a default user "Anonymous" as well. 
 Users are able to switch between darkmode and lightmode by clicking the toggle button to the right in the navbar.
 
-In the next iteration, editing and deletion of comments will be available.
-
 ## Functionalities
 ![ExplorePage](frontend/src/assets/explore.png)
 ExplorePage: The page that displays all diaries. Users can search through titles, description, countries and continents. 
@@ -61,7 +59,7 @@ npm install cypress --save-dev
 ## Bugs
 #### Removing Diary Favorite: 
 When removing liked diary from FavoritePage.tsx, the grid will not update immediately. The grid will therefore still hold onto the unliked diary. Want to make it so it updates immediately for the last delivery.
-
+Furthermore if there is no Favorites that show up, despite liking one, try to delete your local storage, and retry. A bug is that we had a previous method to implement the favorite function, but since we changed the data format, it will now crash in rendering if you have both the old and new favorite diary local storage data format.
 ## Tech Stack
 ### Frontend
 The project is made with TypeScript, React and Vite. For styling of components, MaterialUI and CSS was used. MaterialUI is an open-source React component library that provides building blocks for easy styling of components, through their Emotion-based styling solution.
@@ -136,12 +134,12 @@ The folder structure is as follows:
     │   │   ├── countryModel.ts
     │   │   └── diaryModel.ts
     │   └── typeDefsAndResolvers
+    |       |--- parseStringToObject.ts
     │       └── typeDefsAndResolvers.ts
     └── frontend
         └── src
             ├── api
             │   └── apolloQueries.ts
-            ├── app
             ├── assets
             │   └── hijabigworl.jpg
             ├── components
@@ -149,6 +147,7 @@ The folder structure is as follows:
             │   │   ├── DeleteButton.tsx
             │   │   ├── FavoriteButton.tsx
             │   │   ├── Searchbar.tsx
+            |   |   ├── FilterButtons.tsx
             │   │   └── UpdateButton.tsx
             │   ├── Comment.tsx
             │   ├── CommentSection.tsx
@@ -157,14 +156,21 @@ The folder structure is as follows:
             │   └── TravelDiaryInfo.tsx
             ├── models
             │   └── ApiSchema.ts
+            ├── hooks
+            │   │── CreatePageContent.tsx
+            |   └── ExplorePageContent.tsx
             ├── pages
             │   ├── CreatePage.tsx
             │   ├── ExplorePage.tsx
             │   ├── FavoritePage.tsx
             │   └── HomePage.tsx
+            ├── store
+            │   ├── DiariesChangeStore.ts
+            │   └── FavoriteStore.ts
             ├── utils
             │   ├── FavoritesUtils.ts
             │   └── ThemeProvider.ts
+            |-- test
             ├── App.css
             ├── App.tsx
             ├── index.css
