@@ -4,8 +4,7 @@ import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
-//@ts-ignore
-import ShareIcon from '@mui/icons-material/Share';
+//@ts-expect-error The Icon is found but it says it isn't
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';

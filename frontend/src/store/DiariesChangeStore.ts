@@ -20,13 +20,13 @@ type filterState = {
     sorting: string | null;
     /**
      * country is a variable in the data query SEARCH_FOR_DIARIES as well as a state
-     * to hold the value of the currently selected filterButton.tsx Country
+     * to hold the value of the currently selected FilterButton.tsx Country
      * @type {string | null}
      * */
     country: string | null;
     /**
      * continent is a variable in the data query SEARCH_FOR_DIARIES as well as a state
-     * to hold the value of the currently selected filterButton.tsx Continent
+     * to hold the value of the currently selected FilterButton.tsx Continent
      * @type {string | null}
      * */
     continent: string | null;
@@ -61,13 +61,13 @@ type filterAction = {
     setSorting: (sorting: string) => void;
 
     /**
-     * Sets the current country to filter on, in both ExplorePage.tsx and filterButton.tsx
+     * Sets the current country to filter on, in both ExplorePage.tsx and FilterButton.tsx
      * @param {string} country
      */
     setCountry: (country: string) => void;
 
     /**
-     * Sets the current country to filter on, in both ExplorePage.tsx and filterButton.tsx
+     * Sets the current country to filter on, in both ExplorePage.tsx and FilterButton.tsx
      * @param {string} continent - The continent filter to set.
      */
     setContinent: (continent: string) => void;
@@ -77,7 +77,7 @@ type filterAction = {
      * to push the div further and further down on the ExplorePage.tsx
      * @param {number} offset - The offset value for pagination. q
      */
-    setOffset: (offset: any) => void;
+    setOffset: (offset: number) => void;
 }
 
 

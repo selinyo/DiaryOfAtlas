@@ -1,7 +1,6 @@
 import ExplorePageContents from '../hooks/ExplorePageContents.tsx';
 import { Container, Typography } from '@mui/material';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
-//@ts-ignore
 import FilterButton from '../components/Buttons/FilterButton.tsx';
 import SortingButton from '../components/Buttons/SortingButton.tsx';
 

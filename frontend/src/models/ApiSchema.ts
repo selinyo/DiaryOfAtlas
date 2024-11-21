@@ -44,8 +44,6 @@ export interface CommentProps {
   text: string,
   createdAt: number | string;
   updatedAt: number | string;
-  onUpdate?: any;
-  onDelete?: any;
 };
 
 /**

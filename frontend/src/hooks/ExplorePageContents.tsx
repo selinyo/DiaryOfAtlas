@@ -83,7 +83,7 @@ const ExplorePageContents = () => {
     getDiariesSearch({
       variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting }
     });
-  }, [debounceTerm, offset, country, continent, sorting, diaries]);
+  }, [getDiariesSearch, debounceTerm, country, continent, sorting,offset]);
 
   /**
    * The useEffect is used to see through the data, first confirming it exists
@@ -100,7 +100,7 @@ const ExplorePageContents = () => {
         setDiaries([...diaries, ...data.getDiariesSearch]);
       }
     }
-  }, [data]);
+  }, [data,diaries,offset,setDiaries]);
 
   /**
    * This useEffect is made to handle the IntersectionObserver, where it simply
@@ -144,7 +144,7 @@ const ExplorePageContents = () => {
       }
       observerInstance.disconnect();
     };
-  }, [loading, error, data]);
+  }, [loading, error, data,offset,setOffset]);
 
   /***
    * The return of the .tsx file, a simple Container Grid
