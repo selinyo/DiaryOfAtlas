@@ -26,7 +26,7 @@ function CreatePageContents() {
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<string>();
   const [selectedContinent, setSelectedContinent] = useState<string>();
-  const { setOffset } = useFilterStore();
+  const {setOffset} = useFilterStore();
 
   const navigate = useNavigate();
 
@@ -61,6 +61,7 @@ function CreatePageContents() {
     setOffset(0);
     navigate('/ExplorePage', { state: { refresh: Date.now() } });
   };
+  
 
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -89,47 +90,14 @@ function CreatePageContents() {
 
   return (
     <>
-      <Box
-        component="form"
-        onSubmit={handleCreateDiary}
-        sx={{
-          width: '70vw',
-          height: '100vh',
-          margin: 'auto',
-          borderRadius: '60px',
-          justifyContent: 'center',
-          textAlign: 'center',
-          padding: 4,
-          overflowY: 'scroll',
-          marginTop: '5vh',
-          bgcolor: 'secondary.dark',
-          color: 'primary.contrastText',
-        }}
-      >
+      <Box component="form" onSubmit={handleCreateDiary} sx={{ width: "70vw", height: "100vh", margin: "auto", borderRadius: "60px", justifyContent: "center", textAlign: 'center', padding: 4, overflowY: "scroll", marginTop:"5vh",
+      bgcolor:"secondary.dark", color:"primary.contrastText"}}>
         <h2>Create a new Diary</h2>
-        <TextField
-          label="Title"
-          name="title"
-          fullWidth
-          sx={{ mb: 4, color: 'primary.contrastText', bgcolor: 'primary.light' }}
-          onChange={handleInputChange}
-        />
-        <TextField
-          label="Img-url"
-          name="img"
-          type="url"
-          fullWidth
-          sx={{ mb: 2, bgcolor: 'primary.light' }}
-          onChange={handleInputChange}
-        />
+        <TextField label="Title" name="title" fullWidth sx={{ mb: 4 , color:"primary.contrastText", bgcolor:"primary.light",}} onChange={handleInputChange} />
+        <TextField label="Img-url" name="img" type='url' fullWidth sx={{ mb: 2, bgcolor:"primary.light"}} onChange={handleInputChange} />
         <FormControl sx={{ mb: 2 }}>
           <InputLabel>Choose a country</InputLabel>
-          <Select
-            defaultValue=""
-            sx={{ mb: 2, minWidth: '200px', width: '20vw', bgcolor: 'primary.light' }}
-            onChange={handleChange}
-            input={<OutlinedInput />}
-          >
+          <Select defaultValue="" sx={{ mb: 2, minWidth: '200px', width:"20vw", bgcolor:"primary.light", }} onChange={handleChange} input={<OutlinedInput />}>
             {data?.getCountries.map((Country: Country) => (
               <MenuItem
                 key={Country.Country}
@@ -146,10 +114,10 @@ function CreatePageContents() {
           name="description"
           multiline
           fullWidth
-          sx={{ mb: 2, bgcolor: 'primary.light', color: 'inherit' }}
+          sx={{ mb: 2, bgcolor:"primary.light", color:"inherit"}}
           onChange={handleInputChange}
         />
-        <Button type="submit" sx={{ bgcolor: 'primary.dark', color: 'inherit' }}>
+        <Button type="submit" sx={{ bgcolor: 'primary.dark', color:"inherit"}}>
           Create diary
         </Button>
         {error && <p style={{ color: 'red' }}>{error}</p>}
@@ -160,7 +128,7 @@ function CreatePageContents() {
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleNavigate}>OK</Button>
+          <Button onClick={(handleNavigate)}>OK</Button>
         </DialogActions>
       </Dialog>
     </>
