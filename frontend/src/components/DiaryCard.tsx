@@ -21,7 +21,7 @@ import FavoriteButton from './Buttons/FavoriteButton.tsx';
    * This component has two different style one for desktop and one for mobile/tablet
    *
    * @component
-   * @param {Diary} props.destination - The diary entry that you want to render
+   * @param {Diary} props.destination  The diary entry that you want to render
    * @param {Function} props.onFavoriteChanged  Function to change favorite state
    * @param {boolean} props.desktop Boolean that uses useMediaQuery() to change the style based on width
    */
