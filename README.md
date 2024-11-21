@@ -51,7 +51,13 @@ To see and run the E2E cypress tests, you need to stay in the frontend-folder an
 ```
 npm run cy:open
 ```
-
+Also another ting to is that the package.json in frontend cannot have a line called:
+  "type":"module", otherwise the npm command vil not run. Test coverage is not possible 
+with cypress as of now for our project, but you can still run all the tests and see them in live.
+Furthermore if you are missing an installation then you can also download it directly.
+```
+npm install cypress --save-dev
+```
 ## Bugs
 #### Removing Diary Favorite: 
 When removing liked diary from FavoritePage.tsx, the grid will not update immediately. The grid will therefore still hold onto the unliked diary. Want to make it so it updates immediately for the last delivery.
