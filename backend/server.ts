@@ -44,10 +44,11 @@ app.use(
   }),
 );
 
-// Modified server startup
+// Modified server startup the port is the one specified in 3001
 await new Promise<void>((resolve) =>
   httpServer.listen({ port: 4000 }, resolve),
 );
+//The tryCatch below is for initalization, and the admin login is specified within the url.
   try {
     await mongoose.connect(
       'mongodb://admin:gogogaga@it2810-30.idi.ntnu.no:27017/atlas?directConnection=true&serverSelectionTimeoutMS=2000&authSource=admin&appName=mongosh+2.3.2',
@@ -60,4 +61,5 @@ await new Promise<void>((resolve) =>
   }
 console.log(`🚀 Server ready at http://localhost:4000/`);
 }
+//to call on the actual function istelf
 startServer();

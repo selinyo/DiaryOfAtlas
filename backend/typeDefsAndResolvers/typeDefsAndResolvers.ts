@@ -51,7 +51,6 @@ const typeDefs = gql`
     getCountries: [Country]
     getDiariesById(diaryId: [String], offset: Int, limit: Int): [Diary]
     getComments(diaryID: ID!): [Comment]
-    getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(
       term: String
       limit: Int

@@ -27,7 +27,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
     }*/
 
         // Adds a new comment to the database under the specific diaries' "comments"-field.
-    const handleAddComment = async (userName: String, text: String) => {
+    const handleAddComment = async (userName: string, text: string) => {
         try {
             await addComment({variables: {diaryID, userName, text}});
             refetch();
@@ -93,7 +93,7 @@ const CommentSection = ({diaryID}: CommentSectionProps) => {
             
             {Object.values(comments).reverse().map((comment: CommentProps) =>
                 <Comment key={comment._id.toString()}userName={comment.userName} _id={comment._id} updatedAt={comment.updatedAt}
-                text={comment.text} onUpdate={undefined} onDelete={undefined}
+                text={comment.text}
                          createdAt={comment.createdAt}/>
             )}
             

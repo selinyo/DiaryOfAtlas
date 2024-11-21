@@ -12,7 +12,7 @@ import { UPDATE_DIARY } from '../../api/apolloQueries';
 import { useMutation } from '@apollo/client';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 
-export function UpdateButton({ diaryId }: {diaryId: String}) {
+export function UpdateButton({ diaryId }: {diaryId: string}) {
   const { setOffset } = useFilterStore();
   const [formData, setFormData] = useState({
     title: '',
@@ -28,7 +28,7 @@ export function UpdateButton({ diaryId }: {diaryId: String}) {
       setOffset(0);
       handleClose();
     },
-    onError: (error: any) => {
+    onError: (error: unknown ) => {
       console.error("Error updating diary:", error);
     },
   });
