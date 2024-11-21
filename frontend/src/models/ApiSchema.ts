@@ -1,5 +1,4 @@
-import { ObjectId } from "mongodb";
-
+import { ObjectId } from 'mongodb';
 
 /**
  * The Diary interface, used to interpret and quickly format
@@ -10,13 +9,13 @@ export interface Diary {
   id: number;
   _id: ObjectId;
   title: string;
-  continent: string,
-  country: string,
-  username: string,
-  img: string | null,
-  description: string,
-  createdAt: number | string,
-  updatedAt: number | string,
+  continent: string;
+  country: string;
+  username: string;
+  img: string | null;
+  description: string;
+  createdAt: number | string;
+  updatedAt: number | string;
 }
 
 /**
@@ -41,10 +40,10 @@ export interface Country {
 export interface CommentProps {
   userName: string;
   _id: ObjectId;
-  text: string,
+  text: string;
   createdAt: number | string;
   updatedAt: number | string;
-};
+}
 
 /**
  * In order to bind all CommentProps to

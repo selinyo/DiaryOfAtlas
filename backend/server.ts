@@ -46,7 +46,7 @@ app.use(
 
 // Modified server startup the port is the one specified in 3001
 await new Promise<void>((resolve) =>
-  httpServer.listen({ port: 4000 }, resolve),
+  httpServer.listen({ port: 3001 }, resolve),
 );
 //The tryCatch below is for initalization, and the admin login is specified within the url.
   try {

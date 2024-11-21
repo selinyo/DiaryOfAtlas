@@ -12,16 +12,14 @@ describe('Navbar', () => {
     const { asFragment } = render(
       <MemoryRouter>
         <Navbar />
-          <Routes>
-            <Route path="/HomePage" element={<HomePage />} />
-            <Route path="/ExplorePage" element={<ExplorePage />} />
-            <Route path="/CreatePage" element={<CreatePage />} />
-            <Route path="/FavoritePage" element={<FavoritePage />} />
-          </Routes>
+        <Routes>
+          <Route path="/HomePage" element={<HomePage />} />
+          <Route path="/ExplorePage" element={<ExplorePage />} />
+          <Route path="/CreatePage" element={<CreatePage />} />
+          <Route path="/FavoritePage" element={<FavoritePage />} />
+        </Routes>
       </MemoryRouter>,
     );
     expect(asFragment()).toMatchSnapshot();
-  });  
+  });
 });
-
-

@@ -11,24 +11,27 @@ import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 
-  /**
-   * `DiaryCard` component displays a card for a diary, with information as title,
-   * country, continent, and an image. You can also add it to your own favorites via
-   * the favorite button, but also delete a diary and change it, as well as
-   * clicking read more to see the full diary page
-   * This component has two different style one for desktop and one for mobile/tablet
-   *
-   * @component
-   * @param {Diary} props.destination  The diary entry that you want to render
-   * @param {Function} props.onFavoriteChanged  Function to change favorite state
-   * @param {boolean} props.desktop Boolean that uses useMediaQuery() to change the style based on width
-   */
-export default function DiaryCard(
-  { destination, onFavoriteChanged, desktop }: {
-    destination: Diary;
-    onFavoriteChanged?: () => void;
-    desktop?: boolean
-  }) {
+/**
+ * `DiaryCard` component displays a card for a diary, with information as title,
+ * country, continent, and an image. You can also add it to your own favorites via
+ * the favorite button, but also delete a diary and change it, as well as
+ * clicking read more to see the full diary page
+ * This component has two different style one for desktop and one for mobile/tablet
+ *
+ * @component
+ * @param {Diary} props.destination  The diary entry that you want to render
+ * @param {Function} props.onFavoriteChanged  Function to change favorite state
+ * @param {boolean} props.desktop Boolean that uses useMediaQuery() to change the style based on width
+ */
+export default function DiaryCard({
+  destination,
+  onFavoriteChanged,
+  desktop,
+}: {
+  destination: Diary;
+  onFavoriteChanged?: () => void;
+  desktop?: boolean;
+}) {
   const navigate = useNavigate();
 
   /**
@@ -42,7 +45,6 @@ export default function DiaryCard(
   return (
     <>
       {desktop ? (
-
         <Card
           className={destination.title}
           sx={{
@@ -57,30 +59,36 @@ export default function DiaryCard(
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
-            }
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+            },
           }}
         >
           {/* Desktop version */}
-          <CardHeader height='50vh' sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
-          <Typography variant={'h5'} sx={{
-            fontSize: 'calc(12px + 1vw)', overflow: 'hidden'
-          }}>{destination.title}</Typography>
+          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
+          <Typography
+            variant={'h5'}
+            sx={{
+              fontSize: 'calc(12px + 1vw)',
+              overflow: 'hidden',
+            }}
+          >
+            {destination.title}
+          </Typography>
           <CardMedia
-            component='img'
-            height='194vh'
+            component="img"
+            height="194vh"
             image={destination.img!}
             alt={destination.title}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
           />
           <CardContent>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Made by: {destination.username}
             </Typography>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Continent: {destination.continent}
             </Typography>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Country: {destination.country}
             </Typography>
           </CardContent>
@@ -88,7 +96,9 @@ export default function DiaryCard(
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
             <DeleteButton diary={destination} />
-            <Button onClick={handleReadMore} color={'inherit'} size='medium'>Click to read more</Button>
+            <Button onClick={handleReadMore} color={'inherit'} size="medium">
+              Click to read more
+            </Button>
           </CardActions>
         </Card>
       ) : (
@@ -104,34 +114,40 @@ export default function DiaryCard(
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
-            }
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+            },
           }}
         >
           {/* Mobile/Tablet version */}
-          <CardHeader onClick={handleReadMore} height='30vh' sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            color: 'inherit', overflow: 'hidden'
-          }}
-          titleTypographyProps={{
-            fontSize: 'calc(20px + 2vw)',
-            color: 'inherit', overflow: 'hidden'
-          }}
-          title={destination.title} />
+          <CardHeader
+            onClick={handleReadMore}
+            height="30vh"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            titleTypographyProps={{
+              fontSize: 'calc(20px + 2vw)',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            title={destination.title}
+          />
           <CardMedia
             onClick={handleReadMore}
-            component='img'
-            height='130vh'
+            component="img"
+            height="130vh"
             image={destination.img!}
             alt={'Picture of the card' + destination.title + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
           />
           <CardContent>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Made by: {destination.username}
             </Typography>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
+            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Country: {destination.country}
             </Typography>
           </CardContent>
@@ -141,9 +157,7 @@ export default function DiaryCard(
             <DeleteButton diary={destination} />
           </CardActions>
         </Card>
-      )
-      }
+      )}
     </>
   );
 }
-

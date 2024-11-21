@@ -6,7 +6,6 @@ import CreatePage from './pages/CreatePage.tsx';
 import HomePage from './pages/HomePage.tsx';
 import FavoritePage from './pages/FavoritePage.tsx';
 
-
 function App() {
   return (
     <Routes>
