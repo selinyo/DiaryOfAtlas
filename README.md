@@ -65,9 +65,9 @@ This project uses MongoDB as its NoSQL database, and data querying/modification 
 
 We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
 
-### State management
+## State management
 
-#### Zustand
+### Zustand
 
 For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to set up unlike other state management solutions. As Zustands library is quite small, our main focus with using Zustand has been to enhance performance.
 
@@ -76,11 +76,11 @@ For Accessability we tried our best to have a tabular key navigatable website, b
 ### Sustainability
 For sustainability we have added a light mode aswell as a dark mode.
 
-### Testing
-#### Vitest
+## Testing
+### Vitest
 This project uses Vitest together with jest for component testing. We chose this because it is efficient with a vite-setup as it fits Vite's configuration. project aswell as it being a requirement for this project. 
 
-#### Cypress
+### Cypress
 To be able to perform automated E2E tests, we chose to use Cypress. Cypress is able to run end-to-end tests the same way a user would interact with the tested app. Cypress's end to end tests works fast and seamlessly, and setting up tests did not require much effort. As the E2E testing architecture is designed to run tests in the same envionment as the app, the tests would simulate real user stories which helps to find issues.
 
 ## Dependencies
@@ -105,12 +105,11 @@ The main dependencies used were as follows:
 | React             | 18.3.1  |
 | Cypress           | 13.16.8 |
 | Jest              | 29.7.0  |
-| Jest              | 29.7.0  |
+
 
 #### Prettier
 Prettier was used for reformatting code and ensuring a standardized way of writing, with the config.
 The group decided the project example for the [Prettier Config](.prettierrc), was a good standard to follow.
-
 #### Eslint
 Eslint was implemented as a highlighter against, errors, weaknesses and warnings.
 Eslint ensured that the `npm run build`, would almost certainly run without fault.
