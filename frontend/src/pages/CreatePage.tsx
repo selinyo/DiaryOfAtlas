@@ -10,9 +10,9 @@ export default function CreatePage() {
           maxWidth={false}
           className={'scrollArea'}
           sx={{
-            height: '100%',
+          
             padding: '30px',
-            
+            bgcolor: 'secondary.dark',
           }}
         >
           <CreatePageContents />
@@ -22,7 +22,8 @@ export default function CreatePage() {
           maxWidth={false}
           className={'scrollArea'}
           sx={{
-            height: '100%',
+            marginTop: "-3rem",
+            bgcolor: 'secondary.dark',
           }}
         >
           <CreatePageContents />
