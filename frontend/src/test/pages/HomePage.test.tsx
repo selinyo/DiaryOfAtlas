@@ -1,13 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { describe, expect, test, beforeAll, vi } from 'vitest';
+import { describe, expect, test} from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import HomePage from '../../pages/HomePage';
 import { userEvent } from '@testing-library/user-event';
 import ExplorePage from '../../pages/ExplorePage';
 import { MockedProvider } from '@apollo/client/testing';
 import jest from 'jest-mock';
-import { Home } from '@mui/icons-material';
 
 
 
@@ -20,7 +19,7 @@ describe('Testing HomePage.tsx rendering and button functionality', () => {
             unobserve: () => null,
             disconnect: () => null
         });
-        // @ts-ignore
+        // @ts-expect-error  // IntersectionObserver isn't available in test environment
         window.IntersectionObserver = mockIntersectionObserver;
       });
     

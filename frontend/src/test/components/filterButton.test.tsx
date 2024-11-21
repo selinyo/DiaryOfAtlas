@@ -1,13 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { describe, expect, test, beforeAll, vi } from 'vitest';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import HomePage from '../../pages/HomePage';
-import { userEvent } from '@testing-library/user-event';
-import ExplorePage from '../../pages/ExplorePage';
+import { describe, expect, test } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { MockedProvider } from '@apollo/client/testing';
-import jest from 'jest-mock';
-import { Home } from '@mui/icons-material';
 import FilterButton from '../../components/Buttons/filterButton';
 
 describe('Test filter button functionalities', () => {

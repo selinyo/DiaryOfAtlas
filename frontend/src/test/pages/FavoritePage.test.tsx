@@ -69,7 +69,7 @@ describe('FavoritePage', () => {
       unobserve: () => null,
       disconnect: () => null
     });
-    // @ts-ignore
+    // @ts-expect-error the window works and is running
     window.IntersectionObserver = mockIntersectionObserver;
   it('matches snapshot', () => {
     const { asFragment } = render(

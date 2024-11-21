@@ -31,7 +31,7 @@ export default function FavoritePage() {
   const matches = useMediaQuery('(min-width:600px)');
   const {favorites, setFavorites} = useFavoriteStore();
   const { data: data} = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!), favorites},
+    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!)},
     fetchPolicy: "network-only"
   });
 
@@ -40,6 +40,7 @@ export default function FavoritePage() {
     if (data) {
       setFavorites(data.getDiariesById);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, favorites]);
 
   return (
