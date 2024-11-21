@@ -25,7 +25,7 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A MaterialUI button with an edit icon and a MaterialUI dialog for updating the diary.
  */
 
-export function UpdateButton({ diaryId }: {diaryId: String}) {
+export function UpdateButton({ diaryId }: {diaryId: string}) {
   // Gets the state from the global state management for filtering.
   const { setOffset } = useFilterStore();
   // State management for the form input.
