@@ -4,10 +4,25 @@ import { Diary } from '../../models/ApiSchema';
 import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { useEffect, useState } from 'react';
 
+/**
+ * FavoriteButton Component
+ * 
+ * A functional component that renders a button to toggle the "favorite" state of a diary.
+ * The component handles updating the state both visually (button styling and icon color) and logically (via utility functions).
+ * The button interacts with LocalStorage to persist the "favorite" state for diaries.
+ * The returned component is a heart icon, filled in red if liked, empty if not.
+ * 
+ * @component
+ * @param {Diary} props.diary - The diary whose "favorited" state will be modified
+ * @param {onFavoriteChanged} props.onFavoriteChanged - Causes the parent component to react whenever the favorite state changes. 
+ * @returns {JSX.Element} A MaterialUI button with a heart icon that toggles the "favorite" state of the diary when clicked.
+ */
+
 export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Diary; onFavoriteChanged?: () => void }) {
   const [isLiked, setIsLiked] = useState(Boolean);
 
   useEffect(() => {
+    // Sets the initial "liked" state based on the "favorite" state of the diary
     if (getFavoriteState(Diary)) {
       setIsLiked(true);
     } else {
@@ -15,8 +30,8 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
     }
   }, [Diary]);
 
-  // Manages the state; if the diary is liked, it will be stored in localStorage.
-  // if the diary is un-liked, it will be removed from localStorage.
+  // Manages the state; if the diary is "liked", it will be stored in localStorage.
+  // If the diary is un-"liked", it will be removed from localStorage.
   const handleFavoriteChange = () => {
     changeFavoriteState(Diary);
     setIsLiked((prev) => !prev);

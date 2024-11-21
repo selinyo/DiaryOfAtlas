@@ -14,36 +14,61 @@ import { GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 
+/**
+ * FilterButton Component
+ * 
+ * A functional component that provides filtering functionality for diaries.
+ * Users can filter diaries by continent or country, or a combination, through a swipeable MaterialUI drawer that contains dropdown menus with the filtering options.
+ * The component uses GraphQL to fetch country data.
+ * 
+ * @component
+ * @returns {JSX.Element} - A MaterialUI button that opens a MaterialUI swipeable drawer containing dropdown menus for continent and country filtering options.
+ */
+
 export default function FilterButton() {
+  // Manages the anchoring of the dropdown menus for "continent" and "country".
   const [anchorEl, setAnchorEl] = React.useState<{ [key: string]: HTMLElement | null }>({
     country: null,
     continent: null,
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
+  // Gets the state from the global state management for filtering.
   const { country, setCountry } = useFilterStore();
   const { continent, setContinent } = useFilterStore();
   const { setOffset } = useFilterStore();
 
+  /**
+   * Handles filter changes, and updates the global state accordingly.
+   * Resets offset to 0 to refresh the display of data.
+   * 
+   * @param {string} newCountry - The newly selected country.
+   * @param {string} newContinent - The newly selected continent.
+   */
   const handleFilterChange = (newCountry: string, newContinent: string) => {
     setContinent(newContinent);
     setCountry(newCountry);
     setOffset(0);
   };
 
+  // State management for toggling the drawer 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  // GraphQL query for fetching data that matches the filter criteria.
   const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
 
   if (loading) return <p>Loading...</p>;
   if (queryError) return <p>Error: {queryError.message}</p>;
 
+  // Handles which dropdown menu that will open
   const handleMenuClick = (menuType: 'country' | 'continent') => (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl({ ...anchorEl, [menuType]: event.currentTarget });
   };
 
+  // Filters the query response based on chosen continent.
   const filteredCountries = continent
     ? data?.getCountries.filter((countryItem: Country) => countryItem.Continent === continent)
     : data?.getCountries;
 
+  // Closes all dropdown menus and the drawer.
   const handleClose = () => {
     setDrawerOpen(false);
     setAnchorEl({ country: null, continent: null });
@@ -53,6 +78,7 @@ export default function FilterButton() {
     console.log('Drawer opened');
   };
 
+  // Booleans for managing which dropdown menus should be open.
   const countryOpen = Boolean(anchorEl.country);
   const continentOpen = Boolean(anchorEl.continent);
 
