@@ -16,7 +16,6 @@ export default function ExplorePage() {
         justifyContent: 'center',
         alignItems: 'center',
         minHeight: '100vh',
-        width: '100vw',
         margin: '0 auto',
         overflowY: 'auto',
         padding: '20px',

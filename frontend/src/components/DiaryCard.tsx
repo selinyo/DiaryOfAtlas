@@ -116,11 +116,11 @@ export default function DiaryCard(
             flexDirection: 'column',
             color: 'inherit', overflow: 'hidden'
           }}
-                      titleTypographyProps={{
-                        fontSize: 'calc(20px + 2vw)',
-                        color: 'inherit', overflow: 'hidden'
-                      }}
-                      title={destination.title} />
+          titleTypographyProps={{
+            fontSize: 'calc(20px + 2vw)',
+            color: 'inherit', overflow: 'hidden'
+          }}
+          title={destination.title} />
           <CardMedia
             onClick={handleReadMore}
             component='img'
