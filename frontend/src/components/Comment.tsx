@@ -1,26 +1,15 @@
-/*
-import IconButton from '@mui/material/IconButton';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
-*/
 import { CommentProps } from '../models/ApiSchema';
 import { Container, Typography } from '@mui/material';
-
-// @ts-ignore
 const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
-    
-    // const handleDelete = () => {
-    //     onDelete(diaryID, _id);
-    // };
+
   const createdAt = new Date(0);
-  createdAt.setUTCMilliseconds(updatedAt)
+  createdAt.setUTCMilliseconds(updatedAt as number)
 
   return (
-    <Container aria-label="comment" sx={{color:"primary.contrastText"}}>
+    <Container key={_id.toString()} aria-label="comment" sx={{color:"primary.contrastText"}}>
             <h4>By: {userName}</h4>
             <Typography>
-                {//@ts-ignore
-                }Written at:  {createdAt.toDateString()}
+              Written at:  {createdAt.toDateString()}
             </Typography>
             <br/>
             <Typography>
@@ -29,6 +18,14 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
     </Container>
     )
 }
+
+export default Comment;
+
+/*
+import IconButton from '@mui/material/IconButton';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+*/
 /*
 <IconButton>
    <EditIcon />
@@ -37,5 +34,3 @@ const Comment = ({userName, _id, text, updatedAt}: CommentProps) => {
    <DeleteIcon />
 </IconButton>
 */
-export default Comment;
-
