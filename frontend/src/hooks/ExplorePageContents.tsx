@@ -83,6 +83,7 @@ const ExplorePageContents = () => {
     getDiariesSearch({
       variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounceTerm, country, continent, sorting,offset]);
 
   /**
@@ -100,6 +101,7 @@ const ExplorePageContents = () => {
         setDiaries([...diaries, ...data.getDiariesSearch]);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   /**
@@ -144,6 +146,7 @@ const ExplorePageContents = () => {
       }
       observerInstance.disconnect();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, error, data]);
 
   /***

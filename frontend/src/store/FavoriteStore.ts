@@ -10,7 +10,7 @@ type filterState = {
 type filterAction = {
     setFavorites: (favorites: Diary[]) => void;
     //setFavoriteIds: (favoriteIds: string[]) => void
-    setOffset: (offset: any) => void;
+    setOffset: (offset: number) => void;
 }
 
 export const useFavoriteStore = create<filterState & filterAction>((set) => ({
