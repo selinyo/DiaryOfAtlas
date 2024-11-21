@@ -1,5 +1,4 @@
 import { Diary } from '../models/ApiSchema';
-import FetchAllDiaries from '../hooks/FetchAllDiaries';
 
 //All favorited diaries will be stored with this key
 const FAVORITES_KEY = 'favoriteDiaries';
@@ -30,18 +29,4 @@ export function changeFavoriteState(diary: Diary) {
     }
 
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-}
-
-// Remove all diaries from localStorage that doesn't exist in the database
-export function removeNonexistentDiaries() {
-    const { data, error } = FetchAllDiaries();
-    const diaries = data?.getDiariesSearch || [];
-    const localDiaries = getFavorites();
-
-    const updatedLocalDiaries = localDiaries.filter((localDiary: Diary) => 
-        diaries.some((dbDiary: Diary) => localDiary._id === dbDiary._id));
-
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(updatedLocalDiaries));
-    console.log("Hei" + error);
-
 }
