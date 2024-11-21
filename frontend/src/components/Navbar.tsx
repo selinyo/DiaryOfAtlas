@@ -6,36 +6,56 @@ import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-//@ts-expect-error The Icon is found but it says it isn't
+//@ts-expect-error The Icon is found, but it says it isn't
 import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
-//@ts-expect-error The Icon is found but it says it isn't
+//@ts-expect-error The Icon is found, but it says it isn't
 import PublicIcon from '@mui/icons-material/Public';
 import { useColorScheme } from '@mui/material';
 import ContrastIcon from '@mui/icons-material/Contrast';
 import CreateIcon from '@mui/icons-material/Create';
-//@ts-expect-error The Icon is found but it says it isn't
+//@ts-expect-error The Icon is found, but it says it isn't
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 
+
+/**
+ * The Object allows a fast and local rendering of different menu items
+ * by easily mapping them all out and rendering them.
+ * @type {Object}
+ * */
 const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
   { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }];
 
-
+/**
+ * The `Navbar` component is a responsive navigation bar that uses Routing to allow
+ * quick access to different pages  such as 'Explore', 'Create', and 'Favorite'.
+ * As well as holding dark mode functionality and smaller screen compatiability.
+ * This makes it dynamic and length allowing it to be used in every page without problem.
+ *
+ * @component
+ */
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
-  
-  
+
+  /**
+   * Opens the navigation menu on small screens.
+   *
+   * @param {React.MouseEvent<HTMLElement>} event - The click event that triggers the menu opening.
+   */
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
   };
-
+  /**
+   * Changes the mode based on the input,
+   * a simple back and forth with no selectability
+   *
+   */
   const handleModeSwitch = () => {
       if(mode == 'light'){
         setMode('dark')
@@ -44,14 +64,18 @@ function Navbar() {
       }
     }
 
+  /**
+   * Closes the navigation menu on small screens.
+   */
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
 
-  function handleCloseUserMenu() {
-    setAnchorElUser(null);
-  }
-
+  /**
+   * useColorScheme to implement the ThemeProvider.ts file
+   * where all our cusstom made pallettes were created
+   * this allows a consistent color scheme and a nice flow
+   * */
   const { mode, setMode } = useColorScheme();
   if (!mode) {
     return null;
@@ -90,6 +114,7 @@ function Navbar() {
             }} />
             ATLAS
           </Typography>
+          {/* Small screen view menu */}
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
             <IconButton
               size='large'
@@ -161,6 +186,7 @@ function Navbar() {
             <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
             ATLAS
           </Typography>
+          {/* Desktop navigation menu, with all different options displayed as buttons */}
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
             {pages.map((page) => {
               const Icon = page.icon;
@@ -185,26 +211,6 @@ function Navbar() {
             bgcolor: 'inherit',
             flexGrow: 0
           }}>
-            <Menu
-              sx={{
-                bgcolor: 'inherit',
-                mt: '45px'
-              }}
-              id='menu-appbar'
-              anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right'
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right'
-              }}
-              open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
-            >
-            </Menu>
           </Box>
         </Toolbar>
       </Container>
