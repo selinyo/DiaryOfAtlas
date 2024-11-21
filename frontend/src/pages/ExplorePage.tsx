@@ -5,6 +5,17 @@ import Searchbar from '../components/Buttons/Searchbar.tsx';
 import FilterButton from '../components/Buttons/FilterButton.tsx';
 import SortingButton from '../components/Buttons/SortingButton.tsx';
 
+/**
+ * ExplorePage takes components SortingButton,
+ * filterButton, Searchbar and ExplorePageContents
+ * to fully display the main content page of the site.
+ * This is where you can filter, search and load the all the
+ * diaries that is in the database, and watch them rendered as
+ * DiaryCards.
+ *
+ * @export
+ * @return The Page itself as a container of all affromentioned things.
+ * */
 export default function ExplorePage() {
   return (
     <Container
@@ -16,6 +27,7 @@ export default function ExplorePage() {
         justifyContent: 'center',
         alignItems: 'center',
         minHeight: '100vh',
+        width: '100vw',
         margin: '0 auto',
         overflowY: 'auto',
         padding: '20px',

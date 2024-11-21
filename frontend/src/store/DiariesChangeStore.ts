@@ -4,13 +4,13 @@ import { Diary } from "../models/ApiSchema";
 type filterState = {
     /**
      * diaries are used to define which DiaryCard component will be rendered and with what information.
-     * @const
+     * @type {Diary[]}
      * */
     diaries: Diary[];
     /**
      * searchTerm is used to hold the String in the Searchbar.tsx component,
      * and also to use in debounce as a variable later on in a data query.
-     * @const
+     * @type {string | null}
      * */
     searchTerm: string | null;
     /**
@@ -21,33 +21,74 @@ type filterState = {
     /**
      * country is a variable in the data query SEARCH_FOR_DIARIES as well as a state
      * to hold the value of the currently selected filterButton.tsx Country
-     * @const
+     * @type {string | null}
      * */
     country: string | null;
     /**
      * continent is a variable in the data query SEARCH_FOR_DIARIES as well as a state
      * to hold the value of the currently selected filterButton.tsx Continent
-     * @const
+     * @type {string | null}
      * */
     continent: string | null;
     /**
      * offset is used in conjunction with limit, where limit in the query SEARCH_FOR_DIARIES is the amount of data taken in at time from the whole collection
      * and the offset is your marker of where you are in the whole collection.
      * It is 0 as a standard value, or any other number
-     * @const
+     * @type {number | 0}
      * */
     offset: number | 0;
 }
-
+/**
+ * The `filterAction` defines the setters for global state variables.
+ */
 type filterAction = {
+    /**
+     * Sets the list of diaries to be displayed in ExplorePage.tsx
+     * @param {Diary[]} diaries
+     */
     setDiaries: (diaries: Diary[]) => void;
+
+    /**
+     * Sets the current search string in Searchbar.tsx
+     * @param {string} searchTerm
+     */
     setSearchTerm: (searchTerm: string) => void;
+
+    /**
+     * Sets the sorting for oldest or newest in ExplorePage.tsx and SortingButton
+     * @param {string} sorting
+     */
     setSorting: (sorting: string) => void;
+
+    /**
+     * Sets the current country to filter on, in both ExplorePage.tsx and filterButton.tsx
+     * @param {string} country
+     */
     setCountry: (country: string) => void;
+
+    /**
+     * Sets the current country to filter on, in both ExplorePage.tsx and filterButton.tsx
+     * @param {string} continent - The continent filter to set.
+     */
     setContinent: (continent: string) => void;
+
+    /**
+     * Sets the pagination offset, to use for both in query and
+     * to push the div further and further down on the ExplorePage.tsx
+     * @param {number} offset - The offset value for pagination. q
+     */
     setOffset: (offset: any) => void;
 }
 
+
+/**
+ * Zustand store that allows the project to utilize, set and create global states
+ * This allows useStates to render directly from the global sates
+ *  instead of trickling down from the parents component and downwards.
+ *  
+ * @export
+ * @function
+ * */
 export const useFilterStore = create<filterState & filterAction>((set) => ({
     diaries: [],
     searchTerm: sessionStorage.getItem("search"),

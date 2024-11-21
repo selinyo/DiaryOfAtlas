@@ -67,7 +67,8 @@ const ExplorePageContents = () => {
    * @const getDiariesSearch
    * @useLazyQuery getDiariesSearch()
    * */
-  const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
+  const [getDiariesSearch, { data: data, loading: loading, error: error }] =
+    useLazyQuery(SEARCH_FOR_DIARIES, {
     variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
     fetchPolicy: 'network-only'
   });
@@ -110,7 +111,6 @@ const ExplorePageContents = () => {
    * This only triggers if a new data load is triggered, aka. a different page,
    * a different search or a different filter/sorting.
    * @useEffect [loading, error, data]
-   * @
    * */
   useEffect(() => {
     if (loading || error) return;
