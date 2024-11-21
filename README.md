@@ -26,17 +26,33 @@ The page where users can create new diary entries.
 ![info](frontend/src/assets/info.png)
 The info page of a diary entry, where users can read more about the entry, and also leave comments.
 
+# Run the project
+To run the project, first clone the project:
+```
+git clone https://git.ntnu.no/IT2810-H24/T30-Project-2.git
+```
+Then, open two terminals. In the first one, change directory to backend:
+  `cd backend` and run `npm install` to install dependencies. When it has finished installing, run `npm run dev`. The backend server will be running on localhost:4000. 
+  With the backend server running, go to the second terminal and change directory to frontend: `cd frontend`, and run `npm install` here as well. After the installation is done, run `npm run dev`. The project will be running on localhost:5173/project2.
+
+# Run Tests
+## Vitest/jest
+To run the vitest/jest tests, first make sure to change directory to the frontend folder by using:
+```
+cd frontend
+```
+Then run:
+```
+npm run test -- --coverage
+
+##Cypress
+To see and run the E2E cypress tests, you need to stay in the frontend-folder and run (make sure you have run `npm install`, if that did not work, make sure to run `npm install cypress --save-dev`). You can then run this in the terminal:
+```
+npm run cy:open
+
 ## Bugs
-#### Favoriting TravelDiaries: 
-As of now the favorite function works by inserting the entire favorited diary into localStorage, and using the information to both render and check the favorited state. This however means that if a user favorites a diary, and another user deletes said diary, then that diary will still show up on the first user's computer, but not on the second user's. This is because the favorite function passes an entire diary into localStorage, which allows it to render full diaries that should not exist. A way to counteract this would be to insert only the diary ID (taken from the database) into localStorage, and check if said ID exists in the database. Then, query the resulting diaries out.
-
-#### Search bar:
-When searching and pressing enter, the input should not disappear. However, it disappears if the input results in zero matching diaries, and if inputs with no matches are searched on multiple times. The entire page rerenders with a "loading.." message also, instead of just modifying the search result.
-
-We aim to fix these bugs in the next iteration.
-
-#### Filtering:
-When filtering, if you press on a filter and then search, it will search for alligible diaries in the database aswell as showing the filter and keep filtered item. This means if you filter, and then search for unalligable diaries, then all filtered diaries should still show. We want to change this so that the search is within the filter for the next iteration. Same for oppospite scenario of searching and then filtering.
+#### Removing Diary Favorite: 
+When removing liked diary from FavoritePage.tsx, the grid will not update immediately. The grid will therefore still hold onto the unliked diary. Want to make it so it updates immediately for the last delivery.
 
 ## Tech Stack
 ### Frontend
@@ -49,15 +65,23 @@ This project uses MongoDB as its NoSQL database, and data querying/modification 
 
 We chose MongoDB for our database as we had no need to keep track of relations between data. It was also easier for us to learn and work with data in a JSON document format. With this in mind and GraphQL as requirement, Apollo seemed like the perfect server for the project.
 
-# Run the project
-To run the project, first clone the project:
-```
-git clone https://git.ntnu.no/IT2810-H24/T30-Project-2.git
-```
-Then, open two terminals. In the first one, change directory to backend:
-  `cd backend` and run `npm install` to install dependencies. When it has finished installing, run `npm run dev`. The backend server will be running on localhost:4000. 
-  With the backend server running, go to the second terminal and change directory to frontend: `cd frontend`, and run `npm install` here as well. After the installation is done, run `npm run dev`. The project will be running on localhost:5173/project2.
+### State management
 
+#### Zustand
+
+For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to set up unlike other state management solutions. As Zustands library is quite small, our main focus with using Zustand has been to enhance performance.
+
+### Accessibility
+
+### Sustainability
+For sustainability we have added a light mode aswell as a dark mode.
+
+### Testing
+#### Vitest
+This project uses Vitest together with jest for component testing. We chose this because it is efficient with a vite-setup as it fits Vite's configuration. project aswell as it being a requirement for this project. 
+
+#### Cypress
+To be able to perform automated E2E tests, we chose to use Cypress. Cypress is able to run end-to-end tests the same way a user would interact with the tested app. Cypress's end to end tests works fast and seamlessly, and setting up tests did not require much effort. As the E2E testing architecture is designed to run tests in the same envionment as the app, the tests would simulate real user stories which helps to find issues.
 
 ## Dependencies
 The main dependencies used were as follows:
