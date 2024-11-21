@@ -69,14 +69,13 @@ export default function FavoritePage() {
         >
           These are your favorites:
         </Typography>
-      <Container maxWidth='xl'>
+      <Container maxWidth='xl' sx={{}}>
         <Grid2
           container
           spacing={3}
           alignItems='stretch'
           justifyContent='center'
           sx={{
-            padding: '16px'
           }}
         >
           {data?.getDiariesById.length > 0 ? (

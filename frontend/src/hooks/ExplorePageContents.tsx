@@ -161,7 +161,6 @@ const ExplorePageContents = () => {
         alignItems='stretch'
         justifyContent='center'
         sx={{
-          padding: '16px'
         }}
       >
         {diaries.length > 0 ? (
