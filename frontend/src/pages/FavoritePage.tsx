@@ -1,7 +1,7 @@
 import Grid from '@mui/material/Grid2';
 import DiaryCard from '../components/DiaryCard.tsx';
 import { Container, Typography } from '@mui/material';
-import { useEffect} from 'react';
+import { useEffect, useRef} from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
@@ -30,13 +30,14 @@ export default function FavoritePage() {
       setFavorites(likedDiaries);
     }
   */
-
   const {favorites, setFavorites} = useFavoriteStore();
-  const { data: data } = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) },
+  const { data: data} = useQuery(GET_DIARIES_BY_ID, {
+    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!), favorites},
+    fetchPolicy: "network-only"
   });
 
   useEffect(() => {
+    data
     if (data) {
       setFavorites(data.getDiariesById);
     }

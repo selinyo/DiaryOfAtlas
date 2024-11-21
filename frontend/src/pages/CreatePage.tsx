@@ -12,7 +12,7 @@ export default function CreatePage() {
           sx={{
             height: '100%',
             padding: '30px',
-            backgroundImage: `url('https://img.freepik.com/premium-vector/airplane-flights-pattern-plane-travel-avia-traveling-routes-aviation-seamless_102902-748.jpg')`,
+            
           }}
         >
           <CreatePageContents />
@@ -23,7 +23,6 @@ export default function CreatePage() {
           className={'scrollArea'}
           sx={{
             height: '100%',
-            backgroundImage: `url('https://img.freepik.com/premium-vector/airplane-flights-pattern-plane-travel-avia-traveling-routes-aviation-seamless_102902-748.jpg')`,
           }}
         >
           <CreatePageContents />

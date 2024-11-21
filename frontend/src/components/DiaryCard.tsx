@@ -27,7 +27,6 @@ export default function DiaryCard(
 
   return (
     <>
-      {desktop ? (
         <Card
           className={destination.title}
           sx={{
@@ -75,58 +74,6 @@ export default function DiaryCard(
             <Button onClick={handleReadMore} color={'inherit'} size='medium'>Click to read more</Button>
           </CardActions>
         </Card>
-      ) : (
-        <Card
-          sx={{
-            bgcolor: 'secondary.dark',
-            padding: 2,
-            justifyContent: 'center',
-            alignItems: 'center',
-            textAlign: 'center',
-            width: '70vw',
-            borderRadius: '10px',
-            transition: 'transform 0.2s ease',
-            '&:hover': {
-              transform: 'scale(1.1)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
-            }
-          }}
-        >
-
-          <CardHeader onClick={handleReadMore} height='30vh' sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            color: 'inherit', overflow: 'hidden'
-          }}
-                      titleTypographyProps={{
-                        fontSize: 'calc(20px + 2vw)',
-                        color: 'inherit', overflow: 'hidden'
-                      }}
-                      title={destination.title} />
-          <CardMedia
-            onClick={handleReadMore}
-            component='img'
-            height='130vh'
-            image={destination.img!}
-            alt={'Picture of the card' + destination.title + ', Click to see more'}
-            sx={{ margin: '0 auto', justifyContent: 'center' }}
-          />
-          <CardContent>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
-              Made by: {destination.username}
-            </Typography>
-            <Typography variant='body2' sx={{ color: 'primary.contrastText' }}>
-              Country: {destination.country}
-            </Typography>
-          </CardContent>
-          <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
-            <UpdateButton diaryId={JSON.stringify(destination._id)} />
-            <DeleteButton diary={destination} />
-          </CardActions>
-        </Card>
-      )
-      }
     </>
   );
 }
