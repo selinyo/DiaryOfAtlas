@@ -1,3 +1,4 @@
+//@ts-expect-error The Icon is found, but it says it isn't
 import { ExpandLess, ExpandMore } from '@mui/icons-material';
 import { Box, Collapse, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { useState } from 'react';
@@ -5,13 +6,13 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
 
 /**
  * SortingButton Component
- * 
+ *
  * A functional component that provides a collapsible menu for selecting sorting critera.
  * It allows users to sort the display of diaries by date (oldest, newest), or remove sorting altogether and return to the default display.
  * "Oldest" sorts the diaries in ascending order by creation date, "newest" sorts them in descending order by creation date.
  * The selected sorting criteria is saved in SessionStorage.
  * Pagination offset is reset after a sorting criteria is selected, to refresh the displayed data.
- * 
+ *
  * @component
  * @returns {JSX.Element} A MaterialUI collapsible sorting button with sorting options.
  */
@@ -29,9 +30,9 @@ const SortingButton = () => {
   };
 
   /**
-   * Updates the sorting criteria, and stores it in SessionStorage. 
+   * Updates the sorting criteria, and stores it in SessionStorage.
    * Offset is reset to refresh the displayed data.
-   * 
+   *
    * @param {string} criteria - The sorting criteria to apply
    */
   const handleSorting = (criteria: string) => {

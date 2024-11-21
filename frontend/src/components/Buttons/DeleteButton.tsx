@@ -6,23 +6,22 @@ import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtil
 import { Diary } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 
-
 /**
  * DeleteButton Component
-   * A functional component that renders a delete button, allowing users to delete a specific diary.
-   * Apollo's "useMutation" is used to execute a GraphQL mutation for deleting the diary.
-   * Deleting the diary will cause it to be removed from the application's UI, as well as from the database.
-   * The pagination offset is reset to 0 after deletion, to refresh the list of diaries.
-   * If the deletion fails, the error is logged to the console with the error message.
-   *  
-   * @component
-   * @param {Diary} props.diary - The diary object to be deleted.
-   * @returns {JSX.Element} A button with a MaterialUI delete icon that triggers the deletion of the specified diary when clicked.
-  */
+ * A functional component that renders a delete button, allowing users to delete a specific diary.
+ * Apollo's "useMutation" is used to execute a GraphQL mutation for deleting the diary.
+ * Deleting the diary will cause it to be removed from the application's UI, as well as from the database.
+ * The pagination offset is reset to 0 after deletion, to refresh the list of diaries.
+ * If the deletion fails, the error is logged to the console with the error message.
+ *
+ * @component
+ * @param {Diary} props.diary - The diary object to be deleted.
+ * @returns {JSX.Element} A button with a MaterialUI delete icon that triggers the deletion of the specified diary when clicked.
+ */
 export function DeleteButton({ diary }: { diary: Diary }) {
   const [deleteDiary] = useMutation(DELETE_DIARY);
   // Gets the state from the global state management for filtering.
-  const {setOffset} = useFilterStore();
+  const { setOffset } = useFilterStore();
 
   const handleSubmit = async () => {
     try {

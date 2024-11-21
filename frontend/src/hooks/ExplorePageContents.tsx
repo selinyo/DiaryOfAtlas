@@ -67,10 +67,9 @@ const ExplorePageContents = () => {
    * @const getDiariesSearch
    * @useLazyQuery getDiariesSearch()
    * */
-  const [getDiariesSearch, { data: data, loading: loading, error: error }] =
-    useLazyQuery(SEARCH_FOR_DIARIES, {
+  const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
     variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
-    fetchPolicy: 'network-only'
+    fetchPolicy: 'network-only',
   });
 
   /**
@@ -81,10 +80,10 @@ const ExplorePageContents = () => {
    * */
   useEffect(() => {
     getDiariesSearch({
-      variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting }
+      variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounceTerm, country, continent, sorting,offset]);
+  }, [debounceTerm, country, continent, sorting, offset]);
 
   /**
    * The useEffect is used to see through the data, first confirming it exists
@@ -157,15 +156,8 @@ const ExplorePageContents = () => {
    */
 
   return (
-    <Container maxWidth='xl'>
-      <Grid2
-        container
-        spacing={3}
-        alignItems='stretch'
-        justifyContent='center'
-        sx={{
-        }}
-      >
+    <Container maxWidth="xl">
+      <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {
             return (
@@ -173,7 +165,7 @@ const ExplorePageContents = () => {
                 key={diary.id}
                 sx={{
                   display: 'flex',
-                  flexDirection: 'column'
+                  flexDirection: 'column',
                 }}
               >
                 <DiaryCard destination={diary} desktop={matches} />

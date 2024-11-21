@@ -20,7 +20,6 @@ import CreateIcon from '@mui/icons-material/Create';
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 
-
 /**
  * The Object allows a fast and local rendering of different menu items
  * by easily mapping them all out and rendering them.
@@ -29,7 +28,8 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
-  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }];
+  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon },
+];
 
 /**
  * The `Navbar` component is a responsive navigation bar that uses Routing to allow
@@ -57,12 +57,12 @@ function Navbar() {
    *
    */
   const handleModeSwitch = () => {
-      if(mode == 'light'){
-        setMode('dark')
-      }else{
-        setMode('light')
-      }
+    if (mode == 'light') {
+      setMode('dark');
+    } else {
+      setMode('light');
     }
+  };
 
   /**
    * Closes the navigation menu on small screens.
@@ -81,17 +81,20 @@ function Navbar() {
     return null;
   }
   return (
-    <AppBar position='sticky'>
-      <Container maxWidth={false} sx={{
-        bgcolor: 'primary.dark',
-        color: 'text.primary',
-        overflow:'hidden',
-      }}>
+    <AppBar position="sticky">
+      <Container
+        maxWidth={false}
+        sx={{
+          bgcolor: 'primary.dark',
+          color: 'text.primary',
+          overflow: 'hidden',
+        }}
+      >
         <Toolbar disableGutters>
           <Typography
-            variant='h6'
+            variant="h6"
             noWrap
-            onClick={()=> navigate('/')}
+            onClick={() => navigate('/')}
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
@@ -103,69 +106,83 @@ function Navbar() {
               textDecoration: 'none',
               '&:active': {
                 backgroundColor: 'primary.dark',
-                color: 'secondary.light'
+                color: 'secondary.light',
               },
-              cursor: 'pointer'
-
+              cursor: 'pointer',
             }}
           >
-            <PublicIcon sx={{
-              display: { xs: 'none', md: 'flex' }, mr: 1
-            }} />
+            <PublicIcon
+              sx={{
+                display: { xs: 'none', md: 'flex' },
+                mr: 1,
+              }}
+            />
             ATLAS
           </Typography>
           {/* Small screen view menu */}
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
             <IconButton
-              size='large'
-              aria-label='account of current user'
-              aria-controls='menu-appbar'
-              aria-haspopup='true'
+              size="large"
+              aria-label="account of current user"
+              aria-controls="menu-appbar"
+              aria-haspopup="true"
               onClick={handleOpenNavMenu}
-              color='inherit'
+              color="inherit"
             >
               <MenuIcon />
             </IconButton>
             <Menu
-              id='menu-appbar'
+              id="menu-appbar"
               anchorEl={anchorElNav}
               anchorOrigin={{
                 vertical: 'bottom',
-                horizontal: 'left'
+                horizontal: 'left',
               }}
               keepMounted
               transformOrigin={{
                 vertical: 'top',
-                horizontal: 'left'
+                horizontal: 'left',
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
-              sx={{ display: { xs: 'block', md: 'none',
+              sx={{
+                display: {
+                  xs: 'block',
+                  md: 'none',
                   '&:active': {
                     backgroundColor: 'primary.dark',
-                    color: 'secondary.light'
-                  },} }}
+                    color: 'secondary.light',
+                  },
+                },
+              }}
             >
               {pages.map((page) => {
-                  const Icon = page.icon;
-                  return (
-                    <MenuItem aria-label={page.label} key={page.label} onClick={()=> navigate(page.path)}>
-                      <Icon sx={{
-                        margin: '0',}}/>
-                      <Typography  sx={{
+                const Icon = page.icon;
+                return (
+                  <MenuItem aria-label={page.label} key={page.label} onClick={() => navigate(page.path)}>
+                    <Icon
+                      sx={{
+                        margin: '0',
+                      }}
+                    />
+                    <Typography
+                      sx={{
                         textAlign: 'center',
                         padding: '1vw',
-                      }}>{page.label}</Typography>
-                    </MenuItem>);
-                }
-              )}
+                      }}
+                    >
+                      {page.label}
+                    </Typography>
+                  </MenuItem>
+                );
+              })}
             </Menu>
           </Box>
 
           <Typography
-            variant='h5'
+            variant="h5"
             noWrap
-            onClick={()=>navigate('/')}
+            onClick={() => navigate('/')}
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },
@@ -178,9 +195,9 @@ function Navbar() {
               textDecoration: 'none',
               '&:active': {
                 backgroundColor: 'primary.dark',
-                color: 'secondary.light'
+                color: 'secondary.light',
               },
-              cursor: 'pointer'
+              cursor: 'pointer',
             }}
           >
             <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
@@ -190,29 +207,29 @@ function Navbar() {
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
             {pages.map((page) => {
               const Icon = page.icon;
-              return(
-              <Button
-                id={page.label}
-              key={page.label}
-              aria-label={page.label}
-              onClick={()=>navigate(page.path)}
-              sx={{ my: 2, color: 'inherit', display: 'block' }}
-             >
-                <Icon/>
-             {page.label}
-
-            </Button>
-              )}
-            )}
+              return (
+                <Button
+                  id={page.label}
+                  key={page.label}
+                  aria-label={page.label}
+                  onClick={() => navigate(page.path)}
+                  sx={{ my: 2, color: 'inherit', display: 'block' }}
+                >
+                  <Icon />
+                  {page.label}
+                </Button>
+              );
+            })}
           </Box>
           <Button id={mode} onClick={handleModeSwitch}>
             <ContrastIcon />
           </Button>
-          <Box sx={{
-            bgcolor: 'inherit',
-            flexGrow: 0
-          }}>
-          </Box>
+          <Box
+            sx={{
+              bgcolor: 'inherit',
+              flexGrow: 0,
+            }}
+          ></Box>
         </Toolbar>
       </Container>
     </AppBar>

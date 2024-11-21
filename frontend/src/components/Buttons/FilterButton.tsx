@@ -16,11 +16,11 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
 
 /**
  * FilterButton Component
- * 
+ *
  * A functional component that provides filtering functionality for diaries.
  * Users can filter diaries by continent or country, or a combination, through a swipeable MaterialUI drawer that contains dropdown menus with the filtering options.
  * The component uses GraphQL to fetch country data.
- * 
+ *
  * @component
  * @returns {JSX.Element} - A MaterialUI button that opens a MaterialUI swipeable drawer containing dropdown menus for continent and country filtering options.
  */
@@ -40,7 +40,7 @@ export default function FilterButton() {
   /**
    * Handles filter changes, and updates the global state accordingly.
    * Resets offset to 0 to refresh the display of data.
-   * 
+   *
    * @param {string} newCountry - The newly selected country.
    * @param {string} newContinent - The newly selected continent.
    */
@@ -50,7 +50,7 @@ export default function FilterButton() {
     setOffset(0);
   };
 
-  // State management for toggling the drawer 
+  // State management for toggling the drawer
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   // GraphQL query for fetching data that matches the filter criteria.
   const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
@@ -109,8 +109,7 @@ export default function FilterButton() {
                 key={continentItem}
                 selected={continent === continentItem}
                 onClick={() => {
-
-                  handleFilterChange(country!? "" : country!, continent === continentItem? "" : continentItem);
+                  handleFilterChange(country! ? '' : country!, continent === continentItem ? '' : continentItem);
                   setAnchorEl({ ...anchorEl, continent: null });
                 }}
               >
@@ -149,7 +148,7 @@ export default function FilterButton() {
                 key={countryItem.Country}
                 selected={country === countryItem.Country}
                 onClick={() => {
-                  handleFilterChange(country == countryItem.Country?"":countryItem.Country, continent!);
+                  handleFilterChange(country == countryItem.Country ? '' : countryItem.Country, continent!);
                   setAnchorEl({ ...anchorEl, country: null });
                 }}
               >

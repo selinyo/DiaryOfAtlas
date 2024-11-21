@@ -5,31 +5,30 @@ describe('Render and check if ExplorePage.tsx has the expected components with a
     cy.viewport(1280, 720);
   });
 
-
   /**
    * As a user I want to navigate to the ExplorPage and see different TravelCards.
    */
 
-  it('Come to HomePage.tsx, and click on the NavBar to get to ExplorePage.tsx', ()=>{
+  it('Come to HomePage.tsx, and click on the NavBar to get to ExplorePage.tsx', () => {
     cy.visit('http://localhost:5173/project2');
     cy.get('.css-1t6c9ts > #Explore').should('exist').should('have.text', 'Explore').click();
-   });
-
-  it('ExplorePage renders 4 and 4 diaries at a time until pagination', ()=>{
-    cy.visit('http://localhost:5173/project2#/ExplorePage');
-     cy.get('.MuiGrid2-container').should('exist').children().should('have.length',4)
   });
 
-  it('Click LikeButton', ()=>{
+  it('ExplorePage renders 4 and 4 diaries at a time until pagination', () => {
     cy.visit('http://localhost:5173/project2#/ExplorePage');
-    const normalButton =   cy.get('.normalButton').first();
-    if(normalButton.should('exist')){
-      normalButton.should('exist').click()
+    cy.get('.MuiGrid2-container').should('exist').children().should('have.length', 4);
+  });
+
+  it('Click LikeButton', () => {
+    cy.visit('http://localhost:5173/project2#/ExplorePage');
+    const normalButton = cy.get('.normalButton').first();
+    if (normalButton.should('exist')) {
+      normalButton.should('exist').click();
       cy.get('.likedButton').first().should('exist');
-    }else{
-      const likedButton =   cy.get('.likedButton').first();
-      likedButton.should('exist').click()
+    } else {
+      const likedButton = cy.get('.likedButton').first();
+      likedButton.should('exist').click();
       cy.get('.normalButton').first().should('exist');
     }
-    });
+  });
 });
