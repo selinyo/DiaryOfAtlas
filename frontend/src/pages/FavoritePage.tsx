@@ -5,29 +5,17 @@ import { Diary } from '../models/ApiSchema.ts';
 import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
 import { useFavoriteStore } from '../store/FavoriteStore.ts';
-import Searchbar from '../components/Buttons/Searchbar.tsx';
-export default function FavoritePage() {
-  //const readFileAsync = util.promisify(fs.readFile)
-  /*
-    function fetchFavoriteRecipes() {
-      let arr: Diary[] = [];
-      let likedDiaries: Diary[] = [];
 
-      // Favorited diaries will be added to localStorage.
-      // So, on render, the component will fetch the diaries from localStorage
-      // and render them.
-      try {
-        const storedFavorites = localStorage.getItem('favoriteDiaries');
-        if (storedFavorites) {
-          arr = JSON.parse(storedFavorites);
-          likedDiaries = data;
-        }
-      } catch (e) {
-        console.error('Error parsing favorites from localStorage', e);
-      }
-      setFavorites(likedDiaries);
-    }
-  */
+/**
+ * FavoritePage takes is similar to ExplorePage with
+ *  the excpetion of not having additional components.
+ *  It uses the FavoriteStore.ts, which has a similar function to DiareisChangeStore.ts
+ *  but is only used to FavoritePage.tsx.
+ *  There is no lazyQueryUse implemented, so pagination is not yet implemented here
+ * @export
+ * @return The Page itself as a container of all favorite diaries.
+ * */
+export default function FavoritePage() {
   const matches = useMediaQuery('(min-width:600px)');
   const {favorites, setFavorites} = useFavoriteStore();
   const { data: data} = useQuery(GET_DIARIES_BY_ID, {
