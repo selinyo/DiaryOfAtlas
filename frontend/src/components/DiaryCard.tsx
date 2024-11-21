@@ -4,8 +4,7 @@ import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
-//@ts-ignore
-import ShareIcon from '@mui/icons-material/Share';
+//@ts-expect-error The Icon is found but it says it isn't
 import { Diary } from '../models/ApiSchema.ts';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
@@ -13,6 +12,18 @@ import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 
+  /**
+   * `DiaryCard` component displays a card for a diary, with information as title,
+   * country, continent, and an image. You can also add it to your own favorites via
+   * the favorite button, but also delete a diary and change it, as well as
+   * clicking read more to see the full diary page
+   * This component has two different style one for desktop and one for mobile/tablet
+   *
+   * @component
+   * @param {Diary} props.destination  The diary entry that you want to render
+   * @param {Function} props.onFavoriteChanged  Function to change favorite state
+   * @param {boolean} props.desktop Boolean that uses useMediaQuery() to change the style based on width
+   */
 export default function DiaryCard(
   { destination, onFavoriteChanged, desktop }: {
     destination: Diary;
@@ -21,13 +32,18 @@ export default function DiaryCard(
   }) {
   const navigate = useNavigate();
 
+  /**
+   * Handles the useNavigate event that
+   * redirects to the full diary page.
+   * @function
+   */
   const handleReadMore = () => {
     navigate('/DiaryPage', { state: { diary: destination } });
   };
-
   return (
     <>
       {desktop ? (
+
         <Card
           className={destination.title}
           sx={{
@@ -46,6 +62,7 @@ export default function DiaryCard(
             }
           }}
         >
+          {/* Desktop version */}
           <CardHeader height='50vh' sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
           <Typography variant={'h5'} sx={{
             fontSize: 'calc(12px + 1vw)', overflow: 'hidden'
@@ -92,17 +109,17 @@ export default function DiaryCard(
             }
           }}
         >
-
+          {/* Mobile/Tablet version */}
           <CardHeader onClick={handleReadMore} height='30vh' sx={{
             display: 'flex',
             flexDirection: 'column',
             color: 'inherit', overflow: 'hidden'
           }}
-                      titleTypographyProps={{
-                        fontSize: 'calc(20px + 2vw)',
-                        color: 'inherit', overflow: 'hidden'
-                      }}
-                      title={destination.title} />
+          titleTypographyProps={{
+            fontSize: 'calc(20px + 2vw)',
+            color: 'inherit', overflow: 'hidden'
+          }}
+          title={destination.title} />
           <CardMedia
             onClick={handleReadMore}
             component='img'

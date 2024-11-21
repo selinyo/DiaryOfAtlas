@@ -3,8 +3,15 @@ import { Box, Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
-
-export default function HomePage() {
+/**
+ * The `HomePage` file is the starting page of the application.
+ * It contains the navbar like all other files, but also
+ * an image in desktop mode (removed in mobile) and
+ * a button to help navigate quickly to ExplorePage.
+ * The page is styled like all other components using Emotion UI
+ * @export
+ */
+ export default function HomePage() {
   const navigate = useNavigate();
   return (
     <>
@@ -18,6 +25,7 @@ export default function HomePage() {
         overflow: 'hidden',
         alignItems: 'center',
       }}>
+
         <Box sx={{
           flexDirection: 'column',
           width:'100vw',
@@ -25,6 +33,7 @@ export default function HomePage() {
           pd: '2px',
           mx: 2,
         }}>
+          {/* Title and Description */}
           <Typography id={'title'} variant={'h2'}
                       sx={{ fontSize:"calc(30px + 2vw)",
                         color: 'inherit'

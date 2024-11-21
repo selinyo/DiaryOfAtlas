@@ -47,7 +47,6 @@ const typeDefs = gql`
     getCountries: [Country]
     getDiariesById(diaryId: [String]): [Diary]
     getComments(diaryID: ID!): [Comment]
-    getDiariesCursor(limit: Int, offset: Int): [Diary]
     getDiariesSearch(
       term: String
       limit: Int
@@ -91,9 +90,8 @@ const resolvers = {
     getCountries: async () => {
       return await CountryModel.find();
     },
-    getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
-      return await DiaryModel.find().skip(offset).limit(limit);
-    },
+    /**
+     * */
     getDiariesById: async (_, { diaryId }) => {
       const arr: string[] = diaryId;
       const objectIdArray = arr.map((id) =>  new mongoose.Types.ObjectId(id));

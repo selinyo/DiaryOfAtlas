@@ -54,7 +54,7 @@ describe('ExplorePage.tsx snapshot test', () => {
       unobserve: () => null,
       disconnect: () => null
     });
-    // @ts-ignorep
+    //@ts-expect-error IntersectionObserver works
     window.IntersectionObserver = mockIntersectionObserver;
   });
   test('matches snapshot', () => {
@@ -76,7 +76,7 @@ describe('ExplorePageRender', () => {
       unobserve: () => null,
       disconnect: () => null
     });
-    // @ts-ignore
+    //@ts-expect-error IntersectionObserver works
     window.IntersectionObserver = mockIntersectionObserver;
     render(
       <MockedProvider mocks={mocks} addTypename={false}>

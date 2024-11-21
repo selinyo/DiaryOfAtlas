@@ -24,8 +24,8 @@ import { useFilterStore } from '../store/DiariesChangeStore';
 function CreatePage() {
   const [error, setError] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState<String>();
-  const [selectedContinent, setSelectedContinent] = useState<String>();
+  const [selectedCountry, setSelectedCountry] = useState<string>();
+  const [selectedContinent, setSelectedContinent] = useState<string>();
   const {setOffset} = useFilterStore();
 
   const navigate = useNavigate();
@@ -77,8 +77,8 @@ function CreatePage() {
       } else {
         setError('Failed to create Diary Card');
       }
-    } catch (error) {
-      setError('Failed to create Diary Card');
+    } catch (error: unknown) {
+      setError('Failed to create Diary Card' + error);
     }
   };
 
