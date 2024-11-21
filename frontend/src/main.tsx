@@ -10,7 +10,7 @@ import { ApolloProvider, ApolloClient, InMemoryCache } from '@apollo/client';
 
 //Creates connection with Apollo Server
 const client = new ApolloClient({
-  uri: 'http://it2810-30.idi.ntnu.no:3001/project2', //replace with VM address later
+  uri: 'http://it2810-30.idi.ntnu.no:3001/project2/', //replace with VM address later
   cache: new InMemoryCache(),
 });
 
