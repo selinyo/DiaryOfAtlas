@@ -105,17 +105,6 @@ const resolvers = {
       return await CountryModel.find();
     },
 
-    /**
-     * Retrieves a paginated list of diaries.
-     * @param {Object} _ - Parent resolver object (not in use).
-     * @param {Object} args - Arguments passed to the query.
-     * @param {number} args.limit - Number of diaries to fetch at once.
-     * @param {number} args.offset - Number of diaries to jump over.
-     * @returns {Promise<Array<DiaryModel>>} List with diaries.
-     */
-    getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
-      return await DiaryModel.find().skip(offset).limit(limit);
-    },
 
     /**
      * Retrieves diaries by their IDs.
