@@ -24,8 +24,8 @@ export const GET_COMMENTS = gql`
 `;
 
 export const GET_DIARIES_BY_ID = gql`
-    query GetDiariesById($diaryId: [String]) {
-  getDiariesById(diaryId: $diaryId) {
+    query GetDiariesById($diaryId: [String],$limit: Int, $offset: Int) {
+  getDiariesById(diaryId: $diaryId, limit: $limit, offset: $offset) {
     _id
     title
     continent

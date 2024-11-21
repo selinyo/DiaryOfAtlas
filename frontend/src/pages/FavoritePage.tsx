@@ -30,8 +30,9 @@ export default function FavoritePage() {
   */
   const matches = useMediaQuery('(min-width:600px)');
   const {favorites, setFavorites} = useFavoriteStore();
-  const { data: data } = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) },
+  const { data: data} = useQuery(GET_DIARIES_BY_ID, {
+    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!), favorites},
+    fetchPolicy: "network-only"
   });
 
   useEffect(() => {

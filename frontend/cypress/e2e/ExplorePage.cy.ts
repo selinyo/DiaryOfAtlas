@@ -32,5 +32,4 @@ describe('Render and check if ExplorePage.tsx has the expected components with a
       cy.get('.normalButton').first().should('exist');
     }
     });
-
 });

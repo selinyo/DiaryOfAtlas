@@ -3,8 +3,12 @@ import CountryModel from '../models/countryModel';
 import DiaryModel from '../models/diaryModel';
 import mongoose from 'mongoose';
 import { parseStringToObject } from './parseStringToObject';
-import {ObjectId, Types} from 'mongoose';
+import { ObjectId, Types } from 'mongoose';
 
+/**
+ * GraphQL type definitions for the Country, Comment, Diary models, and queries/mutations.
+ * Queries are used to get information, while mutations are used for CRUD
+ */
 const typeDefs = gql`
   type Country {
     _id: ID!
@@ -45,7 +49,7 @@ const typeDefs = gql`
 
   type Query {
     getCountries: [Country]
-    getDiariesById(diaryId: [String]): [Diary]
+    getDiariesById(diaryId: [String], offset: Int, limit: Int): [Diary]
     getComments(diaryID: ID!): [Comment]
     getDiariesSearch(
       term: String
@@ -79,43 +83,88 @@ const typeDefs = gql`
   }
 `;
 
+/**
+ * Interface for building query filters in getDiariesSearch.
+ */
 interface QueryFilter {
   continent?: RegExp;
   country?: RegExp;
   $or?: Array<{ [key: string]: RegExp }>;
 }
 
+/**
+ * Resolvers for handling GraphQL queries and mutations.
+ */
 const resolvers = {
   Query: {
+    /**
+     * Retrieves a list of all the possible countries from the database.
+     * @returns {Promise<Array<CountryModel>>} List of countries.
+     */
     getCountries: async () => {
       return await CountryModel.find();
     },
+
     /**
-     * */
-    getDiariesById: async (_, { diaryId }) => {
+     * Retrieves a paginated list of diaries.
+     * @param {Object} _ - Parent resolver object (not in use).
+     * @param {Object} args - Arguments passed to the query.
+     * @param {number} args.limit - Number of diaries to fetch at once.
+     * @param {number} args.offset - Number of diaries to jump over.
+     * @returns {Promise<Array<DiaryModel>>} List with diaries.
+     */
+    getDiariesCursor: async (_, { limit = 4, offset = 0 }) => {
+      return await DiaryModel.find().skip(offset).limit(limit);
+    },
+
+    /**
+     * Retrieves diaries by their IDs.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments passed to the query.
+     * @param {string[]} args.diaryId - Array of diary IDs.
+     * @returns {Promise<Array<DiaryModel>>} List of diaries.
+     */
+    getDiariesById: async (_, { diaryId, offset, limit }) => {
       const arr: string[] = diaryId;
-      const objectIdArray = arr.map((id) =>  new mongoose.Types.ObjectId(id));
-      if (diaryId == null || diaryId.length < 0){
+      const objectIdArray = arr.map((id) => new mongoose.Types.ObjectId(id));
+      if (!diaryId || diaryId.length < 0) {
         return await DiaryModel.find();
       }
-      return await DiaryModel.find({ _id: { $in: objectIdArray } });
+
+      return await DiaryModel.find({ _id: { $in: objectIdArray } }).skip(offset || 0).limit(limit || 10);
+
     },
+
+    /**
+     * Retrieves comments for a specific diary by its ID.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments passed to the query.
+     * @param {string} args.diaryID - ID of the diary.
+     * @returns {Promise<Array<Comment>>} List of comments.
+     */
     getComments: async (_, { diaryID }) => {
       const diary = await DiaryModel.findById(diaryID);
       return diary ? diary.comments : [];
     },
+
+    /**
+     * Searches diaries based on various filters and sorting.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the search query.
+     * @returns {Promise<Array<DiaryModel>>} Filtered and sorted list of diaries.
+     */
     getDiariesSearch: async (_, { term, limit, offset, country, continent, sorting }) => {
       try {
         const query: QueryFilter = {};
-    
+
         if (continent) {
-          query.continent = new RegExp(`^${continent}$`, 'i'); 
+          query.continent = new RegExp(`^${continent}$`, 'i');
         }
-    
+
         if (country) {
-          query.country = new RegExp(`^${country}$`, 'i'); 
+          query.country = new RegExp(`^${country}$`, 'i');
         }
-    
+
         if (term) {
           query.$or = [
             { title: new RegExp(term, 'i') },
@@ -123,17 +172,23 @@ const resolvers = {
             { continent: new RegExp(term, 'i') },
           ];
         }
-    
+
         const sortedObject = sorting ? parseStringToObject(sorting) : { createdAt: -1 };
-    
+
         return await DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
       } catch (error) {
         throw new Error('Error fetching diaries');
       }
-    },    
+    },
   },
 
   Mutation: {
+    /**
+     * Adds a new diary entry to the database.
+     * @param {Object} parent - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<DiaryModel>} The newly created diary.
+     */
     addDiary: async (parent, args) => {
       try {
         const diary = new DiaryModel({
@@ -149,6 +204,13 @@ const resolvers = {
         throw new Error('Failed to add diary: ' + error.message);
       }
     },
+
+    /**
+     * Adds a comment to a diary.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<DiaryModel>} The updated diary with the new comment.
+     */
     addComment: async (_, { diaryID, userName, text }) => {
       const comment = { userName, text };
       return await DiaryModel.findByIdAndUpdate(
@@ -158,6 +220,12 @@ const resolvers = {
       );
     },
 
+    /**
+     * Edits an existing comment in a diary.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<DiaryModel>} The updated diary with the edited comment.
+     */
     editComment: async (_, { diaryID, commentID, text }) => {
       return await DiaryModel.findOneAndUpdate(
         { _id: diaryID, 'comments._id': commentID },
@@ -166,9 +234,22 @@ const resolvers = {
       );
     },
 
+    /**
+     * Deletes a comment from a diary.
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<DiaryModel>} The updated diary after comment deletion.
+     */
     deleteComment: async (_, { diaryID, commentID }) => {
       return await DiaryModel.findByIdAndUpdate(diaryID, { $pull: { comments: { _id: commentID } } }, { new: true });
     },
+
+    /**
+     * Updates a diary entry.
+     * @param {Object} parent - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<Object>} Response containing affected rows and updated diary.
+     */
     updateDiary: async (parent, { _id, title, img, description }) => {
       try {
         if (!mongoose.isValidObjectId(_id)) {
@@ -193,10 +274,17 @@ const resolvers = {
 
         return { affectedRows: 1, returning: updatedDiary };
       } catch (error) {
-        console.error('Sooo, there was an error updating the diary:', error);
+        console.error('Error updating the diary:', error);
         throw new Error('Failed to update diary entry, please try again');
       }
     },
+
+    /**
+     * Deletes a diary entry by its ID.
+     * @param {Object} parent - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @returns {Promise<Object>} Response containing affected rows and a message.
+     */
     deleteDiary: async (parent, { _id }) => {
       try {
         if (!mongoose.isValidObjectId(_id)) {
@@ -206,7 +294,7 @@ const resolvers = {
         const deletedDiary = await DiaryModel.findByIdAndDelete(_id);
 
         if (!deletedDiary) {
-          return { affectedRows: 0, message: 'Diary was just not found' };
+          return { affectedRows: 0, message: 'Diary was not found' };
         }
 
         return { affectedRows: 1, message: 'Diary deleted successfully!!!' };

@@ -25,12 +25,9 @@ export default function FilterButton() {
   const { setOffset } = useFilterStore();
 
   const handleFilterChange = (newCountry: string, newContinent: string) => {
-    const currentContinent = continent == newContinent ? '' : newContinent;
-    const currentCountry = country == newCountry ? '' : newCountry;
-    setContinent(currentContinent);
-    setCountry(currentCountry);
+    setContinent(newContinent);
+    setCountry(newCountry);
     setOffset(0);
-    setAnchorEl({ ...anchorEl, continent: null });
   };
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
@@ -60,7 +57,7 @@ export default function FilterButton() {
   const continentOpen = Boolean(anchorEl.continent);
 
   const list = () => (
-    <Box sx={{ width: 250 }} role="presentation" onKeyDown={handleClose}>
+    <Box sx={{ width: 250 }} role="presentation">
       <List>
         <ListItem>
           <Typography variant="h6">Filter by a continent:</Typography>
@@ -86,7 +83,9 @@ export default function FilterButton() {
                 key={continentItem}
                 selected={continent === continentItem}
                 onClick={() => {
-                  handleFilterChange('', continentItem);
+
+                  handleFilterChange(country!? "" : country!, continent === continentItem? "" : continentItem);
+                  setAnchorEl({ ...anchorEl, continent: null });
                 }}
               >
                 {continentItem}
@@ -124,7 +123,8 @@ export default function FilterButton() {
                 key={countryItem.Country}
                 selected={country === countryItem.Country}
                 onClick={() => {
-                  handleFilterChange(countryItem.Country, continent!);
+                  handleFilterChange(country == countryItem.Country?"":countryItem.Country, continent!);
+                  setAnchorEl({ ...anchorEl, country: null });
                 }}
               >
                 {countryItem.Country}
