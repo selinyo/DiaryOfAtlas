@@ -5,7 +5,6 @@ import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
 import { Diary } from '../models/ApiSchema.ts';
-import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
@@ -62,6 +61,7 @@ export default function DiaryCard({
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}
+          onClick={handleReadMore}
         >
           {/* Desktop version */}
           <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
@@ -80,6 +80,7 @@ export default function DiaryCard({
             image={destination.img!}
             alt={destination.title}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
+
           />
           <CardContent>
             <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
@@ -96,9 +97,6 @@ export default function DiaryCard({
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
             <DeleteButton diary={destination} />
-            <Button onClick={handleReadMore} color={'inherit'} size="medium">
-              Click to read more
-            </Button>
           </CardActions>
         </Card>
       ) : (
@@ -117,6 +115,7 @@ export default function DiaryCard({
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}
+          onClick={handleReadMore}
         >
           {/* Mobile/Tablet version */}
           <CardHeader
