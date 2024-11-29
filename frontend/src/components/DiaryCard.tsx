@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
+import { Box } from '@mui/material';
 
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
@@ -23,10 +24,10 @@ import FavoriteButton from './Buttons/FavoriteButton.tsx';
  * @param {boolean} props.desktop Boolean that uses useMediaQuery() to change the style based on width
  */
 export default function DiaryCard({
-  destination,
-  onFavoriteChanged,
-  desktop,
-}: {
+                                    destination,
+                                    onFavoriteChanged,
+                                    desktop
+                                  }: {
   destination: Diary;
   onFavoriteChanged?: () => void;
   desktop?: boolean;
@@ -58,41 +59,61 @@ export default function DiaryCard({
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
-            },
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
+            }
           }}
-          onClick={handleReadMore}
+          aria-label={`Card for: ${destination.title}`}
         >
           {/* Desktop version */}
-          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
-          <Typography
-            variant={'h5'}
-            sx={{
-              fontSize: 'calc(12px + 1vw)',
-              overflow: 'hidden',
-            }}
-          >
-            {destination.title}
-          </Typography>
-          <CardMedia
-            component="img"
-            height="194vh"
+          <Box  sx={{cursor:"pointer"}}
+            role='button'
+               tabIndex={0}
+               onKeyDown={(e) => {
+                 if (e.key === 'Enter' || e.key === ' ' || e.key==="O" || e.key==="o") {
+                   handleReadMore();
+                 }
+               }}
+               onClick={handleReadMore}>
+
+            <CardHeader
+              height='30vh'
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                color: 'inherit',
+                overflow: 'hidden'
+              }}
+              aria-label={`Title ${destination.title}`}
+              titleTypographyProps={{
+                fontSize: 'calc(10px + 1vw)',
+                color: 'inherit',
+                overflow: 'hidden'
+              }}
+              title={destination.title}
+            /> <CardMedia
+
+            component='img'
+            height='194vh'
             image={destination.img!}
-            alt={destination.title}
+            alt={'Picture of the card' + destination.title + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
 
           />
-          <CardContent>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
-              Made by: {destination.username}
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
-              Continent: {destination.continent}
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
-              Country: {destination.country}
-            </Typography>
-          </CardContent>
+            <CardContent>
+              <Typography variant='body2' aria-label={'Made by default user Anonymous'}
+                          sx={{ color: 'primary.contrastText' }}>
+                Made by: {destination.username}
+              </Typography>
+              <Typography variant='body2' aria-label={`The card is from the continent${destination.continent}`}
+                          sx={{ color: 'primary.contrastText' }}>
+                Continent: {destination.continent}
+              </Typography>
+              <Typography variant='body2' aria-label={`The card is from the country${destination.country}`}
+                          sx={{ color: 'primary.contrastText' }}>
+                Country: {destination.country}
+              </Typography>
+            </CardContent>
+          </Box>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
@@ -112,44 +133,54 @@ export default function DiaryCard({
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
-            },
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)'
+            }
           }}
-          onClick={handleReadMore}
         >
           {/* Mobile/Tablet version */}
-          <CardHeader
-            onClick={handleReadMore}
-            height="30vh"
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              color: 'inherit',
-              overflow: 'hidden',
-            }}
-            titleTypographyProps={{
-              fontSize: 'calc(20px + 2vw)',
-              color: 'inherit',
-              overflow: 'hidden',
-            }}
-            title={destination.title}
-          />
-          <CardMedia
-            onClick={handleReadMore}
-            component="img"
-            height="130vh"
-            image={destination.img!}
-            alt={'Picture of the card' + destination.title + ', Click to see more'}
-            sx={{ margin: '0 auto', justifyContent: 'center' }}
-          />
-          <CardContent>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
-              Made by: {destination.username}
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
-              Country: {destination.country}
-            </Typography>
-          </CardContent>
+          <Box
+                role='button'
+               tabIndex={0}
+               onKeyDown={(e) => {
+                 if (e.key === 'Enter' || e.key === ' ') {
+                   handleReadMore();
+                 }
+               }}
+               onClick={handleReadMore}>
+            <CardHeader
+              height='30vh'
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                color: 'inherit',
+                overflow: 'hidden'
+              }}
+              aria-label={`Title ${destination.title}`}
+              titleTypographyProps={{
+                fontSize: 'calc(20px + 2vw)',
+                color: 'inherit',
+                overflow: 'hidden'
+              }}
+              title={destination.title}
+            />
+            <CardMedia
+              component='img'
+              height='130vh'
+              image={destination.img!}
+              alt={'Picture of the card' + destination.title + ', Click to see more'}
+              sx={{ margin: '0 auto', justifyContent: 'center' }}
+            />
+            <CardContent>
+              <Typography variant='body2' aria-label={'Made by default user Anonymous'}
+                          sx={{ color: 'primary.contrastText' }}>
+                Made by: {destination.username}
+              </Typography>
+              <Typography variant='body2' aria-label={`The card is from the country${destination.country}`}
+                          sx={{ color: 'primary.contrastText' }}>
+                Country: {destination.country}
+              </Typography>
+            </CardContent>
+          </Box>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />

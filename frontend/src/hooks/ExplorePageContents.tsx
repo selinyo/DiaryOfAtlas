@@ -1,6 +1,6 @@
 import { useLazyQuery } from '@apollo/client';
 import { SEARCH_FOR_DIARIES } from '../api/apolloQueries';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema';
 import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
 import DiaryCard from '../components/DiaryCard.tsx';
@@ -35,6 +35,7 @@ const ExplorePageContents = () => {
 
   const { sorting } = useFilterStore();
 
+  const [maxLimit, setMaxLimit] = useState<number>();
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
    * There is different DiaryCards for the mobile version and the desktop version.
@@ -72,6 +73,7 @@ const ExplorePageContents = () => {
     fetchPolicy: 'network-only',
   });
 
+
   /**
    * The useEffect is used to call the function getDiariesSearch whenever
    * one of the different depndencies will change state, allowing it to dynamically
@@ -85,6 +87,8 @@ const ExplorePageContents = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounceTerm, country, continent, sorting, offset]);
 
+
+
   /**
    * The useEffect is used to see through the data, first confirming it exists
    * then if offset is at 0, this will mean that you can change the whole of
@@ -95,9 +99,10 @@ const ExplorePageContents = () => {
   useEffect(() => {
     if (data?.getDiariesSearch) {
       if (offset == 0) {
-        setDiaries(data?.getDiariesSearch);
+        setDiaries(data?.getDiariesSearch.result);
+        setMaxLimit(data?.getDiariesSearch.max)
       } else {
-        setDiaries([...diaries, ...data.getDiariesSearch]);
+        setDiaries([...diaries, ...data.getDiariesSearch.result]);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -117,12 +122,11 @@ const ExplorePageContents = () => {
     if (loading || error) return;
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && data?.getDiariesSearch?.length) {
+        if (entry.isIntersecting && data?.getDiariesSearch.result.length){
           setOffset(offset + 4); // Load more data
         }
       });
     });
-
     /**
      *  CurrentRef is the current of the lastItmeRef,
      *  and says that if it exists, observe the instance
@@ -156,7 +160,8 @@ const ExplorePageContents = () => {
    */
 
   return (
-    <Container maxWidth="xl">
+    <Container maxWidth="xl" aria-label={"Explore Page Content, Click on different cards to get to them"}>
+      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {maxLimit}</Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {

@@ -16,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Container
+        aria-label={"HomePage Content"}
         disableGutters
         maxWidth={false}
         sx={{
@@ -39,15 +40,16 @@ export default function HomePage() {
           }}
         >
           {/* Title and Description */}
-          <Typography id={'title'} variant={'h2'} sx={{ fontSize: 'calc(30px + 2vw)', color: 'inherit' }}>
+          <Typography tabIndex={0} aria-label={"Title"} id={'title'} variant={'h2'} sx={{ fontSize: 'calc(30px + 2vw)', color: 'inherit' }}>
             Welcome to Diary of Atlas
           </Typography>
-          <Typography variant={'h5'} sx={{ my: 2, fontSize: 'calc(20px + 1vw)' }}>
+          <Typography tabIndex={0} aria-label={"Site Description"} variant={'h5'} sx={{ my: 2, fontSize: 'calc(20px + 1vw)' }}>
             Explore mindful locations, demure behaviours and the human nature of expression. Take a step into wonderful
             experiences, from sunny deserts to snow cold rainforests.
           </Typography>
 
           <Button
+            tabIndex={0} aria-label={"Explore content on site by pressing enter"}
             key={'Explore'}
             onClick={() => navigate('/ExplorePage')}
             sx={{
@@ -72,6 +74,8 @@ export default function HomePage() {
           </Button>
         </Box>
         <Box
+          tabIndex={0}
+          aria-label={"Picture of woman smiling sunny on homepage"}
           component={'img'}
           src={hijabigworl}
           alt={'Zeynep Uluc, September 3rd, 2024'}
