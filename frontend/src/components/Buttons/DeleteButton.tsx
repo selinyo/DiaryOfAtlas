@@ -44,11 +44,7 @@ export function DeleteButton({ diary }: { diary: Diary }) {
   };
 
   return (
-    <IconButton aria-label="Delete current Diary" color="inherit"  onKeyDown={(e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        handleSubmit();
-      }
-    }} onClick={handleSubmit}>
+    <IconButton aria-label="delete diary" color="inherit" onClick={handleSubmit}>
       <DeleteIcon color="inherit" />
     </IconButton>
   );

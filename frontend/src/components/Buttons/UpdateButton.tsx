@@ -98,7 +98,7 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
         }}
       >
         <DialogTitle>Edit diary: </DialogTitle>
-        <DialogContent sx={{color:"inherit"}}>
+        <DialogContent>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
           <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
           <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
@@ -111,7 +111,7 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
             onChange={handleInputChange}
           />
         </DialogContent>
-        <DialogActions sx={{color:"inherit"}}>
+        <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
           <Button type="submit">Make change</Button>
         </DialogActions>

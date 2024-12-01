@@ -8,7 +8,7 @@ import FavoritePage from './pages/FavoritePage.tsx';
 
 function App() {
   return (
-    <Routes aria-hidden={true}>
+    <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/HomePage" element={<HomePage />} />
       <Route path="/ExplorePage" element={<ExplorePage />} />
