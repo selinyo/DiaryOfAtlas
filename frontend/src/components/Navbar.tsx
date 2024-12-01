@@ -8,7 +8,6 @@ import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 //@ts-expect-error The Icon is found, but it says it isn't
 import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 //@ts-expect-error The Icon is found, but it says it isn't
@@ -28,7 +27,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
-  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon },
+  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }
 ];
 
 /**
@@ -59,8 +58,11 @@ function Navbar() {
   const handleModeSwitch = () => {
     if (mode == 'light') {
       setMode('dark');
+
+      document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(-1, 1);  margin-right: 1;")
     } else {
       setMode('light');
+      document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(1, 1); margin-right: 1;")
     }
   };
 
@@ -81,20 +83,22 @@ function Navbar() {
     return null;
   }
   return (
-    <AppBar position="sticky">
-      <Container
-        maxWidth={false}
-        sx={{
-          bgcolor: 'primary.dark',
-          color: 'text.primary',
-          overflow: 'hidden',
-        }}
-      >
-        <Toolbar disableGutters>
+    <AppBar  sx={{
+      bgcolor: 'primary.dark',
+      color: 'text.primary',
+      overflow: 'hidden'
+    }} position='sticky'
+     aria-label='Navbar for all pages, with navigation to other pages on the left and darkmode/lightmode/no animation to the right.'>
+     <Toolbar disableGutters>
           <Typography
-            variant="h6"
+            variant='h6'
             noWrap
             onClick={() => navigate('/')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                navigate('/')
+              }
+            }}
             sx={{
               mr: 2,
               display: { xs: 'none', md: 'flex' },
@@ -106,42 +110,47 @@ function Navbar() {
               textDecoration: 'none',
               '&:active': {
                 backgroundColor: 'primary.dark',
-                color: 'secondary.light',
+                color: 'secondary.light'
               },
               cursor: 'pointer',
+              margin: '3px'
             }}
+            aria-label='Clickable Icon Back to Homepage'
+            tabIndex={0}
+
           >
             <PublicIcon
               sx={{
                 display: { xs: 'none', md: 'flex' },
-                mr: 1,
+                margin: '3px'
               }}
+
             />
             ATLAS
           </Typography>
           {/* Small screen view menu */}
           <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
             <IconButton
-              size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
+              size='large'
+              aria-label='Dropdown menu with navigation'
+              aria-controls='menu-appbar'
+              aria-haspopup='true'
               onClick={handleOpenNavMenu}
-              color="inherit"
+              color='inherit'
             >
-              <MenuIcon />
+            <MenuIcon />
             </IconButton>
             <Menu
-              id="menu-appbar"
+              id='menu-appbar'
               anchorEl={anchorElNav}
               anchorOrigin={{
                 vertical: 'bottom',
-                horizontal: 'left',
+                horizontal: 'left'
               }}
               keepMounted
               transformOrigin={{
                 vertical: 'top',
-                horizontal: 'left',
+                horizontal: 'left'
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
@@ -151,24 +160,25 @@ function Navbar() {
                   md: 'none',
                   '&:active': {
                     backgroundColor: 'primary.dark',
-                    color: 'secondary.light',
-                  },
-                },
+                    color: 'secondary.light'
+                  }
+                }
               }}
             >
               {pages.map((page) => {
                 const Icon = page.icon;
                 return (
-                  <MenuItem aria-label={page.label} key={page.label} onClick={() => navigate(page.path)}>
-                    <Icon
-                      sx={{
-                        margin: '0',
-                      }}
-                    />
+                  <MenuItem aria-label={`Go to ${page.label} page`}
+                            key={page.label} onClick={() => navigate(page.path)}>
+                    <Icon aria-hidden={true}
+                          sx={{
+                            margin: '0'
+                          }}/>
                     <Typography
+                      aria-label={`${page.label} Button`}
                       sx={{
                         textAlign: 'center',
-                        padding: '1vw',
+                        padding: '1vw'
                       }}
                     >
                       {page.label}
@@ -180,7 +190,7 @@ function Navbar() {
           </Box>
 
           <Typography
-            variant="h5"
+            variant='h5'
             noWrap
             onClick={() => navigate('/')}
             sx={{
@@ -195,12 +205,14 @@ function Navbar() {
               textDecoration: 'none',
               '&:active': {
                 backgroundColor: 'primary.dark',
-                color: 'secondary.light',
+                color: 'secondary.light'
               },
-              cursor: 'pointer',
+              cursor: 'pointer'
             }}
+            tabIndex={0}
+            aria-label={"Clickable Icon Back to Homepage"}
           >
-            <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+            <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} aria-hidden={"true"} />
             ATLAS
           </Typography>
           {/* Desktop navigation menu, with all different options displayed as buttons */}
@@ -211,27 +223,23 @@ function Navbar() {
                 <Button
                   id={page.label}
                   key={page.label}
-                  aria-label={page.label}
+                  aria-label={`Go to ${page.label} page`}
                   onClick={() => navigate(page.path)}
                   sx={{ my: 2, color: 'inherit', display: 'block' }}
                 >
-                  <Icon />
+                  <Icon aria-hidden={true} />
                   {page.label}
                 </Button>
               );
             })}
           </Box>
-          <Button id={mode} onClick={handleModeSwitch}>
-            <ContrastIcon />
+          <Button sx={{
+              mr: 1
+          }}
+            key={"COLORMODEBUTTON"} id={"COLORMODEBUTTON"} aria-label={"Lightmode or Darkmode Button"} onClick={handleModeSwitch}>
+            <ContrastIcon sx={{ color: 'secondary.light'}} aria-hidden={true} />
           </Button>
-          <Box
-            sx={{
-              bgcolor: 'inherit',
-              flexGrow: 0,
-            }}
-          ></Box>
         </Toolbar>
-      </Container>
     </AppBar>
   );
 }

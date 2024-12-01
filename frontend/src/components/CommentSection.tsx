@@ -29,16 +29,6 @@ const CommentSection = ({ diaryID }: CommentSectionProps) => {
     variables: { diaryID },
   });
 
-  /*
-    const handleDelete = async (_id: string) => {
-        try {
-            await deleteComment({variables: {diaryID, _id}});
-            refetch();
-        } catch (error) {
-            alert('An error occured' + error);
-        }
-    }*/
-
   // Adds a new comment to the database under the specific diaries' "comments"-field.
   const handleAddComment = async (userName: string, text: string) => {
     try {
