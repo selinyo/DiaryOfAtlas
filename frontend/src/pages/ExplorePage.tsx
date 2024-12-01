@@ -17,7 +17,7 @@ import SortingButton from '../components/Buttons/SortingButton.tsx';
  * */
 export default function ExplorePage() {
   return (
-    <Container aria-label={"Explore page"}
+    <Container
       maxWidth={false}
       className={'scrollArea'}
       sx={{

@@ -15,6 +15,7 @@ const Comment = ({ userName, _id, text, updatedAt }: CommentProps) => {
   // Initializes the creation date, and assigns the value of "updatedAt" to it.
   const createdAt = new Date(0);
   createdAt.setUTCMilliseconds(updatedAt as number);
+
   return (
     <Container key={_id.toString()} aria-label="comment" sx={{ color: 'primary.contrastText' }}>
       <h4>By: {userName}</h4>
@@ -26,3 +27,17 @@ const Comment = ({ userName, _id, text, updatedAt }: CommentProps) => {
 };
 
 export default Comment;
+
+/*
+import IconButton from '@mui/material/IconButton';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+*/
+/*
+<IconButton>
+   <EditIcon />
+</IconButton>
+<IconButton>
+   <DeleteIcon />
+</IconButton>
+*/
