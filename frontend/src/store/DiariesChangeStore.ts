@@ -8,6 +8,11 @@ type filterState = {
    * */
   diaries: Diary[];
   /**
+   * allDiaries are used to keep track of all diaryCards.
+   * @type {Diary[]}
+   * */
+  allDiaries: Diary[];
+  /**
    * searchTerm is used to hold the String in the Searchbar.tsx component,
    * and also to use in debounce as a variable later on in a data query.
    * @type {string | null}
@@ -37,6 +42,12 @@ type filterState = {
    * @type {number | 0}
    * */
   offset: number | 0;
+  /**
+   * maxLimit is the current maximum length of diaries being displayed
+   * It is 0 as a standard value, or any other number
+   * @type {number | 0}
+   * */
+  maxLimit: number | 0;
 };
 /**
  * The `filterAction` defines the setters for global state variables.
@@ -47,6 +58,12 @@ type filterAction = {
    * @param {Diary[]} diaries
    */
   setDiaries: (diaries: Diary[]) => void;
+
+  /**
+   * Sets the list of all Diaries
+   * @param {Diary[]} allDiaries
+   */
+  setAllDiaries: (allDiaries: Diary[]) => void;
 
   /**
    * Sets the current search string in Searchbar.tsx
@@ -78,6 +95,12 @@ type filterAction = {
    * @param {number} offset - The offset value for pagination. q
    */
   setOffset: (offset: number) => void;
+
+  /**
+   *Sets the maxLimit so that it is correct to how the diaries are being displayed
+   * @param {number} maxLimit - the maxLimit value
+   */
+  setMaxLimit: (maxLimit: number) => void;
 };
 
 /**
@@ -90,16 +113,20 @@ type filterAction = {
  * */
 export const useFilterStore = create<filterState & filterAction>((set) => ({
   diaries: [],
+  allDiaries: [],
   searchTerm: sessionStorage.getItem('search'),
   sorting: sessionStorage.getItem('sorting'),
   country: '',
   continent: '',
   offset: 0,
   favorites: [],
+  maxLimit: 0,
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
+  setAllDiaries: (allDiaries: Diary[]) => set(() => ({ allDiaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
   setSorting: (sorting: string) => set(() => ({ sorting })),
   setCountry: (country: string) => set(() => ({ country })),
   setContinent: (continent: string) => set(() => ({ continent })),
   setOffset: (offset: number) => set(() => ({ offset })),
+  setMaxLimit: (maxLimit: number) => set(() => ({ maxLimit })),
 }));

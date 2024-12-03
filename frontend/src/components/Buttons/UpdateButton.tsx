@@ -64,6 +64,10 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleDialogClick = (e: { stopPropagation: () => void; }) => {
+    e.stopPropagation();
+  }; 
+
   // Submits the form data via the GraphQL mutation.
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -83,12 +87,13 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
   };
   return (
     <React.Fragment>
-      <IconButton aria-label="edit diary" color="inherit" onClick={handleClickOpen}>
+      <IconButton aria-label="edit diary" color="inherit" onClick={(e) => {e.stopPropagation(); handleClickOpen()}}>
         <EditIcon />
       </IconButton>
       <Dialog
         open={open}
         onClose={handleClose}
+        onClick={handleDialogClick}
         PaperProps={{
           component: 'form',
           onSubmit: (event: React.FormEvent<HTMLFormElement>) => {

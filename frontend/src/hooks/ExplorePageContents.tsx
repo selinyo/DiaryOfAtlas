@@ -1,6 +1,6 @@
 import { useLazyQuery } from '@apollo/client';
 import { SEARCH_FOR_DIARIES } from '../api/apolloQueries';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Diary } from '../models/ApiSchema';
 import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
 import DiaryCard from '../components/DiaryCard.tsx';
@@ -23,7 +23,7 @@ const ExplorePageContents = () => {
    * based on differing input such as filtering, sorting, searching, pageination.
    * @const
    * */
-  const { diaries, setDiaries } = useFilterStore();
+  const { diaries, setDiaries} = useFilterStore();
 
   const { country } = useFilterStore();
 
@@ -35,7 +35,9 @@ const ExplorePageContents = () => {
 
   const { sorting } = useFilterStore();
 
-  const [maxLimit, setMaxLimit] = useState<number>();
+  const { maxLimit, setMaxLimit } = useFilterStore();
+
+  let currentRef = useRef<HTMLDivElement | null>(null)
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
    * There is different DiaryCards for the mobile version and the desktop version.
@@ -72,8 +74,7 @@ const ExplorePageContents = () => {
     variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
     fetchPolicy: 'network-only',
   });
-
-
+  
   /**
    * The useEffect is used to call the function getDiariesSearch whenever
    * one of the different depndencies will change state, allowing it to dynamically
@@ -85,7 +86,7 @@ const ExplorePageContents = () => {
       variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounceTerm, country, continent, sorting, offset]);
+  }, [debounceTerm, country, continent, sorting, offset, diaries]);
 
 
 
@@ -132,9 +133,9 @@ const ExplorePageContents = () => {
      *  and says that if it exists, observe the instance
      * @const currentRef
      */
-    const currentRef = lastItemRef.current;
-    if (currentRef) {
-      observerInstance.observe(currentRef);
+    currentRef.current = lastItemRef.current;
+    if (currentRef.current) {
+      observerInstance.observe(currentRef.current);
     }
 
     /**
@@ -144,8 +145,8 @@ const ExplorePageContents = () => {
      * @function
      */
     return () => {
-      if (currentRef) {
-        observerInstance.unobserve(currentRef);
+      if (currentRef.current) {
+        observerInstance.unobserve(currentRef.current);
       }
       observerInstance.disconnect();
     };

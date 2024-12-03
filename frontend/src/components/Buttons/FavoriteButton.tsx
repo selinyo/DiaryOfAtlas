@@ -45,6 +45,7 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
       aria-label="add to favorites"
       onClick={(e) => {
         e.preventDefault();
+        e.stopPropagation();
         handleFavoriteChange();
       }}
       className={isLiked ? 'likedButton' : 'normalButton'}
