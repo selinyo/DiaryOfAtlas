@@ -68,7 +68,7 @@ export default function DiaryCard({
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}
-          onClick={handleReadMore}
+          aria-label={`Card for: ${destination.title}`}
         >
           {/* Desktop version */}
             <CardHeader
@@ -125,6 +125,7 @@ export default function DiaryCard({
         </Card>
       ) : (
         <Card
+
           sx={{
             bgcolor: 'secondary.dark',
             padding: 2,
