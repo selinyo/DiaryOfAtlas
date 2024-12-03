@@ -43,8 +43,18 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
   return (
     <IconButton
       aria-label="add to favorites"
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleFavoriteChange();
+        }
+      }}
+      onKeyUp={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleFavoriteChange();
+        }
+      }}
       onClick={(e) => {
-        e.preventDefault();
         e.stopPropagation();
         handleFavoriteChange();
       }}

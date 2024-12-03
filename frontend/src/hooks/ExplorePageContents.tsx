@@ -35,8 +35,6 @@ const ExplorePageContents = () => {
 
   const { sorting } = useFilterStore();
 
-  const { maxLimit, setMaxLimit } = useFilterStore();
-
   let currentRef = useRef<HTMLDivElement | null>(null)
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
@@ -83,12 +81,10 @@ const ExplorePageContents = () => {
    * */
   useEffect(() => {
     getDiariesSearch({
-      variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting },
+      variables: { term: debounceTerm, limit: 3, offset: offset, country, continent, sorting },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounceTerm, country, continent, sorting, offset, diaries]);
-
-
 
   /**
    * The useEffect is used to see through the data, first confirming it exists
@@ -101,7 +97,6 @@ const ExplorePageContents = () => {
     if (data?.getDiariesSearch) {
       if (offset == 0) {
         setDiaries(data?.getDiariesSearch.result);
-        setMaxLimit(data?.getDiariesSearch.max)
       } else {
         setDiaries([...diaries, ...data.getDiariesSearch.result]);
       }
@@ -124,7 +119,7 @@ const ExplorePageContents = () => {
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && data?.getDiariesSearch.result.length){
-          setOffset(offset + 4); // Load more data
+          setOffset(offset + 3); // Load more data
         }
       });
     });
@@ -162,7 +157,7 @@ const ExplorePageContents = () => {
 
   return (
     <Container maxWidth="xl" aria-label={"Explore Page Content, Click on different cards to get to them"}>
-      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {maxLimit}</Typography>
+      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {data?.getDiariesSearch.max}</Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {

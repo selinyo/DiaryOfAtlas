@@ -19,25 +19,24 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A button with a MaterialUI delete icon that triggers the deletion of the specified diary when clicked.
  */
 export function DeleteButton({ diary }: { diary: Diary }) {
-  const { diaries, setDiaries, setMaxLimit} = useFilterStore();
+  const { diaries, setDiaries, setMaxLimit, setOffset} = useFilterStore();
   
   const [deleteDiary] = useMutation(DELETE_DIARY, {
     onCompleted: () => {
-      // Remove the diary from the global state
-      setOffset(0);
-      setMaxLimit(diaries.length);
       setDiaries(diaries.filter((d) => d._id !== diary._id));
+      setMaxLimit(diaries.length);
+      setOffset(0);
     },
     onError: (error: unknown) => {
       console.error('Error deleting diary:', error);
     },
   });
   // Gets the state from the global state management for filtering.
-  const { setOffset } = useFilterStore();
+
 
   const handleSubmit = async () => {
     try {
-      setOffset(0);
+   
       // Execute the DELETE_DIARY mutation with the diary ID
       await deleteDiary({
         variables: {
@@ -59,6 +58,7 @@ export function DeleteButton({ diary }: { diary: Diary }) {
       aria-label="Delete current Diary"
       color="inherit"
       onKeyDown={(e) => {
+        e.stopPropagation();
         if (e.key === 'Enter' || e.key === ' ') {
           handleSubmit();
         }

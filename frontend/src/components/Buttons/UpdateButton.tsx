@@ -64,14 +64,14 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleDialogClick = (e: { stopPropagation: () => void; }) => {
+  const handleDialogClick = (e: { stopPropagation: () => void }) => {
     e.stopPropagation();
-  }; 
+  };
 
   // Submits the form data via the GraphQL mutation.
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
+    event.stopPropagation();
     try {
       await updateDiary({
         variables: {
@@ -87,23 +87,40 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
   };
   return (
     <React.Fragment>
-      <IconButton aria-label="edit diary" color="inherit" onClick={(e) => {e.stopPropagation(); handleClickOpen()}}>
+      <IconButton
+        aria-label="edit diary"
+        color="inherit"
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === 'Enter') {
+            handleClickOpen();
+          }
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleClickOpen();
+        }}
+      >
         <EditIcon />
       </IconButton>
       <Dialog
         open={open}
         onClose={handleClose}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+        }}
         onClick={handleDialogClick}
         PaperProps={{
           component: 'form',
           onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
+            event.stopPropagation()
             handleSubmit(event);
             handleClose();
           },
         }}
       >
         <DialogTitle>Edit diary: </DialogTitle>
-        <DialogContent sx={{color:"inherit"}}>
+        <DialogContent sx={{ color: 'inherit' }}>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
           <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
           <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
@@ -116,7 +133,7 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
             onChange={handleInputChange}
           />
         </DialogContent>
-        <DialogActions sx={{color:"inherit"}}>
+        <DialogActions sx={{ color: 'inherit' }}>
           <Button onClick={handleClose}>Cancel</Button>
           <Button type="submit">Make change</Button>
         </DialogActions>

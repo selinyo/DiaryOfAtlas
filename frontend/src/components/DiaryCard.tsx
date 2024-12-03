@@ -45,13 +45,15 @@ export default function DiaryCard({
     <>
       {desktop ? (
         <Card
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            handleReadMore();
-          }
-        }}
-        onClick={handleReadMore}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleReadMore();
+            }
+          }}
+          onClick={handleReadMore}
           className={destination.title}
+          tabIndex={0}
+         
           sx={{
             bgcolor: 'secondary.dark',
             padding: 5,
@@ -71,52 +73,52 @@ export default function DiaryCard({
           aria-label={`Card for: ${destination.title}`}
         >
           {/* Desktop version */}
-            <CardHeader
-              height="30vh"
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                color: 'inherit',
-                overflow: 'hidden',
-              }}
-              aria-label={`Title ${destination.title}`}
-              titleTypographyProps={{
-                fontSize: 'calc(10px + 1vw)',
-                color: 'inherit',
-                overflow: 'hidden',
-              }}
-              title={destination.title}
-            />{' '}
-            <CardMedia
-              component="img"
-              height="194vh"
-              image={destination.img!}
-              alt={'Picture of the card' + destination.title + ', Click to see more'}
-              sx={{ margin: '0 auto', justifyContent: 'center' }}
-            />
-            <CardContent>
-              <Typography
-                variant="body2"
-                aria-label={'Made by default user Anonymous'}
-                sx={{ color: 'primary.contrastText' }}
-              >
-                Made by: {destination.username}
-              </Typography>
-              <Typography
-                variant="body2"
-                aria-label={`The card is from the continent${destination.continent}`}
-                sx={{ color: 'primary.contrastText' }}
-              >
-                Continent: {destination.continent}
-              </Typography>
-              <Typography
-                variant="body2"
-                aria-label={`The card is from the country${destination.country}`}
-                sx={{ color: 'primary.contrastText' }}
-              >
-                Country: {destination.country}
-              </Typography>
-            </CardContent>
+          <CardHeader
+            height="30vh"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            aria-label={`Title ${destination.title}`}
+            titleTypographyProps={{
+              fontSize: 'calc(10px + 1vw)',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            title={destination.title}
+          />{' '}
+          <CardMedia
+            component="img"
+            height="194vh"
+            image={destination.img!}
+            alt={'Picture of the card' + destination.title + ', Click to see more'}
+            sx={{ margin: '0 auto', justifyContent: 'center' }}
+          />
+          <CardContent>
+            <Typography
+              variant="body2"
+              aria-label={'Made by default user Anonymous'}
+              sx={{ color: 'primary.contrastText' }}
+            >
+              Made by: {destination.username}
+            </Typography>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the continent${destination.continent}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
+              Continent: {destination.continent}
+            </Typography>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the country${destination.country}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
+              Country: {destination.country}
+            </Typography>
+          </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
@@ -125,7 +127,6 @@ export default function DiaryCard({
         </Card>
       ) : (
         <Card
-
           sx={{
             bgcolor: 'secondary.dark',
             padding: 2,
@@ -148,45 +149,45 @@ export default function DiaryCard({
           onClick={handleReadMore}
         >
           {/* Mobile/Tablet version */}
-            <CardHeader
-              height="30vh"
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                color: 'inherit',
-                overflow: 'hidden',
-              }}
-              aria-label={`Title ${destination.title}`}
-              titleTypographyProps={{
-                fontSize: 'calc(20px + 2vw)',
-                color: 'inherit',
-                overflow: 'hidden',
-              }}
-              title={destination.title}
-            />
-            <CardMedia
-              component="img"
-              height="130vh"
-              image={destination.img!}
-              alt={'Picture of the card' + destination.title + ', Click to see more'}
-              sx={{ margin: '0 auto', justifyContent: 'center' }}
-            />
-            <CardContent>
-              <Typography
-                variant="body2"
-                aria-label={'Made by default user Anonymous'}
-                sx={{ color: 'primary.contrastText' }}
-              >
-                Made by: {destination.username}
-              </Typography>
-              <Typography
-                variant="body2"
-                aria-label={`The card is from the country${destination.country}`}
-                sx={{ color: 'primary.contrastText' }}
-              >
-                Country: {destination.country}
-              </Typography>
-            </CardContent>
+          <CardHeader
+            height="30vh"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            aria-label={`Title ${destination.title}`}
+            titleTypographyProps={{
+              fontSize: 'calc(20px + 2vw)',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            title={destination.title}
+          />
+          <CardMedia
+            component="img"
+            height="130vh"
+            image={destination.img!}
+            alt={'Picture of the card' + destination.title + ', Click to see more'}
+            sx={{ margin: '0 auto', justifyContent: 'center' }}
+          />
+          <CardContent>
+            <Typography
+              variant="body2"
+              aria-label={'Made by default user Anonymous'}
+              sx={{ color: 'primary.contrastText' }}
+            >
+              Made by: {destination.username}
+            </Typography>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the country${destination.country}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
+              Country: {destination.country}
+            </Typography>
+          </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
