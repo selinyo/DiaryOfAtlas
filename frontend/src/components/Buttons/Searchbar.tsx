@@ -32,7 +32,7 @@ export default function Searchbar() {
   };
 
   return (
-    <Paper aria-label={"Searchbar"}
+    <Paper
       component="div"
       sx={{
         p: '2px 4px',
@@ -44,14 +44,13 @@ export default function Searchbar() {
       }}
     >
       <InputBase
-        aria-label={"Searchbar Input"}
         sx={{ ml: 1, flex: 1, alignItems: 'center', justifyContent: 'center' }}
         placeholder="Search for diaries"
         inputProps={{ 'aria-label': 'search for diaries' }}
         value={searchTerm || ''}
         onChange={handleInputChange}
       />
-      <IconButton type="button" sx={{ p: '10px' }} aria-label="Searchbutton">
+      <IconButton type="button" sx={{ p: '10px' }} aria-label="search">
         <SearchIcon />
       </IconButton>
     </Paper>
