@@ -4,11 +4,13 @@ import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
+import EnergySavingsLeafIcon from '@mui/icons-material/EnergySavingsLeaf';
 import { Diary } from '../models/ApiSchema.ts';
 import { useNavigate } from 'react-router-dom';
 import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
+import { useFilterStore } from '../store/DiariesChangeStore.ts';
 
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
@@ -32,6 +34,7 @@ export default function DiaryCard({
   desktop?: boolean;
 }) {
   const navigate = useNavigate();
+  const { greenMode } = useFilterStore();
 
   /**
    * Handles the useNavigate event that
@@ -41,6 +44,7 @@ export default function DiaryCard({
   const handleReadMore = () => {
     navigate('/DiaryPage', { state: { diary: destination } });
   };
+
   return (
     <>
       {desktop ? (

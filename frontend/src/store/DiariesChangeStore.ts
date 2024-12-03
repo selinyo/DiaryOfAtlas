@@ -7,29 +7,34 @@ type filterState = {
    * @type {Diary[]}
    * */
   diaries: Diary[];
+
   /**
    * searchTerm is used to hold the String in the Searchbar.tsx component,
    * and also to use in debounce as a variable later on in a data query.
    * @type {string | null}
    * */
   searchTerm: string | null;
+
   /**
    * sorting defines the sorting of the data in mongoDB, the query is handled with .sort(), and is filled with the sorting value from the global state.
    * @const
    * */
   sorting: string | null;
+
   /**
    * country is a variable in the data query SEARCH_FOR_DIARIES as well as a state
    * to hold the value of the currently selected FilterButton.tsx Country
    * @type {string | null}
    * */
   country: string | null;
+
   /**
    * continent is a variable in the data query SEARCH_FOR_DIARIES as well as a state
    * to hold the value of the currently selected FilterButton.tsx Continent
    * @type {string | null}
    * */
   continent: string | null;
+
   /**
    * offset is used in conjunction with limit, where limit in the query SEARCH_FOR_DIARIES is the amount of data taken in at time from the whole collection
    * and the offset is your marker of where you are in the whole collection.
@@ -37,7 +42,14 @@ type filterState = {
    * @type {number | 0}
    * */
   offset: number | 0;
+
+  /**
+   * greenMode is a variable for toggling green mode.
+   * @type {boolean}
+   */
+  greenMode: boolean;
 };
+
 /**
  * The `filterAction` defines the setters for global state variables.
  */
@@ -78,6 +90,12 @@ type filterAction = {
    * @param {number} offset - The offset value for pagination. q
    */
   setOffset: (offset: number) => void;
+
+  /**
+   * Sets the green mode button to the given boolean parameter. Will remove pictures on Diary-objects
+   * and replace with Alt text, and remove hovering effects if set to true. If set to false, the website is as usual.
+   */
+  setGreenMode: (greenMode: boolean) => void;
 };
 
 /**
@@ -96,10 +114,12 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   continent: '',
   offset: 0,
   favorites: [],
+  greenMode: false,
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
   setSorting: (sorting: string) => set(() => ({ sorting })),
   setCountry: (country: string) => set(() => ({ country })),
   setContinent: (continent: string) => set(() => ({ continent })),
   setOffset: (offset: number) => set(() => ({ offset })),
+  setGreenMode: (greenMode: boolean) => set(() => ({ greenMode })),
 }));

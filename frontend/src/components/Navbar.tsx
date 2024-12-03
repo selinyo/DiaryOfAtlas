@@ -19,6 +19,7 @@ import CreateIcon from '@mui/icons-material/Create';
 //@ts-expect-error The Icon is found, but it says it isn't
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import GreenModeButton from './Buttons/GreenModeButton';
 
 /**
  * The Object allows a fast and local rendering of different menu items
@@ -70,6 +71,11 @@ function Navbar() {
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
+
+  const handleCloseMenuAfterNavigation = (path: string) => {
+    handleCloseNavMenu();
+    navigate(path);
+  }
 
   /**
    * useColorScheme to implement the ThemeProvider.ts file
@@ -159,7 +165,7 @@ function Navbar() {
               {pages.map((page) => {
                 const Icon = page.icon;
                 return (
-                  <MenuItem aria-label={page.label} key={page.label} onClick={() => navigate(page.path)}>
+                  <MenuItem aria-label={page.label} key={page.label} onClick={() => handleCloseMenuAfterNavigation(page.path)}>
                     <Icon
                       sx={{
                         margin: '0',
@@ -224,6 +230,8 @@ function Navbar() {
           <Button id={mode} onClick={handleModeSwitch}>
             <ContrastIcon />
           </Button>
+
+          <GreenModeButton />
           <Box
             sx={{
               bgcolor: 'inherit',
