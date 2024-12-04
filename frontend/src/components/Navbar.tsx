@@ -238,7 +238,7 @@ function Navbar() {
                   id={page.label}
                   key={page.label}
                   aria-label={`Go to ${page.label} page`}
-                  onClick={() => navigate(page.path)}
+                  onClick={isLoggedIn ? () => navigate(page.path) : () => navigate('/LoginPage')}
                   sx={{ my: 2, color: 'inherit', display: 'block' }}
                 >
                   <Icon aria-hidden={true} />
