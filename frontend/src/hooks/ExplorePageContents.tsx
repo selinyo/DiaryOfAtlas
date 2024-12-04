@@ -6,6 +6,7 @@ import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
 import DiaryCard from '../components/DiaryCard.tsx';
 import { useDebounce } from 'use-debounce';
 import { useFilterStore } from '../store/DiariesChangeStore';
+import { ObjectId } from 'mongodb';
 
 /**
  * ExplorePageContents is the component that fetches data with the different global states of DiariesChangeStore.ts
@@ -91,18 +92,31 @@ const ExplorePageContents = () => {
    * then if offset is at 0, this will mean that you can change the whole of
    * Diaries[] without fear of losing and previously stored diaries,
    * otherwise you simply add it onto the already existing diaries.
+   * Also using addedDiaryIds to ensure pagination does not make duplicates 
+   * on rerenders with offset kept
    * @useEffect Data
    * */
+  const addedDiaryIds = useRef(new Set(diaries.map((diary) => diary._id))); 
   useEffect(() => {
     if (data?.getDiariesSearch) {
-      if (offset == 0) {
-        setDiaries(data?.getDiariesSearch.result);
+      const newDiaries = data.getDiariesSearch.result;
+
+      if (offset === 0) {
+        setDiaries(newDiaries);
+        addedDiaryIds.current = new Set(newDiaries.map((diary: { _id: ObjectId }) => diary._id));
       } else {
-        setDiaries([...diaries, ...data.getDiariesSearch.result]);
+        const uniqueNewDiaries = newDiaries.filter((diary: { _id: ObjectId }) => {
+          if (!addedDiaryIds.current.has(diary._id)) {
+            addedDiaryIds.current.add(diary._id);
+            return true;
+          }
+          return false;
+        });
+
+        setDiaries([...diaries, ...uniqueNewDiaries]);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, offset]);
 
   /**
    * This useEffect is made to handle the IntersectionObserver, where it simply
