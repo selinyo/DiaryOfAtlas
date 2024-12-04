@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
+import { Box } from '@mui/material';
 
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
@@ -39,6 +40,7 @@ export default function DiaryCard({
    * @function
    */
   const handleReadMore = () => {
+    console.log(destination.likes)
     navigate('/DiaryPage', { state: { diary: destination } });
   };
   return (
@@ -53,7 +55,6 @@ export default function DiaryCard({
           onClick={handleReadMore}
           className={destination.title}
           tabIndex={0}
-         
           sx={{
             bgcolor: 'secondary.dark',
             padding: 5,
@@ -120,7 +121,12 @@ export default function DiaryCard({
             </Typography>
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center' }}>
+                Likes: {destination.likes}
+              </Typography>
+              <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
             <DeleteButton diary={destination} />
           </CardActions>
@@ -189,7 +195,12 @@ export default function DiaryCard({
             </Typography>
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center' }}>
+                {destination.likes}
+              </Typography>
+              <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
             <DeleteButton diary={destination} />
           </CardActions>

@@ -59,7 +59,7 @@ await new Promise<void>((resolve) =>
     console.error('Error connecting to MongoDB:', error);
     process.exit(1);
   }
-console.log(`🚀 Server ready at http://localhost:4000/`);
+console.log(`🚀 Server ready at http://localhost:3001/`);
 }
 //to call on the actual function istelf
 startServer();

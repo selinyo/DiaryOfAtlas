@@ -7,6 +7,7 @@ import DiaryCard from '../components/DiaryCard.tsx';
 import { useDebounce } from 'use-debounce';
 import { useFilterStore } from '../store/DiariesChangeStore';
 import { ObjectId } from 'mongodb';
+import { useFavoriteStore } from '../store/FavoriteStore.ts';
 
 /**
  * ExplorePageContents is the component that fetches data with the different global states of DiariesChangeStore.ts
@@ -35,6 +36,8 @@ const ExplorePageContents = () => {
   const { offset, setOffset } = useFilterStore();
 
   const { sorting } = useFilterStore();
+
+  const { favorites } = useFavoriteStore();
 
   let currentRef = useRef<HTMLDivElement | null>(null)
   /**
@@ -70,7 +73,7 @@ const ExplorePageContents = () => {
    * @useLazyQuery getDiariesSearch()
    * */
   const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
-    variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
+    variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent},
     fetchPolicy: 'network-only',
   });
   
@@ -85,7 +88,7 @@ const ExplorePageContents = () => {
       variables: { term: debounceTerm, limit: 3, offset: offset, country, continent, sorting },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounceTerm, country, continent, sorting, offset, diaries]);
+  }, [debounceTerm, country, continent, sorting, offset, diaries, favorites]);
 
   /**
    * The useEffect is used to see through the data, first confirming it exists

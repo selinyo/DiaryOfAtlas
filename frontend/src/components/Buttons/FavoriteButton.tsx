@@ -3,6 +3,8 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Diary } from '../../models/ApiSchema';
 import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { useEffect, useState } from 'react';
+import { ADD_LIKE, REMOVE_LIKE } from '../../api/apolloQueries';
+import { useMutation } from '@apollo/client';
 
 /**
  * FavoriteButton Component
@@ -20,6 +22,10 @@ import { useEffect, useState } from 'react';
 
 export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Diary; onFavoriteChanged?: () => void }) {
   const [isLiked, setIsLiked] = useState(Boolean);
+  
+// Apollo Client mutations for adding and removing likes
+  const [addLike] = useMutation(ADD_LIKE);
+  const [removeLike] = useMutation(REMOVE_LIKE);
 
   useEffect(() => {
     // Sets the initial "liked" state based on the "favorite" state of the diary
@@ -32,14 +38,25 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
 
   // Manages the state; if the diary is "liked", it will be stored in localStorage.
   // If the diary is un-"liked", it will be removed from localStorage.
-  const handleFavoriteChange = () => {
-    changeFavoriteState(Diary);
-    setIsLiked((prev) => !prev);
-    if (onFavoriteChanged) {
-      onFavoriteChanged();
+  const handleFavoriteChange = async () => {
+    try {
+      if (isLiked) {
+        await removeLike({ variables: { diaryId: Diary._id } })
+      } else {
+        await addLike({ variables: { diaryId: Diary._id } });
+      }
+
+      // Toggle local favorite state and update UI
+      changeFavoriteState(Diary);
+      setIsLiked((prev) => !prev);
+
+      if (onFavoriteChanged) {
+        onFavoriteChanged();
+      }
+    } catch (error) {
+      console.error('Failed to update favorite state:', error);
     }
   };
-
   return (
     <IconButton
       aria-label="add to favorites"
