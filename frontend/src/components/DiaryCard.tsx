@@ -152,6 +152,18 @@ export default function DiaryCard({
             }}
             title={destination.title}
           />
+          {greenMode ? <CardMedia
+          component="figure"
+          sx={{
+            height: '130px',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: '0 auto',
+            position: 'relative',
+          }}
+          > <EnergySavingsLeafIcon/>
+          </CardMedia> : 
           <CardMedia
             onClick={handleReadMore}
             component="img"
@@ -160,7 +172,8 @@ export default function DiaryCard({
             alt={'Picture of the card, ' + destination.title + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
             loading="lazy"
-          />
+          />}
+          
           <CardContent>
             <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
               Made by: {destination.username}
