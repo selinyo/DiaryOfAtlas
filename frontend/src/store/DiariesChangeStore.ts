@@ -7,7 +7,11 @@ type filterState = {
    * @type {Diary[]}
    * */
   diaries: Diary[];
-
+  /**
+   * allDiaries are used to keep track of all diaryCards.
+   * @type {Diary[]}
+   * */
+  allDiaries: Diary[];
   /**
    * searchTerm is used to hold the String in the Searchbar.tsx component,
    * and also to use in debounce as a variable later on in a data query.
@@ -42,6 +46,12 @@ type filterState = {
    * @type {number | 0}
    * */
   offset: number | 0;
+  /**
+   * maxLimit is the current maximum length of diaries being displayed
+   * It is 0 as a standard value, or any other number
+   * @type {number | 0}
+   * */
+  maxLimit: number | 0;
 
   /**
    * greenMode is a variable for toggling green mode.
@@ -59,6 +69,12 @@ type filterAction = {
    * @param {Diary[]} diaries
    */
   setDiaries: (diaries: Diary[]) => void;
+
+  /**
+   * Sets the list of all Diaries
+   * @param {Diary[]} allDiaries
+   */
+  setAllDiaries: (allDiaries: Diary[]) => void;
 
   /**
    * Sets the current search string in Searchbar.tsx
@@ -92,6 +108,12 @@ type filterAction = {
   setOffset: (offset: number) => void;
 
   /**
+   *Sets the maxLimit so that it is correct to how the diaries are being displayed
+   * @param {number} maxLimit - the maxLimit value
+   */
+  setMaxLimit: (maxLimit: number) => void;
+
+  /**
    * Sets the green mode button to the given boolean parameter. Will remove pictures on Diary-objects
    * and replace with Alt text, and remove hovering effects if set to true. If set to false, the website is as usual.
    */
@@ -108,18 +130,22 @@ type filterAction = {
  * */
 export const useFilterStore = create<filterState & filterAction>((set) => ({
   diaries: [],
+  allDiaries: [],
   searchTerm: sessionStorage.getItem('search'),
   sorting: sessionStorage.getItem('sorting'),
   country: '',
   continent: '',
   offset: 0,
   favorites: [],
+  maxLimit: 0,
   greenMode: localStorage.getItem('greenMode') === 'true',
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
+  setAllDiaries: (allDiaries: Diary[]) => set(() => ({ allDiaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
   setSorting: (sorting: string) => set(() => ({ sorting })),
   setCountry: (country: string) => set(() => ({ country })),
   setContinent: (continent: string) => set(() => ({ continent })),
   setOffset: (offset: number) => set(() => ({ offset })),
+  setMaxLimit: (maxLimit: number) => set(() => ({ maxLimit })),
   setGreenMode: (greenMode: boolean) => set(() => ({ greenMode })),
 }));

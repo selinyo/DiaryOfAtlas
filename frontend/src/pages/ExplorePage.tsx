@@ -18,7 +18,7 @@ import ResetFilterButton from '../components/Buttons/ResetFilterButton.tsx';
  * */
 export default function ExplorePage() {
   return (
-    <Container
+    <Container aria-label={"Explore page"}
       maxWidth={false}
       className={'scrollArea'}
       sx={{

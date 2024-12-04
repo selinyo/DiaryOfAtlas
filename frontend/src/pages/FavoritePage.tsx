@@ -24,10 +24,9 @@ export default function FavoritePage() {
   });
 
   useEffect(() => {
-
     if (data) {
       setFavorites(data.getDiariesById);
-    }
+    } 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, favorites]);
 
@@ -62,8 +61,8 @@ export default function FavoritePage() {
           sx={{
           }}
         >
-          {data?.getDiariesById.length > 0 ? (
-            data?.getDiariesById.map((diary: Diary) => {
+          {favorites.length > 0 ? (
+            favorites.map((diary: Diary) => {
               return (
                 <Grid2
                   key={diary.id}

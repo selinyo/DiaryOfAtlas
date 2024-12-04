@@ -42,7 +42,8 @@ const SortingButton = () => {
   };
 
   return (
-    <Box sx={{ color: 'primary.contrastText' }}>
+    <Box aria-label={"Sorting Button"}
+      sx={{ color: 'primary.contrastText' }}>
       <List>
         <ListItemButton onClick={handleMenu}>
           <ListItemText primary="Sort by" />
@@ -52,17 +53,17 @@ const SortingButton = () => {
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List>
           <ListItem disablePadding>
-            <ListItemButton onClick={() => handleSorting('createdAt:Ascending')}>
+            <ListItemButton aria-label={"Sort by oldest Diaries"} onClick={() => handleSorting('createdAt:Ascending')}>
               <ListItemText primary="Oldest diaries" />
             </ListItemButton>
           </ListItem>
           <ListItem disablePadding>
-            <ListItemButton onClick={() => handleSorting('createdAt:Descending')}>
+            <ListItemButton aria-label={"Sort by newest Diaries"} onClick={() => handleSorting('createdAt:Descending')}>
               <ListItemText primary="Newest diaries" />
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton onClick={() => handleSorting('')}>
+            <ListItemButton aria-label={"Reset sorting of diaries"} onClick={() => handleSorting('')}>
               <ListItemText primary="Remove sorting" />
             </ListItemButton>
           </ListItem>

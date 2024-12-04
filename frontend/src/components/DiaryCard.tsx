@@ -49,7 +49,15 @@ export default function DiaryCard({
     <>
       {desktop ? (
         <Card
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleReadMore();
+            }
+          }}
+          onClick={handleReadMore}
           className={destination.title}
+          tabIndex={0}
+         
           sx={{
             bgcolor: 'secondary.dark',
             padding: 5,
@@ -59,25 +67,32 @@ export default function DiaryCard({
             width: '20rem',
             borderRadius: '10px',
             height: '50vh',
+            cursor: 'pointer',
             transition: 'transform 0.2s ease',
             '&:hover': {
               transform: 'scale(1.1)',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}
-          onClick={handleReadMore}
+          aria-label={`Card for: ${destination.title}`}
         >
           {/* Desktop version */}
-          <CardHeader height="50vh" sx={{ display: 'flex', flexDirection: 'column' }} title={''} />
-          <Typography
-            variant={'h5'}
+          <CardHeader
+            height="30vh"
             sx={{
-              fontSize: 'calc(12px + 1vw)',
+              display: 'flex',
+              flexDirection: 'column',
+              color: 'inherit',
               overflow: 'hidden',
             }}
-          >
-            {destination.title}
-          </Typography>
+            aria-label={`Title ${destination.title}`}
+            titleTypographyProps={{
+              fontSize: 'calc(10px + 1vw)',
+              color: 'inherit',
+              overflow: 'hidden',
+            }}
+            title={destination.title}
+          />{' '}
           {greenMode ? <CardMedia
             component="figure"
             sx={{
@@ -95,19 +110,31 @@ export default function DiaryCard({
             component="img"
             height="194vh"
             image={greenMode ? '' : destination.img!}
-            alt={'Picture of the card, ' + destination.title + ', Click to see more'}
+            alt={'Picture of the card' + 'Picture of the card, ' + destination.title + ', Click to see more' + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
             loading="lazy"
           />}
           
           <CardContent>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            <Typography
+              variant="body2"
+              aria-label={'Made by default user Anonymous'}
+              sx={{ color: 'primary.contrastText' }}
+            >
               Made by: {destination.username}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the continent${destination.continent}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
               Continent: {destination.continent}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the country${destination.country}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
               Country: {destination.country}
             </Typography>
           </CardContent>
@@ -133,11 +160,15 @@ export default function DiaryCard({
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleReadMore();
+            }
+          }}
           onClick={handleReadMore}
         >
           {/* Mobile/Tablet version */}
           <CardHeader
-            onClick={handleReadMore}
             height="30vh"
             sx={{
               display: 'flex',
@@ -145,6 +176,7 @@ export default function DiaryCard({
               color: 'inherit',
               overflow: 'hidden',
             }}
+            aria-label={`Title ${destination.title}`}
             titleTypographyProps={{
               fontSize: 'calc(20px + 2vw)',
               color: 'inherit',
@@ -165,7 +197,6 @@ export default function DiaryCard({
           > <EnergySavingsLeafIcon/>
           </CardMedia> : 
           <CardMedia
-            onClick={handleReadMore}
             component="img"
             height="130vh"
             image={greenMode ? '' : destination.img!}
@@ -175,10 +206,18 @@ export default function DiaryCard({
           />}
           
           <CardContent>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            <Typography
+              variant="body2"
+              aria-label={'Made by default user Anonymous'}
+              sx={{ color: 'primary.contrastText' }}
+            >
               Made by: {destination.username}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'primary.contrastText' }}>
+            <Typography
+              variant="body2"
+              aria-label={`The card is from the country${destination.country}`}
+              sx={{ color: 'primary.contrastText' }}
+            >
               Country: {destination.country}
             </Typography>
           </CardContent>
