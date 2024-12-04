@@ -6,6 +6,7 @@ import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
 import DiaryCard from '../components/DiaryCard.tsx';
 import { useDebounce } from 'use-debounce';
 import { useFilterStore } from '../store/DiariesChangeStore';
+import { ObjectId } from 'mongodb';
 
 /**
  * ExplorePageContents is the component that fetches data with the different global states of DiariesChangeStore.ts
@@ -23,7 +24,7 @@ const ExplorePageContents = () => {
    * based on differing input such as filtering, sorting, searching, pageination.
    * @const
    * */
-  const { diaries, setDiaries } = useFilterStore();
+  const { diaries, setDiaries} = useFilterStore();
 
   const { country } = useFilterStore();
 
@@ -35,6 +36,7 @@ const ExplorePageContents = () => {
 
   const { sorting } = useFilterStore();
 
+  let currentRef = useRef<HTMLDivElement | null>(null)
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
    * There is different DiaryCards for the mobile version and the desktop version.
@@ -71,7 +73,7 @@ const ExplorePageContents = () => {
     variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
     fetchPolicy: 'network-only',
   });
-
+  
   /**
    * The useEffect is used to call the function getDiariesSearch whenever
    * one of the different depndencies will change state, allowing it to dynamically
@@ -80,28 +82,41 @@ const ExplorePageContents = () => {
    * */
   useEffect(() => {
     getDiariesSearch({
-      variables: { term: debounceTerm, limit: 4, offset: offset, country, continent, sorting },
+      variables: { term: debounceTerm, limit: 3, offset: offset, country, continent, sorting },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounceTerm, country, continent, sorting, offset]);
+  }, [debounceTerm, country, continent, sorting, offset, diaries]);
 
   /**
    * The useEffect is used to see through the data, first confirming it exists
    * then if offset is at 0, this will mean that you can change the whole of
    * Diaries[] without fear of losing and previously stored diaries,
    * otherwise you simply add it onto the already existing diaries.
+   * Also using addedDiaryIds to ensure pagination does not make duplicates 
+   * on rerenders with offset kept
    * @useEffect Data
    * */
+  const addedDiaryIds = useRef(new Set(diaries.map((diary) => diary._id))); 
   useEffect(() => {
     if (data?.getDiariesSearch) {
-      if (offset == 0) {
-        setDiaries(data?.getDiariesSearch);
+      const newDiaries = data.getDiariesSearch.result;
+
+      if (offset === 0) {
+        setDiaries(newDiaries);
+        addedDiaryIds.current = new Set(newDiaries.map((diary: { _id: ObjectId }) => diary._id));
       } else {
-        setDiaries([...diaries, ...data.getDiariesSearch]);
+        const uniqueNewDiaries = newDiaries.filter((diary: { _id: ObjectId }) => {
+          if (!addedDiaryIds.current.has(diary._id)) {
+            addedDiaryIds.current.add(diary._id);
+            return true;
+          }
+          return false;
+        });
+
+        setDiaries([...diaries, ...uniqueNewDiaries]);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, offset]);
 
   /**
    * This useEffect is made to handle the IntersectionObserver, where it simply
@@ -117,20 +132,19 @@ const ExplorePageContents = () => {
     if (loading || error) return;
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && data?.getDiariesSearch?.length) {
-          setOffset(offset + 4); // Load more data
+        if (entry.isIntersecting && data?.getDiariesSearch.result.length){
+          setOffset(offset + 3); // Load more data
         }
       });
     });
-
     /**
      *  CurrentRef is the current of the lastItmeRef,
      *  and says that if it exists, observe the instance
      * @const currentRef
      */
-    const currentRef = lastItemRef.current;
-    if (currentRef) {
-      observerInstance.observe(currentRef);
+    currentRef.current = lastItemRef.current;
+    if (currentRef.current) {
+      observerInstance.observe(currentRef.current);
     }
 
     /**
@@ -140,8 +154,8 @@ const ExplorePageContents = () => {
      * @function
      */
     return () => {
-      if (currentRef) {
-        observerInstance.unobserve(currentRef);
+      if (currentRef.current) {
+        observerInstance.unobserve(currentRef.current);
       }
       observerInstance.disconnect();
     };
@@ -156,7 +170,8 @@ const ExplorePageContents = () => {
    */
 
   return (
-    <Container maxWidth="xl">
+    <Container maxWidth="xl" aria-label={"Explore Page Content, Click on different cards to get to them"}>
+      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {data?.getDiariesSearch.max}</Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {

@@ -1,7 +1,7 @@
 import { useMutation } from '@apollo/client';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { IconButton } from '@mui/material';
-import { DELETE_DIARY } from '../../api/apolloQueries';
+import { DELETE_DIARY} from '../../api/apolloQueries';
 import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { Diary } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
@@ -19,14 +19,24 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A button with a MaterialUI delete icon that triggers the deletion of the specified diary when clicked.
  */
 export function DeleteButton({ diary }: { diary: Diary }) {
-  const [deleteDiary] = useMutation(DELETE_DIARY);
+  const { diaries, setDiaries, setMaxLimit, setOffset} = useFilterStore();
+  
+  const [deleteDiary] = useMutation(DELETE_DIARY, {
+    onCompleted: () => {
+      setDiaries(diaries.filter((d) => d._id !== diary._id));
+      setMaxLimit(diaries.length);
+      setOffset(0);
+    },
+    onError: (error: unknown) => {
+      console.error('Error deleting diary:', error);
+    },
+  });
   // Gets the state from the global state management for filtering.
-  const { setOffset } = useFilterStore();
+
 
   const handleSubmit = async () => {
     try {
-      // Reset pagination offset
-      setOffset(0);
+   
       // Execute the DELETE_DIARY mutation with the diary ID
       await deleteDiary({
         variables: {
@@ -44,7 +54,20 @@ export function DeleteButton({ diary }: { diary: Diary }) {
   };
 
   return (
-    <IconButton aria-label="delete diary" color="inherit" onClick={handleSubmit}>
+    <IconButton
+      aria-label="Delete current Diary"
+      color="inherit"
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleSubmit();
+        }
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        handleSubmit();
+      }}
+    >
       <DeleteIcon color="inherit" />
     </IconButton>
   );

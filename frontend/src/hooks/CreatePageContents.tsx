@@ -90,16 +90,18 @@ function CreatePageContents() {
 
   return (
     <>
-      <Box component="form" onSubmit={handleCreateDiary} sx={{ width: "70vw", height: "100vh", margin: "auto", borderRadius: "60px", justifyContent: "center", textAlign: 'center', padding: 4, overflowY: "scroll", marginTop:"5vh",
+      <Box autoFocus aria-lavel={"Input Form"} component="form" onSubmit={handleCreateDiary} sx={{ width: "70vw", height: "100vh", margin: "auto", borderRadius: "60px", justifyContent: "center", textAlign: 'center', padding: 4, overflowY: "scroll", marginTop:"5vh",
       bgcolor:"secondary.dark", color:"primary.contrastText"}}>
         <h2>Create a new Diary</h2>
-        <TextField label="Title" name="title" fullWidth sx={{ mb: 4 , color:"primary.contrastText", bgcolor:"primary.light",}} onChange={handleInputChange} />
-        <TextField label="Img-url" name="img" type='url' fullWidth sx={{ mb: 2, bgcolor:"primary.light"}} onChange={handleInputChange} />
-        <FormControl sx={{ mb: 2 }}>
+        <TextField aria-label={"Title Inputfield"} label="Title" name="title" fullWidth sx={{ mb: 4 , color:"primary.contrastText", bgcolor:"primary.light",}} onChange={handleInputChange} />
+        <TextField aria-label={"Image URL Inputfield"}label="Img-url" name="img" type='url' fullWidth sx={{ mb: 2, bgcolor:"primary.light"}} onChange={handleInputChange} />
+        <FormControl aria-label={"Choose a country from list"} sx={{ mb: 2 }}>
           <InputLabel>Choose a country</InputLabel>
-          <Select defaultValue="" sx={{ mb: 2, minWidth: '200px', width:"20vw", bgcolor:"primary.light", }} onChange={handleChange} input={<OutlinedInput />}>
+          <Select  defaultValue="" sx={{ mb: 2, minWidth: '200px', width:"20vw", bgcolor:"primary.light", }} onChange={handleChange} input={<OutlinedInput />}>
             {data?.getCountries.map((Country: Country) => (
               <MenuItem
+                autoFocus
+                aria-label={`${Country.Country},${Country.Continent}` }
                 key={Country.Country}
                 value={JSON.stringify({ Country: Country.Country, Continent: Country.Continent })}
               >
@@ -107,9 +109,9 @@ function CreatePageContents() {
               </MenuItem>
             ))}
           </Select>
-          <InputLabel></InputLabel>
         </FormControl>
         <TextField
+          aria-label={"Descriptions Input Box"}
           label="Description"
           name="description"
           multiline
@@ -123,7 +125,7 @@ function CreatePageContents() {
         {error && <p style={{ color: 'red' }}>{error}</p>}
       </Box>
       <Dialog open={openDialog} onClose={handleCloseDialog}>
-        <DialogTitle>Success</DialogTitle>
+        <DialogTitle aria-label={"Diary was sucessfully created"}>Success</DialogTitle>
         <DialogContent>
           <DialogContentText>Diary created successfully!</DialogContentText>
         </DialogContent>

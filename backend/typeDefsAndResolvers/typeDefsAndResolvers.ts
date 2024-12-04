@@ -36,6 +36,10 @@ const typeDefs = gql`
     createdAt: String
     updatedAt: String
   }
+  type DiaryAndMax{
+    result: [Diary]
+    max: Int
+  }
 
   type UpdateDiaryResponse {
     affectedRows: Int
@@ -58,7 +62,7 @@ const typeDefs = gql`
       country: String
       continent: String
       sorting: String
-    ): [Diary]
+    ): DiaryAndMax
   }
 
   type Mutation {
@@ -145,7 +149,6 @@ const resolvers = {
     getDiariesSearch: async (_, { term, limit, offset, country, continent, sorting }) => {
       try {
         const query: QueryFilter = {};
-
         if (continent) {
           query.continent = new RegExp(`^${continent}$`, 'i');
         }
@@ -163,8 +166,12 @@ const resolvers = {
         }
 
         const sortedObject = sorting ? parseStringToObject(sorting) : { createdAt: -1 };
+        const resultQuery = DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
+        const countQuery = DiaryModel.find(query).countDocuments();
+        //Cannot use same query, it becomes consumed and it crashes, therefore I used two different ones.
+        const [result, max] = await Promise.all([resultQuery, countQuery]);
 
-        return await DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
+        return {result,max};
       } catch (error) {
         throw new Error('Error fetching diaries');
       }

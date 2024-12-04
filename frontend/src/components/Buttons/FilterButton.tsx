@@ -83,7 +83,7 @@ export default function FilterButton() {
   const continentOpen = Boolean(anchorEl.continent);
 
   const list = () => (
-    <Box sx={{ width: 250 }} role="presentation">
+    <Box color={"inherit"} sx={{ width: 250 , color: "text.primary", }} role="presentation">
       <List>
         <ListItem>
           <Typography variant="h6">Filter by a continent:</Typography>
@@ -123,7 +123,7 @@ export default function FilterButton() {
         </ListItem>
       </List>
       <Divider />
-      <List>
+      <List sx={{color:"inherit"}} >
         <ListItem>
           <Typography variant="h6">Filter by countries:</Typography>
         </ListItem>
@@ -165,11 +165,11 @@ export default function FilterButton() {
   );
 
   return (
-    <div>
-      <Button onClick={() => setDrawerOpen(true)}>FILTERS</Button>
-      <SwipeableDrawer anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
+    <>
+      <Button sx={{color:"text.primary"}} aria-label={"Filter Button, Enter to Activate"} onClick={() => setDrawerOpen(true)}>FILTERS</Button>
+      <SwipeableDrawer sx={{color:"text.primary"}} anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
         {list()}
       </SwipeableDrawer>
-    </div>
+    </>
   );
 }
