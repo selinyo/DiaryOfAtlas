@@ -5,9 +5,10 @@ import IconButton from '@mui/material/IconButton';
 
 export default function GreenModeButton () {
     const { greenMode, setGreenMode } = useFilterStore();
-
+    
     const handleGreenMode = () => {
         setGreenMode(!greenMode);
+        localStorage.setItem("greenMode", (!greenMode).toString());
     }
 
     return (

@@ -114,7 +114,7 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   continent: '',
   offset: 0,
   favorites: [],
-  greenMode: false,
+  greenMode: localStorage.getItem('greenMode') === 'true',
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
   setSorting: (sorting: string) => set(() => ({ sorting })),
