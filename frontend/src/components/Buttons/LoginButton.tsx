@@ -15,16 +15,11 @@ export default function LoginButton() {
     const { isLoggedIn, setIsLoggedIn } = useUserSettingsStore();
     const [open, setOpen] = useState(false);
 
-    const handleLogin = () => {
-        setIsLoggedIn(true);
-        localStorage.setItem('isLoggedIn', 'true');
-        navigate('/ExplorePage');
-    }
-
     const handleLogout = () => {
         setIsLoggedIn(false);
         localStorage.setItem('isLoggedIn', 'false');
         handleOpen();
+        navigate('/');
     }
 
     const handleOpen = () => {
@@ -33,7 +28,6 @@ export default function LoginButton() {
 
     const handleClose = () => {
         setOpen(false);
-        navigate('/');
     }
 
     return (
@@ -43,11 +37,11 @@ export default function LoginButton() {
                 <LogoutIcon />
             </IconButton>
             :
-            <IconButton onClick={handleLogin}>
+            <IconButton onClick={() => navigate('/LoginPage')}>
                 <LoginIcon />
             </IconButton>
         }
-        <Dialog open={open} onClose={handleClose}>
+        <Dialog open={open} onClose={handleClose} aria-modal aria-label={'Signed out as admin.'}>
             <DialogTitle> Logged out </DialogTitle>
             <DialogContentText> You have successfully logged out. </DialogContentText>
             <DialogActions>

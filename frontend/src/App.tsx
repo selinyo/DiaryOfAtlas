@@ -6,9 +6,12 @@ import CreatePage from './pages/CreatePage.tsx';
 import HomePage from './pages/HomePage.tsx';
 import FavoritePage from './pages/FavoritePage.tsx';
 import LoginPage from './pages/LoginPage.tsx';
+import { useUserSettingsStore } from './store/UserSettingsStore.ts';
 
 function App() {
-  return (
+  const { isLoggedIn } = useUserSettingsStore();
+  if (isLoggedIn){
+    return (
     <Routes aria-hidden={true}>
       <Route path="/" element={<HomePage />} />
       <Route path="/LoginPage" element={<LoginPage />} />
@@ -19,6 +22,20 @@ function App() {
       <Route path="/FavoritePage" element={<FavoritePage />} />
     </Routes>
   );
+  } else {
+    return (
+      <Routes aria-hidden={true}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/LoginPage" element={<LoginPage />} />
+        <Route path="/HomePage" element={<LoginPage />} />
+        <Route path="/ExplorePage" element={<LoginPage />} />
+        <Route path="/DiaryPage" element={<LoginPage />} />
+        <Route path="/CreatePage" element={<LoginPage />} />
+        <Route path="/FavoritePage" element={<LoginPage />} />
+      </Routes>
+    );
+  }
+  
 }
 
 export default App;
