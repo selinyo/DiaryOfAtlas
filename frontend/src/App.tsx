@@ -5,11 +5,13 @@ import TravelDiaryInfo from './components/TravelDiaryInfo.tsx';
 import CreatePage from './pages/CreatePage.tsx';
 import HomePage from './pages/HomePage.tsx';
 import FavoritePage from './pages/FavoritePage.tsx';
+import LoginPage from './pages/LoginPage.tsx';
 
 function App() {
   return (
     <Routes aria-hidden={true}>
       <Route path="/" element={<HomePage />} />
+      <Route path="/LoginPage" element={<LoginPage />} />
       <Route path="/HomePage" element={<HomePage />} />
       <Route path="/ExplorePage" element={<ExplorePage />} />
       <Route path="/DiaryPage" element={<TravelDiaryInfo diary={useLocation().state?.diary} />} />

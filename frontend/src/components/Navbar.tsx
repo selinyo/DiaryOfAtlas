@@ -19,6 +19,8 @@ import CreateIcon from '@mui/icons-material/Create';
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import GreenModeButton from './Buttons/GreenModeButton';
+import LoginButton from './Buttons/LoginButton';
+import { useUserSettingsStore } from '../store/UserSettingsStore';
 
 /**
  * The Object allows a fast and local rendering of different menu items
@@ -40,6 +42,7 @@ const pages = [
  * @component
  */
 function Navbar() {
+  const { isLoggedIn } = useUserSettingsStore();
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
 
@@ -77,6 +80,11 @@ function Navbar() {
   const handleCloseMenuAfterNavigation = (path: string) => {
     handleCloseNavMenu();
     navigate(path);
+  }
+
+  const handleCloseMenuUnlogged = () => {
+    handleCloseNavMenu();
+    navigate('/LoginPage');
   }
 
   /**
@@ -175,7 +183,7 @@ function Navbar() {
                 const Icon = page.icon;
                 return (
                   <MenuItem aria-label={`Go to ${page.label} page`}
-                            key={page.label} onClick={() => handleCloseMenuAfterNavigation(page.path)}>
+                            key={page.label} onClick={isLoggedIn ? () => handleCloseMenuAfterNavigation(page.path) : () => handleCloseMenuUnlogged()}>
                     <Icon aria-hidden={true}
                           sx={{
                             margin: '0'
@@ -247,6 +255,7 @@ function Navbar() {
           </Button>
 
           <GreenModeButton />
+          <LoginButton />
           <Box
             sx={{
               bgcolor: 'inherit',

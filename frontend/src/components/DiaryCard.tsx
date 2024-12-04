@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
-import { useFilterStore } from '../store/DiariesChangeStore.ts';
+import { useUserSettingsStore } from '../store/UserSettingsStore.ts';
 
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
@@ -34,7 +34,7 @@ export default function DiaryCard({
   desktop?: boolean;
 }) {
   const navigate = useNavigate();
-  const { greenMode } = useFilterStore();
+  const { greenMode } = useUserSettingsStore();
 
   /**
    * Handles the useNavigate event that
@@ -103,6 +103,7 @@ export default function DiaryCard({
               margin: '0 auto',
               position: 'relative',
             }}
+            aria-label='Green mode on, click to see more'
           >
             <EnergySavingsLeafIcon />
             </CardMedia> : 
@@ -112,7 +113,6 @@ export default function DiaryCard({
             image={greenMode ? '' : destination.img!}
             alt={'Picture of the card' + 'Picture of the card, ' + destination.title + ', Click to see more' + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
-            loading="lazy"
           />}
           
           <CardContent>
@@ -140,7 +140,7 @@ export default function DiaryCard({
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
-            <UpdateButton diaryId={JSON.stringify(destination._id)} />
+            <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
             <DeleteButton diary={destination} />
           </CardActions>
         </Card>
@@ -194,7 +194,9 @@ export default function DiaryCard({
             margin: '0 auto',
             position: 'relative',
           }}
-          > <EnergySavingsLeafIcon/>
+          aria-label='Green mode on, click to see more'
+          > 
+            <EnergySavingsLeafIcon/>
           </CardMedia> : 
           <CardMedia
             component="img"
@@ -202,7 +204,6 @@ export default function DiaryCard({
             image={greenMode ? '' : destination.img!}
             alt={'Picture of the card, ' + destination.title + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
-            loading="lazy"
           />}
           
           <CardContent>
@@ -223,7 +224,7 @@ export default function DiaryCard({
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
             <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
-            <UpdateButton diaryId={JSON.stringify(destination._id)} />
+            <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
             <DeleteButton diary={destination} />
           </CardActions>
         </Card>

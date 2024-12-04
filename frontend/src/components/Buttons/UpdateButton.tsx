@@ -7,7 +7,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { UPDATE_DIARY } from '../../api/apolloQueries';
 import { useMutation } from '@apollo/client';
 import { useFilterStore } from '../../store/DiariesChangeStore';
@@ -25,14 +25,14 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A MaterialUI button with an edit icon and a MaterialUI dialog for updating the diary.
  */
 
-export function UpdateButton({ diaryId }: { diaryId: string }) {
+export function UpdateButton({ diaryId, title, img, description }: { diaryId: string, title: string, img: string, description: string}) {
   // Gets the state from the global state management for filtering.
   const { setOffset } = useFilterStore();
   // State management for the form input.
   const [formData, setFormData] = useState({
-    title: '',
-    img: '',
-    description: '',
+    title: title,
+    img: img,
+    description: description,
   });
   // State management when the dialog should open.
   const [open, setOpen] = useState(false);
@@ -86,7 +86,7 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
     }
   };
   return (
-    <React.Fragment>
+    <>
       <IconButton
         aria-label="edit diary"
         color="inherit"
@@ -119,11 +119,11 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
           },
         }}
       >
-        <DialogTitle>Edit diary: </DialogTitle>
+        <DialogTitle>Edit diary </DialogTitle>
         <DialogContent sx={{ color: 'inherit' }}>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
-          <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} />
+          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title}/>
+          <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.img}/>
           <TextField
             label="Description"
             name="description"
@@ -131,13 +131,14 @@ export function UpdateButton({ diaryId }: { diaryId: string }) {
             fullWidth
             sx={{ mb: 2 }}
             onChange={handleInputChange}
+            value={formData.description}
           />
         </DialogContent>
         <DialogActions sx={{ color: 'inherit' }}>
           <Button onClick={handleClose}>Cancel</Button>
-          <Button type="submit">Make change</Button>
+          <Button type="submit">Save changes</Button>
         </DialogActions>
       </Dialog>
-    </React.Fragment>
+    </>
   );
 }

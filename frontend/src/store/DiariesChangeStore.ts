@@ -52,12 +52,6 @@ type filterState = {
    * @type {number | 0}
    * */
   maxLimit: number | 0;
-
-  /**
-   * greenMode is a variable for toggling green mode.
-   * @type {boolean}
-   */
-  greenMode: boolean;
 };
 
 /**
@@ -112,12 +106,6 @@ type filterAction = {
    * @param {number} maxLimit - the maxLimit value
    */
   setMaxLimit: (maxLimit: number) => void;
-
-  /**
-   * Sets the green mode button to the given boolean parameter. Will remove pictures on Diary-objects
-   * and replace with Alt text, and remove hovering effects if set to true. If set to false, the website is as usual.
-   */
-  setGreenMode: (greenMode: boolean) => void;
 };
 
 /**
@@ -138,7 +126,6 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   offset: 0,
   favorites: [],
   maxLimit: 0,
-  greenMode: localStorage.getItem('greenMode') === 'true',
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
   setAllDiaries: (allDiaries: Diary[]) => set(() => ({ allDiaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
@@ -147,5 +134,4 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   setContinent: (continent: string) => set(() => ({ continent })),
   setOffset: (offset: number) => set(() => ({ offset })),
   setMaxLimit: (maxLimit: number) => set(() => ({ maxLimit })),
-  setGreenMode: (greenMode: boolean) => set(() => ({ greenMode })),
 }));

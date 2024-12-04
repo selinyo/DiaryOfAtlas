@@ -3,7 +3,8 @@ import { Box, Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
-import { useFilterStore } from '../store/DiariesChangeStore';
+import { useUserSettingsStore } from '../store/UserSettingsStore';
+import LoginButton from '../components/Buttons/LoginButton';
 /**
  * The `HomePage` file is the starting page of the application.
  * It contains the navbar like all other files, but also
@@ -13,7 +14,7 @@ import { useFilterStore } from '../store/DiariesChangeStore';
  * @export
  */
 export default function HomePage() {
-  const { greenMode } = useFilterStore();
+  const { greenMode, isLoggedIn} = useUserSettingsStore();
   const navigate = useNavigate();
   return (
     <>
@@ -53,7 +54,7 @@ export default function HomePage() {
           <Button
             tabIndex={0} aria-label={"Explore content on site by pressing enter"}
             key={'Explore'}
-            onClick={() => navigate('/ExplorePage')}
+            onClick={isLoggedIn ? () => navigate('/ExplorePage') : () => navigate('/LoginPage')}
             sx={{
               backgroundColor: 'primary.main',
               '&:hover': {
