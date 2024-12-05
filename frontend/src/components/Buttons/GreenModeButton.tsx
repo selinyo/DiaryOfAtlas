@@ -12,7 +12,7 @@ export default function GreenModeButton () {
     }
 
     return (
-        <IconButton onClick={handleGreenMode}>
+        <IconButton onClick={handleGreenMode} aria-label={greenMode ? 'Green mode on' : 'Green mode off'}>
             {greenMode ? <EnergySavingsLeafIcon /> : <EnergySavingsLeafOutlinedIcon />}
         </IconButton>
     );

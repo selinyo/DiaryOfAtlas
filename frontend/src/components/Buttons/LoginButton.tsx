@@ -33,11 +33,11 @@ export default function LoginButton() {
     return (
         <>
         {isLoggedIn ?
-            <IconButton onClick={handleLogout}>
+            <IconButton onClick={handleLogout} aria-label={'Log out as admin'}>
                 <LogoutIcon />
             </IconButton>
             :
-            <IconButton onClick={() => navigate('/LoginPage')}>
+            <IconButton onClick={() => navigate('/LoginPage')} aria-label={'Log in as admin'}>
                 <LoginIcon />
             </IconButton>
         }

@@ -70,8 +70,11 @@ export default function DiaryCard({
             cursor: 'pointer',
             transition: 'transform 0.2s ease',
             '&:hover': {
-              transform: 'scale(1.1)',
+              ...(greenMode ? {bgcolor: 'primary.dark',} 
+                : 
+                {transform: 'scale(1.1)',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
+            })
             },
           }}
           aria-label={`Card for: ${destination.title}`}
@@ -103,7 +106,7 @@ export default function DiaryCard({
               margin: '0 auto',
               position: 'relative',
             }}
-            aria-label='Green mode on, click to see more'
+            aria-label={'Green mode on, picture not visible. Click to see more'}
           >
             <EnergySavingsLeafIcon />
             </CardMedia> : 
@@ -111,7 +114,7 @@ export default function DiaryCard({
             component="img"
             height="194vh"
             image={greenMode ? '' : destination.img!}
-            alt={'Picture of the card' + 'Picture of the card, ' + destination.title + ', Click to see more' + ', Click to see more'}
+            alt={'Picture of the card' + destination.title + ', Click to see more' + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
           />}
           
@@ -194,7 +197,7 @@ export default function DiaryCard({
             margin: '0 auto',
             position: 'relative',
           }}
-          aria-label='Green mode on, click to see more'
+          aria-label={'Green mode on, picture not visible. Click to see more'}
           > 
             <EnergySavingsLeafIcon/>
           </CardMedia> : 

@@ -118,12 +118,13 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
             handleClose();
           },
         }}
+        aria-label={'Edit the diary title, image address, or description.'}
       >
         <DialogTitle>Edit diary </DialogTitle>
         <DialogContent sx={{ color: 'inherit' }}>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title}/>
-          <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.img}/>
+          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title} aria-label={'Diary title'}/>
+          <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.img} aria-label={'Diary image address'}/>
           <TextField
             label="Description"
             name="description"
@@ -132,11 +133,12 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
             sx={{ mb: 2 }}
             onChange={handleInputChange}
             value={formData.description}
+            aria-label={'Diary description'}
           />
         </DialogContent>
         <DialogActions sx={{ color: 'inherit' }}>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button type="submit">Save changes</Button>
+          <Button onClick={handleClose} aria-label={'Cancel editing'}>Cancel</Button>
+          <Button type="submit" aria-label={'Save changes made to the diary'}>Save changes</Button>
         </DialogActions>
       </Dialog>
     </>

@@ -18,7 +18,7 @@ export default function LoginPage() {
     return (
         <>
             <h1>Start exploring now!</h1>
-            <Button onClick={handleLogin}>Log in as admin</Button>
+            <Button onClick={handleLogin} aria-label={'Log in as admin.'}>Log in as admin</Button>
         </> 
     )
 }
