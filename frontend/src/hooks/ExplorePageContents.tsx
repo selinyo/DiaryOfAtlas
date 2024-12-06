@@ -29,7 +29,7 @@ const ExplorePageContents = () => {
 
   const { favorites } = useFavoriteStore();
 
-  let currentRef = useRef<HTMLDivElement | null>(null);
+  const currentRef = useRef<HTMLDivElement | null>(null);
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
    * There is different DiaryCards for the mobile version and the desktop version.
@@ -107,6 +107,7 @@ const ExplorePageContents = () => {
         setDiaries([...diaries, ...uniqueNewDiaries]);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, offset]);
 
   /**
@@ -165,6 +166,7 @@ const ExplorePageContents = () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && data?.getDiariesSearch.result.length) {
           clearTimeout(debounceTimeout);
+          // eslint-disable-next-line react-hooks/exhaustive-deps
           debounceTimeout = setTimeout(() => {
             setOffset(offset + 3); // Load more data by increasing the offset
           }, 300);
@@ -193,7 +195,6 @@ const ExplorePageContents = () => {
       }
       observerInstance.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, error, data]);
 
   /***

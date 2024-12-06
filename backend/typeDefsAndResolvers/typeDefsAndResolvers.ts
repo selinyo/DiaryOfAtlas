@@ -203,7 +203,7 @@ const resolvers = {
           username: args.username,
           img: args.img,
           description: args.description,
-          likes: args.likes,
+          likes: 0,
         });
         return await diary.save();
       } catch (error) {
