@@ -131,7 +131,13 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
         <DialogTitle>Edit diary </DialogTitle>
         <DialogContent sx={{ color: 'inherit' }}>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title} aria-label={'Diary title'}/>
+          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title} aria-label={'Diary title'} slotProps={{
+            input: {
+              inputProps: {
+                maxLength: 25,
+              },
+            },
+          }}/>
           <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.img} aria-label={'Diary image address'}/>
           <TextField
             label="Description"
