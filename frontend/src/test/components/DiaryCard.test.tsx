@@ -122,7 +122,7 @@ describe('DiaryCard.tsx click to Read More to TravelDiaryInfo.tsx', () => {
   });
   it('Render DiaryCard.tsx and Click to read more', async () => {
     expect(await screen.findByText(mockDiary.title)).toBeInTheDocument();
-    const readMore = screen.getByText('Click to read more');
+    const readMore = screen.getByText(mockDiary.title);
     expect(readMore).toBeDefined();
     expect(readMore).toBeInTheDocument();
     await userEvent.click(readMore);

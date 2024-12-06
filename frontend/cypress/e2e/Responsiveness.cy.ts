@@ -2,18 +2,26 @@ describe('Test the responsiveness of the application', () => {
     beforeEach(() => {
       cy.viewport(1280, 720);
       cy.visit('http://localhost:5173/project2#/ExplorePage');
+      cy.get('[aria-label="Log in as admin"]').click();
+      cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click()
     });
 
-    it('Check that the buttons in the navbar turns into a hamburger menu', () => {
+    it('Check that the buttons in the navbar turns into a hamburger menu, and check that the menu works', () => {
         cy.viewport(320, 480);
         if (cy.get('.css-1lvtzne > .MuiButtonBase-root').should('exist')) {
             cy.get('.css-1lvtzne > .MuiButtonBase-root').click();
 
             cy.get('.MuiPaper-root > .MuiList-root').should('exist');
-            cy.get('[aria-label="Create"] > .MuiTypography-root').click();
+            cy.get('.MuiList-root > [aria-label="Go to Create page"]').click();
             cy.url().should('equal', 'http://localhost:5173/project2#/CreatePage');
-
         }
 
+    })
+
+    it('DiaryCards should be small enough to fit the mobile version viewport size', () => {
+        cy.get('.scrollArea > .MuiContainer-root').children().should(el => expect(el.width()).lt(1280))
+
+        cy.viewport(320, 480);
+        cy.get('.scrollArea > .MuiContainer-root').children().should(el => expect(el.width()).lt(320))
     })
 })

@@ -114,8 +114,9 @@ export default function DiaryCard({
             component="img"
             height="194vh"
             image={greenMode ? '' : destination.img!}
-            alt={'Picture of the card' + destination.title + ', Click to see more' + ', Click to see more'}
+            alt={'Picture of the card' + destination.title + ', Click to see more'}
             sx={{ margin: '0 auto', justifyContent: 'center' }}
+            aria-label={'Picture of the card' + destination.title + ', Click to see more'}
           />}
           
           <CardContent>

@@ -32,7 +32,7 @@ export default function Searchbar() {
   };
 
   return (
-    <Paper aria-label={"Searchbar"}
+    <Paper aria-label={"Searchbar, search after some keyword."}
       component="div"
       sx={{
         p: '2px 4px',

@@ -12,7 +12,7 @@ export default function ResetFilterButton () {
     }
     
     return (
-        <Button onClick={handleReset}>
+        <Button onClick={handleReset} aria-label={'Remove filters'}>
             <Typography>
                 Remove filters
             </Typography>

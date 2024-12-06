@@ -3,6 +3,9 @@ describe('Render and check if ExplorePage.tsx has the expected components with a
     // Set viewport to a 13inch desktop <3
     //I'm having femboys in background as I code, frfr ekte basement dwelling coder type shi
     cy.viewport(1280, 720);
+    cy.visit('http://localhost:5173/project2/LoginPage');
+    cy.get('[aria-label="Log in as admin"]').click();
+    cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click()
   });
 
   /**
@@ -14,9 +17,9 @@ describe('Render and check if ExplorePage.tsx has the expected components with a
     cy.get('.css-1t6c9ts > #Explore').should('exist').should('have.text', 'Explore').click();
   });
 
-  it('ExplorePage renders 4 and 4 diaries at a time until pagination', () => {
+  it('ExplorePage renders 3 diaries at a time until pagination', () => {
     cy.visit('http://localhost:5173/project2#/ExplorePage');
-    cy.get('.MuiGrid2-container').should('exist').children().should('have.length', 4);
+    cy.get('.MuiGrid2-container').should('exist').children().should('have.length', 3);
   });
 
   it('Click LikeButton', () => {

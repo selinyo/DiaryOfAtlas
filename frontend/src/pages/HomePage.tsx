@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import { useUserSettingsStore } from '../store/UserSettingsStore';
-import LoginButton from '../components/Buttons/LoginButton';
+
 /**
  * The `HomePage` file is the starting page of the application.
  * It contains the navbar like all other files, but also
