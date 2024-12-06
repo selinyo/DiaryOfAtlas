@@ -79,20 +79,26 @@ export default function FilterButton() {
   const filterContinent: string[] = []
   if (loadingData) { return "Loading"; }
   else {
-    const values = Object.values(data?.getDiariesSearch?.result)
-    values.map((value: any) => { filterableContinents.add(value.continent) })
-    filterableContinents.forEach((value: any) => filterContinent.push(value))
-    console.log(filterContinent)
+    try{
+      const values = Object.values(data?.getDiariesSearch?.result)
+      values.map((value: any) => { filterableContinents.add(value.continent) })
+      filterableContinents.forEach((value: any) => filterContinent.push(value))
+    }catch (e) {
+      console.error(e);
+    }
   }
 
   const filterableCountries: Set<string> = new Set<string>();
   const filterCountries: string[] = []
   if (loadingData) { return "Loading"; }
   else {
-    const values = Object.values(data?.getDiariesSearch?.result)
-    values.map((value: any) => { filterableCountries.add(value.country) })
-    filterableCountries.forEach((value: any) => filterCountries.push(value))
-    console.log(filterCountries)
+    try{
+      const values = Object.values(data?.getDiariesSearch?.result)
+      values.map((value: any) => { filterableCountries.add(value.country) })
+      filterableCountries.forEach((value: any) => filterCountries.push(value));
+    }catch (e) {
+      console.error(e);
+    }
   }
 
   // Closes all dropdown menus and the drawer.

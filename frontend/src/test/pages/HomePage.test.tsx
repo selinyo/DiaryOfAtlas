@@ -7,7 +7,6 @@ import { userEvent } from '@testing-library/user-event';
 import ExplorePage from '../../pages/ExplorePage';
 import { MockedProvider } from '@apollo/client/testing';
 import jest from 'jest-mock';
-import { useUserSettingsStore } from '../../store/UserSettingsStore';
 
 vi.mock('../../store/UserSettingsStore', async () => {
   const mockedState = {

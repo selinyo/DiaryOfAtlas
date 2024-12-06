@@ -1,5 +1,3 @@
-// @ts-ignore
-
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { describe, expect, test } from 'vitest';
@@ -8,7 +6,6 @@ import { userEvent } from '@testing-library/user-event';
 import ExplorePage from '../../pages/ExplorePage';
 import { MockedProvider } from '@apollo/client/testing';
 import jest from 'jest-mock';
-//@ts-ignore
 import FilterButton from '../../components/Buttons/FilterButton.tsx';
 
 describe('Test filter button functionalities', () => {
