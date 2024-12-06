@@ -11,6 +11,8 @@ import { DeleteButton } from './Buttons/DeleteButton.tsx';
 import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 import { useUserSettingsStore } from '../store/UserSettingsStore.ts';
+import { Box } from '@mui/material';
+
 
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
@@ -28,10 +30,12 @@ export default function DiaryCard({
   destination,
   onFavoriteChanged,
   desktop,
+  showDeleteButton = true, 
 }: {
   destination: Diary;
   onFavoriteChanged?: () => void;
   desktop?: boolean;
+  showDeleteButton?: boolean;
 }) {
   const navigate = useNavigate();
   const { greenMode } = useUserSettingsStore();
@@ -42,6 +46,7 @@ export default function DiaryCard({
    * @function
    */
   const handleReadMore = () => {
+    console.log(destination.likes)
     navigate('/DiaryPage', { state: { diary: destination } });
   };
 
@@ -57,7 +62,6 @@ export default function DiaryCard({
           onClick={handleReadMore}
           className={destination.title}
           tabIndex={0}
-         
           sx={{
             bgcolor: 'secondary.dark',
             padding: 5,
@@ -143,9 +147,14 @@ export default function DiaryCard({
             </Typography>
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center' }}>
+                Likes: {destination.likes}
+              </Typography>
+              <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
-            <DeleteButton diary={destination} />
+            {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>
       ) : (
@@ -227,9 +236,14 @@ export default function DiaryCard({
             </Typography>
           </CardContent>
           <CardActions disableSpacing sx={{ justifyContent: 'center' }}>
-            <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center' }}>
+                {destination.likes}
+              </Typography>
+              <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
+            </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
-            <DeleteButton diary={destination} />
+            {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>
       )}

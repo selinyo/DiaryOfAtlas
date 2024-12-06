@@ -46,12 +46,6 @@ type filterState = {
    * @type {number | 0}
    * */
   offset: number | 0;
-  /**
-   * maxLimit is the current maximum length of diaries being displayed
-   * It is 0 as a standard value, or any other number
-   * @type {number | 0}
-   * */
-  maxLimit: number | 0;
 };
 
 /**
@@ -101,17 +95,19 @@ type filterAction = {
    */
   setOffset: (offset: number) => void;
 
-  /**
-   *Sets the maxLimit so that it is correct to how the diaries are being displayed
-   * @param {number} maxLimit - the maxLimit value
+    /**
+   * Updates a specific diary in the `diaries` array by matching the ID.
+   * @param {Diary} updatedDiary - The diary object with updated values.
    */
-  setMaxLimit: (maxLimit: number) => void;
+    updateDiaries: (updatedDiary: Diary) => void;
 };
 
 /**
  * Zustand store that allows the project to utilize, set and create global states
  * This allows useStates to render directly from the global sates
- *  instead of trickling down from the parents component and downwards.
+ * instead of trickling down from the parents component and downwards.
+ * We save and cache data in these states, in order to not refetch data
+ * all the time.
  *
  * @export
  * @function
@@ -121,11 +117,10 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   allDiaries: [],
   searchTerm: sessionStorage.getItem('search'),
   sorting: sessionStorage.getItem('sorting'),
-  country: '',
-  continent: '',
-  offset: 0,
+  country: localStorage.getItem('country') || "",
+  continent: localStorage.getItem('continent') || "",
+  offset: JSON.parse(localStorage.getItem("offset") || "0"),
   favorites: [],
-  maxLimit: 0,
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
   setAllDiaries: (allDiaries: Diary[]) => set(() => ({ allDiaries })),
   setSearchTerm: (searchTerm: string) => set(() => ({ searchTerm })),
@@ -133,5 +128,20 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   setCountry: (country: string) => set(() => ({ country })),
   setContinent: (continent: string) => set(() => ({ continent })),
   setOffset: (offset: number) => set(() => ({ offset })),
-  setMaxLimit: (maxLimit: number) => set(() => ({ maxLimit })),
+  updateDiaries: (updatedDiary: Diary) =>
+    set((state) => {
+      console.log("Before update", state.diaries); // Log the current diaries state
+  
+      const updatedDiaries = state.diaries.map((diary) => {
+        if (diary._id === updatedDiary._id) {
+          console.log("Updating diary:", diary);
+          return { ...diary, ...updatedDiary }; 
+        }
+        return diary;
+      });
+  
+      console.log("After update", updatedDiaries); // Log the updated diaries state
+  
+      return { diaries: updatedDiaries }; 
+    }),
 }));

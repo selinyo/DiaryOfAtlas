@@ -16,6 +16,7 @@ export interface Diary {
   description: string;
   createdAt: number | string;
   updatedAt: number | string;
+  likes: number;
 }
 
 

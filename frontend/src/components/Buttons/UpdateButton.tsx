@@ -26,8 +26,6 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  */
 
 export function UpdateButton({ diaryId, title, img, description }: { diaryId: string, title: string, img: string, description: string}) {
-  // Gets the state from the global state management for filtering.
-  const { setOffset } = useFilterStore();
   // State management for the form input.
   const [formData, setFormData] = useState({
     title: title,
@@ -38,9 +36,19 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
   const [open, setOpen] = useState(false);
 
   // When saving the edit, the GraphQL mutation UPDATE_DIARY will change the specific diaries' details.
-  const [updateDiary] = useMutation(UPDATE_DIARY, {
-    onCompleted: () => {
-      setOffset(0);
+  const [updatesDiary] = useMutation(UPDATE_DIARY, {
+    onCompleted: (data) => {
+      const updatedDiary = data.updateDiary.returning;
+      const { diaries } = useFilterStore.getState();
+  
+      const updatedDiaries = diaries.map((diary) =>
+        diary._id === updatedDiary._id ? { ...diary, ...updatedDiary } : diary
+      );
+    
+      console.log("Updated Diaries Array:", updatedDiaries);
+    
+      useFilterStore.getState().setDiaries(updatedDiaries);
+    
       handleClose();
     },
     onError: (error: unknown) => {
@@ -73,7 +81,7 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
     event.preventDefault();
     event.stopPropagation();
     try {
-      await updateDiary({
+      await updatesDiary({
         variables: {
           id: JSON.parse(diaryId.toString()),
           title: formData.title,

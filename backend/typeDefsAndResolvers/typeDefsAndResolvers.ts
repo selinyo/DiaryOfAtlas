@@ -35,8 +35,9 @@ const typeDefs = gql`
     comments: [Comment]
     createdAt: String
     updatedAt: String
+    likes: Int
   }
-  type DiaryAndMax{
+  type DiaryAndMax {
     result: [Diary]
     max: Int
   }
@@ -73,6 +74,7 @@ const typeDefs = gql`
       username: String
       img: String!
       description: String
+      likes: Int
     ): Diary
 
     updateDiary(_id: ID!, title: String, img: String, description: String): UpdateDiaryResponse
@@ -84,6 +86,10 @@ const typeDefs = gql`
     editComment(diaryID: ID!, commentID: ID!, text: String!): Diary
 
     deleteComment(diaryID: ID!, commentID: ID!): Diary
+
+    addLike(diaryID: ID!): Diary
+
+    removeLike(diaryID: ID!): Diary
   }
 `;
 
@@ -109,7 +115,6 @@ const resolvers = {
       return await CountryModel.find();
     },
 
-
     /**
      * Retrieves diaries by their IDs.
      * @param {Object} _ - Parent resolver object (unused).
@@ -124,8 +129,9 @@ const resolvers = {
         return await DiaryModel.find();
       }
 
-      return await DiaryModel.find({ _id: { $in: objectIdArray } }).skip(offset || 0).limit(limit || 10);
-
+      return await DiaryModel.find({ _id: { $in: objectIdArray } })
+        .skip(offset || 0)
+        .limit(limit || 10);
     },
 
     /**
@@ -166,12 +172,15 @@ const resolvers = {
         }
 
         const sortedObject = sorting ? parseStringToObject(sorting) : { createdAt: -1 };
-        const resultQuery = DiaryModel.find(query).sort(sortedObject).skip(offset || 0).limit(limit || 10);
+        const resultQuery = DiaryModel.find(query)
+          .sort(sortedObject)
+          .skip(offset || 0)
+          .limit(limit || 10);
         const countQuery = DiaryModel.find(query).countDocuments();
         //Cannot use same query, it becomes consumed and it crashes, therefore I used two different ones.
         const [result, max] = await Promise.all([resultQuery, countQuery]);
 
-        return {result,max};
+        return { result, max };
       } catch (error) {
         throw new Error('Error fetching diaries');
       }
@@ -194,6 +203,7 @@ const resolvers = {
           username: args.username,
           img: args.img,
           description: args.description,
+          likes: args.likes,
         });
         return await diary.save();
       } catch (error) {
@@ -214,6 +224,64 @@ const resolvers = {
         { $push: { comments: comment } },
         { new: true, runValidators: true }
       );
+    },
+
+    /**
+     * Increments the like count of a diary entry by 1.
+     * @async
+     * @function addLike
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @param {string} args.diaryID - The ID of the diary to be updated.
+     * @returns {Promise<DiaryModel>} The updated diary with the incremented like count.
+     * @throws {Error} If the diary is not found or the operation fails.
+     */
+    addLike: async (_, { diaryID }) => {
+      try {
+        // Find the diary by ID and increment the likes field by 1
+        const updatedDiary = await DiaryModel.findByIdAndUpdate(
+          diaryID,
+          { $inc: { likes: 1 } }, // Increment the 'likes' field by 1
+          { new: true, runValidators: true } // Return the updated document and run validation
+        );
+        if (!updatedDiary) {
+          throw new Error('Diary not found');
+        }
+        return updatedDiary;
+      } catch (error) {
+        console.error(error);
+        throw new Error('Failed to add like');
+      }
+    },
+
+    /**
+     * Decrements the like count of a diary entry by 1.
+     * @async
+     * @function removeLike
+     * @param {Object} _ - Parent resolver object (unused).
+     * @param {Object} args - Arguments for the mutation.
+     * @param {string} args.diaryID - The ID of the diary to be updated.
+     * @returns {Promise<DiaryModel>} The updated diary with the decremented like count.
+     * @throws {Error} If the diary is not found or the operation fails.
+     */
+    removeLike: async (_, { diaryID }) => {
+      try {
+        // Find the diary by ID and decrement the likes field by 1
+        const updatedDiary = await DiaryModel.findByIdAndUpdate(
+          diaryID,
+          { $inc: { likes: -1 } }, // Decrement the 'likes' field by 1
+          { new: true, runValidators: true } // Return the updated document and run validation
+        );
+
+        if (!updatedDiary) {
+          throw new Error('Diary not found');
+        }
+
+        return updatedDiary;
+      } catch (error) {
+        console.error(error);
+        throw new Error('Failed to remove like');
+      }
     },
 
     /**

@@ -79,6 +79,7 @@ export default function SortingButton() {
     setSorting(criteria);
     sessionStorage.setItem('sorting', criteria);
     setOffset(0);
+    localStorage.setItem("offset", JSON.stringify(0));
     handleClose();
   };
 
