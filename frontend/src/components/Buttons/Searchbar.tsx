@@ -15,8 +15,7 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
 
 export default function Searchbar() {
   // Gets the state from the global state management for filtering.
-  const { searchTerm, setSearchTerm } = useFilterStore();
-  const { setOffset } = useFilterStore();
+  const { searchTerm, setSearchTerm, setOffset} = useFilterStore();
 
   /**
    * Handles input change in the searchbar, and stores the input in SessionStorage for persistence.
@@ -29,6 +28,7 @@ export default function Searchbar() {
     setSearchTerm(term);
     sessionStorage.setItem('search', term);
     setOffset(0);
+    localStorage.setItem("offset", JSON.stringify(0));
   };
 
   return (

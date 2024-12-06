@@ -3,6 +3,10 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Diary } from '../../models/ApiSchema';
 import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { useEffect, useState } from 'react';
+import { ADD_LIKE, REMOVE_LIKE, SEARCH_FOR_DIARIES } from '../../api/apolloQueries';
+import { useMutation, useQuery } from '@apollo/client';
+import { useFilterStore } from '../../store/DiariesChangeStore';
+import { useFavoriteStore } from '../../store/FavoriteStore';
 
 /**
  * FavoriteButton Component
@@ -20,6 +24,17 @@ import { useEffect, useState } from 'react';
 
 export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Diary; onFavoriteChanged?: () => void }) {
   const [isLiked, setIsLiked] = useState(Boolean);
+  const {removeFavorite} = useFavoriteStore();
+
+  // Apollo Client mutations for adding and removing likes
+  const [addLike] = useMutation(ADD_LIKE);
+  const [removeLike] = useMutation(REMOVE_LIKE);
+
+  const { diaries, setDiaries } = useFilterStore();
+
+  const { data } = useQuery(SEARCH_FOR_DIARIES, {
+    fetchPolicy: 'network-only',
+  });
 
   useEffect(() => {
     // Sets the initial "liked" state based on the "favorite" state of the diary
@@ -28,15 +43,36 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
     } else {
       setIsLiked(false);
     }
-  }, [Diary]);
+  }, [data, Diary]);
 
   // Manages the state; if the diary is "liked", it will be stored in localStorage.
   // If the diary is un-"liked", it will be removed from localStorage.
-  const handleFavoriteChange = () => {
-    changeFavoriteState(Diary);
-    setIsLiked((prev) => !prev);
-    if (onFavoriteChanged) {
-      onFavoriteChanged();
+
+  const handleFavoriteChange = async (event: any) => {
+    event.stopPropagation()
+    setDiaries(
+      diaries.map((diary) =>
+        diary._id === Diary._id ? { ...diary, likes: isLiked ? diary.likes - 1 : diary.likes + 1 } : diary,
+      ),
+    );
+
+    try {
+      if (isLiked) {
+        await removeLike({ variables: { diaryId: Diary._id } });
+        removeFavorite(JSON.stringify(Diary._id));
+      } else {
+        await addLike({ variables: { diaryId: Diary._id } });
+      }
+
+      // Toggle local favorite state and update UI
+      changeFavoriteState(Diary);
+      setIsLiked((prev) => !prev);
+
+      if (onFavoriteChanged) {
+        onFavoriteChanged();
+      }
+    } catch (error) {
+      console.error('Failed to update favorite state:', error);
     }
   };
 
@@ -44,19 +80,19 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
     <IconButton
       aria-label="add to favorites"
       onKeyDown={(e) => {
-        e.stopPropagation();
         if (e.key === 'Enter' || e.key === ' ') {
-          handleFavoriteChange();
+          e.preventDefault(); 
+          e.stopPropagation()
         }
       }}
       onKeyUp={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          handleFavoriteChange();
+          e.preventDefault(); 
+          handleFavoriteChange(e);
         }
       }}
       onClick={(e) => {
-        e.stopPropagation();
-        handleFavoriteChange();
+        handleFavoriteChange(e);
       }}
       className={isLiked ? 'likedButton' : 'normalButton'}
     >

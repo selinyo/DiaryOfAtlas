@@ -20,7 +20,8 @@ const diarySchema = new Schema(
     description: { type: String },
     createdAt: {type: Date},
     updatedAt: {type: Date},
-    comments: {type: [commentSchema]}
+    comments: {type: [commentSchema]},
+    likes: { type: Number }
   },
   { timestamps: true }
 );

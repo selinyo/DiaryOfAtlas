@@ -5,6 +5,7 @@ import { DELETE_DIARY} from '../../api/apolloQueries';
 import { changeFavoriteState, getFavoriteState } from '../../utils/FavoritesUtils';
 import { Diary } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
+import { useFavoriteStore } from '../../store/FavoriteStore';
 
 /**
  * DeleteButton Component
@@ -19,13 +20,15 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A button with a MaterialUI delete icon that triggers the deletion of the specified diary when clicked.
  */
 export function DeleteButton({ diary }: { diary: Diary }) {
-  const { diaries, setDiaries, setMaxLimit, setOffset} = useFilterStore();
+  const { diaries, setDiaries} = useFilterStore();
+  const { favorites, setFavorites } = useFavoriteStore();
   
   const [deleteDiary] = useMutation(DELETE_DIARY, {
     onCompleted: () => {
-      setDiaries(diaries.filter((d) => d._id !== diary._id));
-      setMaxLimit(diaries.length);
-      setOffset(0);
+      const updatedDiaries = diaries.filter((d) => d._id !== diary._id);
+      setDiaries(updatedDiaries);  
+      const updatedFavorites = favorites.filter((d) => d._id !== diary._id) || [];
+      setFavorites(updatedFavorites);
     },
     onError: (error: unknown) => {
       console.error('Error deleting diary:', error);
@@ -36,7 +39,6 @@ export function DeleteButton({ diary }: { diary: Diary }) {
 
   const handleSubmit = async () => {
     try {
-   
       // Execute the DELETE_DIARY mutation with the diary ID
       await deleteDiary({
         variables: {
@@ -58,8 +60,9 @@ export function DeleteButton({ diary }: { diary: Diary }) {
       aria-label="Delete current Diary"
       color="inherit"
       onKeyDown={(e) => {
-        e.stopPropagation();
         if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
           handleSubmit();
         }
       }}
