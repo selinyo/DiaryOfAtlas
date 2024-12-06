@@ -1,9 +1,10 @@
 it('Create Diary', () => {
-  cy.visit('http://localhost:5173/project2#/LoginPage');
+  cy.visit('http://it2810-30.idi.ntnu.no/project2/#/LoginPage');
   cy.get('[aria-label="Log in as admin"]').click();
   cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
 
-  cy.visit('http://localhost:5173/project2#/CreatePage');
+  cy.visit('http://it2810-30.idi.ntnu.no/project2/#/CreatePage');
+  cy.wait(1000);
   cy.get('.scrollArea > .MuiBox-root >').children().eq(1).type('Norway was amazing!');
 
   cy.get('.scrollArea > .MuiBox-root >')

@@ -1,11 +1,11 @@
 describe('Test Searchbar.tsx functionalities', () => {
   beforeEach(() => {
     cy.viewport(1280, 720);
-    cy.visit('http://localhost:5173/project2#/LoginPage');
+    cy.visit('http://it2810-30.idi.ntnu.no/project2/#/LoginPage');
     cy.get('[aria-label="Log in as admin"]').click();
     cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
 
-    cy.visit('http://localhost:5173/project2#/ExplorePage');
+    cy.visit('http://it2810-30.idi.ntnu.no/project2/#/ExplorePage');
 
   });
 

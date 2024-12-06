@@ -1,12 +1,12 @@
 describe('Filter DiaryCard.tsx-components based on continent and country', () => {
     beforeEach(() => {
         cy.viewport(1280, 720);
-        cy.visit('http://localhost:5173/project2#/LoginPage');
+        cy.visit('http://it2810-30.idi.ntnu.no/project2/#/LoginPage');
         cy.get('[aria-label="Log in as admin"]').click();
         cy.get('.MuiContainer-root > .MuiButtonBase-root').click();
-        cy.visit('http://localhost:5173/project2#/ExplorePage');
+        cy.visit('http://it2810-30.idi.ntnu.no/project2/#/ExplorePage');
 
-        cy.visit('http://localhost:5173/project2#/CreatePage');
+        cy.visit('http://it2810-30.idi.ntnu.no/project2/#/CreatePage');
         cy.get('.scrollArea > .MuiBox-root >').children().eq(1).type('Norway was amazing!');
       
         cy.get('.scrollArea > .MuiBox-root >')
@@ -33,9 +33,10 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
       });
 
     it('Filter diary entries based on a specific continent', () => {
-        cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
-        cy.get('.css-b7dj7n-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('#menu1 > .MuiPaper-root > .MuiList-root > :nth-child(3)').click()
+        cy.get('.MuiContainer-maxWidthLg > .MuiButton-text').click();
+        cy.get('.css-1wduhak > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click();
+        cy.get('#menu1 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+        
         cy.get('body').click();
         const children = cy.get('.MuiGrid2-container').should('exist').children();
         if (children.should('exist')) {
@@ -45,9 +46,9 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
     })
 
     it('Filter diary entries based on a specific country', () => {
-        cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
-        cy.get('.css-1nmizyo-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('.MuiList-root > :nth-child(134)').click()
+        cy.get('.MuiContainer-maxWidthLg > .MuiButton-text').click();
+        cy.get('.css-mwfhl0 > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
+        cy.get('#menu2 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click()
         const children = cy.get('.MuiGrid2-container').should('exist').children()
         if (children.should('exist')) {
             cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Country: Norway');
@@ -57,11 +58,13 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
 
 
     it('Filter based on a specific continent, then a specific country belonging to that continent', () => {
-        cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
-        cy.get('.css-b7dj7n-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('#menu1 > .MuiPaper-root > .MuiList-root > :nth-child(3)').click()
-        cy.get('.css-1nmizyo-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('.MuiList-root > :nth-child(35)').click()
+        cy.get('.MuiContainer-maxWidthLg > .MuiButton-text').click();
+        cy.get('.css-1wduhak > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click();
+        cy.get('#menu1 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+        
+        cy.get('.css-mwfhl0 > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
+        cy.get('#menu2 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click()
+      
         const children = cy.get('.MuiGrid2-container').should('exist').children();
         if (children.should('exist')) {
             cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Continent: Europe').and('contain.text', 'Country: Norway');
