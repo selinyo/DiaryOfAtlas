@@ -35,15 +35,15 @@ describe('Test filter button functionalities', () => {
   });
 
   test('Test if sorting button and its options appear', async () => {
-    const sortingBtn = screen.getByText('Sort by');
+    const sortingBtn = screen.getByText('Sorting');
     expect(sortingBtn).toBeDefined();
     expect(sortingBtn).toBeInTheDocument();
 
     await userEvent.click(sortingBtn);
-    const newest = screen.getByText('Newest diaries');
+    const newest = screen.getByText('Oldest to newest');
     expect(newest).toBeInTheDocument();
 
-    const oldest = screen.getByText('Oldest diaries');
+    const oldest = screen.getByText('Newest to oldest');
     expect(oldest).toBeInTheDocument();
   });
 });
