@@ -13,6 +13,7 @@ import { useQuery } from '@apollo/client';
 import { GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
+import ResetFilterButton from './ResetFilterButton.tsx';
 
 /**
  * FilterButton Component
@@ -161,6 +162,10 @@ export default function FilterButton() {
         </ListItem>
         <ListItem>
           <Typography>{country || 'No countries selected'}</Typography>
+        </ListItem>
+        <Divider />
+        <ListItem>
+          <ResetFilterButton />
         </ListItem>
       </List>
     </Box>

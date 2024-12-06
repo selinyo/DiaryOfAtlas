@@ -32,13 +32,21 @@ export default function Searchbar() {
   };
 
   return (
-    <Paper aria-label={"Searchbar"}
+    <Paper aria-label={"Searchbar, search after some keyword."}
       component="div"
       sx={{
+        '@media (min-width: 600px)' : {
+          p: '2px 4px',
+          display: 'flex',
+          alignItems: 'center',
+          width: '40vw',
+          margin: '2vh',
+          bgcolor: 'secondary.light',
+        },
         p: '2px 4px',
         display: 'flex',
         alignItems: 'center',
-        width: '90%',
+        width: '60vw',
         margin: '2vh',
         bgcolor: 'secondary.light',
       }}

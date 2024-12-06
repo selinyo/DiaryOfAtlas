@@ -3,7 +3,6 @@ import { Container, Typography } from '@mui/material';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 import FilterButton from '../components/Buttons/FilterButton.tsx';
 import SortingButton from '../components/Buttons/SortingButton.tsx';
-
 /**
  * ExplorePage takes components SortingButton,
  * filterButton, Searchbar and ExplorePageContents
@@ -27,8 +26,9 @@ export default function ExplorePage() {
         alignItems: 'center',
         minHeight: '100vh',
         width: '100vw',
-        margin: '0 auto',
+        margin: ' auto',
         overflowY: 'auto',
+        overflowX: 'hidden',
         padding: '20px',
         bgcolor: 'background.default',
       }}
@@ -39,9 +39,22 @@ export default function ExplorePage() {
       >
         Explore diaries written by different users:
       </Typography>
-      <Searchbar />
-      <SortingButton />
-      <FilterButton />
+      <Container  sx={{
+        '@media (min-width: 600px)' : {
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        },
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+        <Searchbar />
+        <SortingButton />
+        <FilterButton />
+      </Container>
       <ExplorePageContents />
     </Container>
   );

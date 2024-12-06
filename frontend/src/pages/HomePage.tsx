@@ -3,6 +3,8 @@ import { Box, Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
+import { useUserSettingsStore } from '../store/UserSettingsStore';
+
 /**
  * The `HomePage` file is the starting page of the application.
  * It contains the navbar like all other files, but also
@@ -12,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
  * @export
  */
 export default function HomePage() {
+  const { greenMode, isLoggedIn} = useUserSettingsStore();
   const navigate = useNavigate();
   return (
     <>
@@ -51,7 +54,7 @@ export default function HomePage() {
           <Button
             tabIndex={0} aria-label={"Explore content on site by pressing enter"}
             key={'Explore'}
-            onClick={() => navigate('/ExplorePage')}
+            onClick={isLoggedIn ? () => navigate('/ExplorePage') : () => navigate('/LoginPage')}
             sx={{
               backgroundColor: 'primary.main',
               '&:hover': {
@@ -77,8 +80,8 @@ export default function HomePage() {
           tabIndex={0}
           aria-label={"Picture of woman smiling sunny on homepage"}
           component={'img'}
-          src={hijabigworl}
-          alt={'Zeynep Uluc, September 3rd, 2024'}
+          src={greenMode ? '' : hijabigworl}
+          alt={greenMode ? '' : 'Zeynep Uluc, September 3rd, 2024'}
           sx={{
             display: 'flex',
             '@media (max-width: 780px)': {

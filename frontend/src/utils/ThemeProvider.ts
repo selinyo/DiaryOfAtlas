@@ -35,19 +35,19 @@ export const theme = createTheme({
     dark: {
       palette: {
         primary: {
-          main: '#275C62',
-          dark: '#264653',
-          light: '#298880',
+          main: '#1d3d42',
+          dark: '#253438',
+          light: '#1f4441',
           contrastText: '#efefef',
         },
         secondary: {
           main: '#253b39',
-          dark: '#287271',
-          light: '#2A9D8F',
+          dark: '#1a3134',
+          light: '#1f423e',
           contrastText: '#efefef',
         },
         background: {
-          default: '#298880',
+          default: '#1c2f2e',
         },
       },
     },

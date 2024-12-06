@@ -34,7 +34,7 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
       <Box aria-label="Diary information" sx={{ padding: 0, width: '100vw', textAlign: 'center', overflowX: 'hidden' }}>
         <Box
           tabIndex={0}
-          aria-label={"Image of diary"}
+          aria-label={"Image of the destination"}
           component="img"
           src={diary.img!}
           alt={diary.title}
@@ -48,13 +48,13 @@ export default function TravelDiaryInfo({ diary }: { diary: Diary }) {
           <Typography tabIndex={0} variant="h4" aria-label={"Diary title"} sx={{ marginTop: 2 }}>
             {diary.title}
           </Typography>
-          <Typography tabIndex={0} variant="h5" aria-label={"User"} sx={{ marginY: 1 }}>
+          <Typography tabIndex={0} variant="h5" aria-label={"Author of the diary"} sx={{ marginY: 1 }}>
             Written by: {diary.username}
           </Typography>
-          <Typography tabIndex={0} variant="body1" aria-label={"Date created"} sx={{ color: 'text.primary', marginBottom: 2 }}>
+          <Typography tabIndex={0} variant="body1" aria-label={"Date the diary was created"} sx={{ color: 'text.primary', marginBottom: 2 }}>
             Time the diary was created:   {createdAt.toDateString()}
           </Typography>
-          <Typography tabIndex={0} variant="body1" aria-label={"Date updated"} sx={{ color: 'text.primary', marginBottom: 2 }}>
+          <Typography tabIndex={0} variant="body1" aria-label={"Date the diary was last updated"} sx={{ color: 'text.primary', marginBottom: 2 }}>
             Time the diary was updated:   {updatedAt.toDateString()}
           </Typography>
           <br />

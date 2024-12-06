@@ -1,6 +1,9 @@
 it('Create Diary', () => {
-  cy.visit('http://localhost:5173/project2#/CreatePage');
+  cy.visit('http://localhost:5173/project2#/LoginPage');
+  cy.get('[aria-label="Log in as admin"]').click();
+  cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
 
+  cy.visit('http://localhost:5173/project2#/CreatePage');
   cy.get('.scrollArea > .MuiBox-root >').children().eq(1).type('Norway was amazing!');
 
   cy.get('.scrollArea > .MuiBox-root >')
@@ -19,7 +22,7 @@ it('Create Diary', () => {
 
   cy.get('.scrollArea > .MuiBox-root >')
     .children()
-    .eq(8)
+    .eq(7)
     .should('exist')
     .type('Norway was such a beatiful country and met a lof of cool people!');
 
@@ -31,31 +34,28 @@ it('Create Diary', () => {
 
   cy.get('.css-1t6c9ts > #Explore').should('exist').should('have.text', 'Explore').click();
 
-  cy.get(':nth-child(1) > .MuiPaper-root > .css-bl6pml-MuiTypography-root').should('have.text', 'Norway was amazing!');
+  cy.get('.MuiGrid2-container > :nth-child(1) > .MuiPaper-root').should('contain.text', 'Norway was amazing!');
 
   cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="edit diary"]').should('exist').click();
 
   cy.get('.MuiDialogContent-root')
     .children()
     .eq(1)
-    .should('exist')
     .click()
+    .focused()
+    .clear()
     .type('New Norway trip title, it was still good!{enter}');
 
-  cy.get(':nth-child(1) > .MuiPaper-root > .css-bl6pml-MuiTypography-root').should(
-    'have.text',
+  cy.get('.MuiGrid2-container > :nth-child(1) > .MuiPaper-root').should(
+    'contain.text',
     'New Norway trip title, it was still good!',
   );
 
-  cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="delete diary"]').should('exist').click();
+  cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="Delete current Diary"]').should('exist').click();
 
   cy.wait(1000);
 
-  cy.get(':nth-child(2) > .MuiPaper-root > .MuiCardActions-root > [aria-label="edit diary"]').click();
-
-  cy.get('.MuiDialogContent-root').children().eq(1).should('exist').click().type('{enter}');
-
-  cy.get(':nth-child(1) > .MuiPaper-root > .css-bl6pml-MuiTypography-root').should(
+  cy.get('.MuiGrid2-container').children().should(
     'not.have.text',
     'New Norway trip title, it was still good!',
   );

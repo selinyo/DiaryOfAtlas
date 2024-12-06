@@ -18,6 +18,9 @@ import CreateIcon from '@mui/icons-material/Create';
 //@ts-expect-error The Icon is found, but it says it isn't
 import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import GreenModeButton from './Buttons/GreenModeButton';
+import LoginButton from './Buttons/LoginButton';
+import { useUserSettingsStore } from '../store/UserSettingsStore';
 
 /**
  * The Object allows a fast and local rendering of different menu items
@@ -39,6 +42,7 @@ const pages = [
  * @component
  */
 function Navbar() {
+  const { isLoggedIn } = useUserSettingsStore();
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
 
@@ -58,7 +62,6 @@ function Navbar() {
   const handleModeSwitch = () => {
     if (mode == 'light') {
       setMode('dark');
-
       document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(-1, 1);  margin-right: 1;")
     } else {
       setMode('light');
@@ -72,6 +75,16 @@ function Navbar() {
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
+
+  const handleCloseMenuAfterNavigation = (path: string) => {
+    handleCloseNavMenu();
+    navigate(path);
+  }
+
+  const handleCloseMenuUnlogged = () => {
+    handleCloseNavMenu();
+    navigate('/LoginPage');
+  }
 
   /**
    * useColorScheme to implement the ThemeProvider.ts file
@@ -169,7 +182,7 @@ function Navbar() {
                 const Icon = page.icon;
                 return (
                   <MenuItem aria-label={`Go to ${page.label} page`}
-                            key={page.label} onClick={() => navigate(page.path)}>
+                            key={page.label} onClick={isLoggedIn ? () => handleCloseMenuAfterNavigation(page.path) : () => handleCloseMenuUnlogged()}>
                     <Icon aria-hidden={true}
                           sx={{
                             margin: '0'
@@ -224,7 +237,7 @@ function Navbar() {
                   id={page.label}
                   key={page.label}
                   aria-label={`Go to ${page.label} page`}
-                  onClick={() => navigate(page.path)}
+                  onClick={isLoggedIn ? () => navigate(page.path) : () => navigate('/LoginPage')}
                   sx={{ my: 2, color: 'inherit', display: 'block' }}
                 >
                   <Icon aria-hidden={true} />
@@ -239,6 +252,10 @@ function Navbar() {
             key={"COLORMODEBUTTON"} id={"COLORMODEBUTTON"} aria-label={"Lightmode or Darkmode Button"} onClick={handleModeSwitch}>
             <ContrastIcon sx={{ color: 'secondary.light'}} aria-hidden={true} />
           </Button>
+
+          <GreenModeButton />
+          <LoginButton />
+          
         </Toolbar>
     </AppBar>
   );

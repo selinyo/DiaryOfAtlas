@@ -1,12 +1,22 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import HomePage from '../../pages/HomePage';
 import { userEvent } from '@testing-library/user-event';
 import ExplorePage from '../../pages/ExplorePage';
 import { MockedProvider } from '@apollo/client/testing';
 import jest from 'jest-mock';
+import { useUserSettingsStore } from '../../store/UserSettingsStore';
+
+vi.mock('../../store/UserSettingsStore', async () => {
+  const mockedState = {
+    isLoggedIn: true,
+  }
+  const mockedStore = () => mockedState;
+  mockedStore.getState = () => mockedState;
+  return {useUserSettingsStore: mockedStore};
+})
 
 describe('Testing HomePage.tsx rendering and button functionality', () => {
   beforeEach(() => {
