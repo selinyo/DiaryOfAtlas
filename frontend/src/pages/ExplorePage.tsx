@@ -26,8 +26,9 @@ export default function ExplorePage() {
         alignItems: 'center',
         minHeight: '100vh',
         width: '100vw',
-        margin: '0 auto',
+        margin: ' auto',
         overflowY: 'auto',
+        overflowX: 'hidden',
         padding: '20px',
         bgcolor: 'background.default',
       }}
