@@ -10,6 +10,7 @@ type userState = {
 
 
     isLoggedIn: boolean;
+
 }
 
 type userAction = {
