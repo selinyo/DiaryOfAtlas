@@ -3,8 +3,6 @@ import { Container, Typography } from '@mui/material';
 import Searchbar from '../components/Buttons/Searchbar.tsx';
 import FilterButton from '../components/Buttons/FilterButton.tsx';
 import SortingButton from '../components/Buttons/SortingButton.tsx';
-import ResetFilterButton from '../components/Buttons/ResetFilterButton.tsx';
-
 /**
  * ExplorePage takes components SortingButton,
  * filterButton, Searchbar and ExplorePageContents
@@ -43,7 +41,6 @@ export default function ExplorePage() {
       <Searchbar />
       <SortingButton />
       <FilterButton />
-      <ResetFilterButton />
       <ExplorePageContents />
     </Container>
   );
