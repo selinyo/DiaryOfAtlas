@@ -20,6 +20,8 @@ export default function ResetFilterButton () {
         setCountry('');
         setContinent('');
         setOffset(0);
+        localStorage.setItem("country", "");
+        localStorage.setItem("continent", "");
     }
     
     return (
