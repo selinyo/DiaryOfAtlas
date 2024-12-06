@@ -11,6 +11,7 @@ import { UpdateButton } from './Buttons/UpdateButton.tsx';
 import FavoriteButton from './Buttons/FavoriteButton.tsx';
 import { Box } from '@mui/material';
 
+
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
  * country, continent, and an image. You can also add it to your own favorites via
@@ -27,10 +28,12 @@ export default function DiaryCard({
   destination,
   onFavoriteChanged,
   desktop,
+  showDeleteButton = true, 
 }: {
   destination: Diary;
   onFavoriteChanged?: () => void;
   desktop?: boolean;
+  showDeleteButton?: boolean;
 }) {
   const navigate = useNavigate();
 
@@ -128,7 +131,7 @@ export default function DiaryCard({
               <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
-            <DeleteButton diary={destination} />
+            {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>
       ) : (
@@ -202,7 +205,7 @@ export default function DiaryCard({
               <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             </Box>
             <UpdateButton diaryId={JSON.stringify(destination._id)} />
-            <DeleteButton diary={destination} />
+            {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>
       )}

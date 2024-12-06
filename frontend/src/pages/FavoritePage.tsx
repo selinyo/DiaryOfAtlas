@@ -5,6 +5,7 @@ import { Diary } from '../models/ApiSchema.ts';
 import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
 import { useFavoriteStore } from '../store/FavoriteStore.ts';
+import { useFilterStore } from '../store/DiariesChangeStore.ts';
 
 /**
  * FavoritePage takes is similar to ExplorePage with
@@ -18,17 +19,19 @@ import { useFavoriteStore } from '../store/FavoriteStore.ts';
 export default function FavoritePage() {
   const matches = useMediaQuery('(min-width:600px)');
   const {favorites, setFavorites} = useFavoriteStore();
-  const { data: data} = useQuery(GET_DIARIES_BY_ID, {
+  const {diaries} = useFilterStore();
+  const { data: data } = useQuery(GET_DIARIES_BY_ID, {
     variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!)},
     fetchPolicy: "network-only"
   });
 
   useEffect(() => {
     if (data) {
-      setFavorites(data.getDiariesById);
+      setFavorites(data.getDiariesById || []);
     } 
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, favorites]);
+  }, [data, favorites, diaries]);
 
   return (
     <Container
@@ -65,13 +68,13 @@ export default function FavoritePage() {
             favorites.map((diary: Diary) => {
               return (
                 <Grid2
-                  key={diary.id}
+                  key={JSON.stringify(diary._id)}
                   sx={{
                     display: 'flex',
                     flexDirection: 'column'
                   }}
                 >
-                  <DiaryCard destination={diary} desktop={matches} />
+                  <DiaryCard showDeleteButton={false} destination={diary} desktop={matches} />
                 </Grid2>
               );
             })

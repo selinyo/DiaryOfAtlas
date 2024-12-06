@@ -33,9 +33,8 @@ export default function FilterButton() {
   });
   const continents: string[] = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica'];
   // Gets the state from the global state management for filtering.
-  const { country, setCountry } = useFilterStore();
+  const { country, setCountry, setOffset } = useFilterStore();
   const { continent, setContinent } = useFilterStore();
-  const { setOffset } = useFilterStore();
 
   /**
    * Handles filter changes, and updates the global state accordingly.
@@ -47,7 +46,10 @@ export default function FilterButton() {
   const handleFilterChange = (newCountry: string, newContinent: string) => {
     setContinent(newContinent);
     setCountry(newCountry);
+    localStorage.setItem('continent', newContinent);
+    localStorage.setItem('country', newCountry);
     setOffset(0);
+    localStorage.setItem("offset", JSON.stringify(0));
   };
 
   // State management for toggling the drawer

@@ -1,8 +1,8 @@
 import { useLazyQuery } from '@apollo/client';
 import { SEARCH_FOR_DIARIES } from '../api/apolloQueries';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Diary } from '../models/ApiSchema';
-import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
+import { Box, CircularProgress, Container, Grid2, Typography, useMediaQuery } from '@mui/material';
 import DiaryCard from '../components/DiaryCard.tsx';
 import { useDebounce } from 'use-debounce';
 import { useFilterStore } from '../store/DiariesChangeStore';
@@ -25,21 +25,11 @@ const ExplorePageContents = () => {
    * based on differing input such as filtering, sorting, searching, pageination.
    * @const
    * */
-  const { diaries, setDiaries} = useFilterStore();
-
-  const { country } = useFilterStore();
-
-  const { continent } = useFilterStore();
-
-  const { searchTerm } = useFilterStore();
-
-  const { offset, setOffset } = useFilterStore();
-
-  const { sorting } = useFilterStore();
+  const { diaries, setDiaries, country, continent, searchTerm, offset, setOffset, sorting } = useFilterStore();
 
   const { favorites } = useFavoriteStore();
 
-  let currentRef = useRef<HTMLDivElement | null>(null)
+  let currentRef = useRef<HTMLDivElement | null>(null);
   /**
    * Matches here is to see what kind of viewport the user has, and allows the application to render components differently based on that.
    * There is different DiaryCards for the mobile version and the desktop version.
@@ -73,10 +63,10 @@ const ExplorePageContents = () => {
    * @useLazyQuery getDiariesSearch()
    * */
   const [getDiariesSearch, { data: data, loading: loading, error: error }] = useLazyQuery(SEARCH_FOR_DIARIES, {
-    variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent},
+    variables: { searchTerm: debounceTerm, offset: offset, sorting, country: country, continent: continent },
     fetchPolicy: 'network-only',
   });
-  
+
   /**
    * The useEffect is used to call the function getDiariesSearch whenever
    * one of the different depndencies will change state, allowing it to dynamically
@@ -95,15 +85,14 @@ const ExplorePageContents = () => {
    * then if offset is at 0, this will mean that you can change the whole of
    * Diaries[] without fear of losing and previously stored diaries,
    * otherwise you simply add it onto the already existing diaries.
-   * Also using addedDiaryIds to ensure pagination does not make duplicates 
+   * Also using addedDiaryIds to ensure pagination does not make duplicates
    * on rerenders with offset kept
    * @useEffect Data
    * */
-  const addedDiaryIds = useRef(new Set(diaries.map((diary) => diary._id))); 
+  const addedDiaryIds = useRef(new Set(diaries.map((diary) => diary._id)));
   useEffect(() => {
     if (data?.getDiariesSearch) {
       const newDiaries = data.getDiariesSearch.result;
-
       if (offset === 0) {
         setDiaries(newDiaries);
         addedDiaryIds.current = new Set(newDiaries.map((diary: { _id: ObjectId }) => diary._id));
@@ -115,12 +104,49 @@ const ExplorePageContents = () => {
           }
           return false;
         });
-
         setDiaries([...diaries, ...uniqueNewDiaries]);
       }
     }
   }, [data, offset]);
 
+  /**
+   * State and effect to manage the visibility of the loading spinner based on the `loading` state
+   * and the fetched data. It tracks when data is loading, when the maximum number of results is reached,
+   * and automatically hides the loading spinner after a timeout when everything is loaded.
+   *
+   * @state showLoading - Boolean state indicating whether the loading spinner should be visible.
+   * @state setShowLoading - Function to update the visibility of the loading spinner.
+   *
+   * @effect The effect triggers whenever the `loading` state, `data.getDiariesSearch.result`,
+   * and `data.getDiariesSearch.max` change.
+   * - When `loading` is true, the spinner is shown.
+   * - If `loading` is false, the effect checks if the maximum number of results has been reached
+   *   and hides the spinner if so.
+   * - A timeout of 1000ms is set to hide the spinner after data has finished loading.
+   *
+   * @returns {void} - This effect does not return anything. It manages the loading spinner visibility.
+   */
+
+  const [showLoading, setShowLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (loading) {
+      setShowLoading(true);
+    }
+
+    if (!loading) {
+      const maxLengthReached = data?.getDiariesSearch?.result.length === data?.getDiariesSearch?.max;
+      if (maxLengthReached) {
+        setShowLoading(false);
+      }
+
+      const loadingTimeout = setTimeout(() => {
+        setShowLoading(false);
+      }, 1000);
+
+      return () => clearTimeout(loadingTimeout);
+    }
+  }, [loading, data?.getDiariesSearch?.result, data?.getDiariesSearch?.max]);
   /**
    * This useEffect is made to handle the IntersectionObserver, where it simply
    * checks if you are viewing the invisible DIV element at the bottom of the page
@@ -131,12 +157,17 @@ const ExplorePageContents = () => {
    * a different search or a different filter/sorting.
    * @useEffect [loading, error, data]
    * */
+
+  let debounceTimeout: string | number | NodeJS.Timeout | undefined;
   useEffect(() => {
-    if (loading || error) return;
+    if (error) return;
     const observerInstance = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && data?.getDiariesSearch.result.length){
-          setOffset(offset + 3); // Load more data
+        if (entry.isIntersecting && data?.getDiariesSearch.result.length) {
+          clearTimeout(debounceTimeout);
+          debounceTimeout = setTimeout(() => {
+            setOffset(offset + 3); // Load more data by increasing the offset
+          }, 300);
         }
       });
     });
@@ -173,14 +204,17 @@ const ExplorePageContents = () => {
    */
 
   return (
-    <Container maxWidth="xl" aria-label={"Explore Page Content, Click on different cards to get to them"}>
-      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {data?.getDiariesSearch.max}</Typography>
+    <Container maxWidth="xl" aria-label={'Explore Page Content, Click on different cards to get to them'}>
+      <Typography aria-label={'Counter'}>
+        {' '}
+        Showing {diaries.length} of total {data?.getDiariesSearch.max}
+      </Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {
             return (
               <Grid2
-                key={diary.id}
+                key={JSON.stringify(diary._id)}
                 sx={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -194,6 +228,11 @@ const ExplorePageContents = () => {
           <Typography>No diaries available.</Typography>
         )}
       </Grid2>
+      {(loading || showLoading) && (
+        <Box display="flex" justifyContent="center" mt={10}>
+          <CircularProgress />
+        </Box>
+      )}
       <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />
     </Container>
   );
