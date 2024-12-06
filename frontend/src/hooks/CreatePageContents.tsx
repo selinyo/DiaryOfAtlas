@@ -117,6 +117,8 @@ function CreatePageContents() {
         component="form"
         onSubmit={handleCreateDiary}
         sx={{
+          border: 'solid 5px',
+          borderColor: 'secondary.light',
           width: '70vw',
           height: '100vh',
           margin: 'auto',

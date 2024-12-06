@@ -76,7 +76,7 @@ export default function DiaryCard({
             '&:hover': {
               ...(greenMode ? {bgcolor: 'primary.dark',} 
                 : 
-                {transform: 'scale(1.1)',
+                {transform: 'scale(1.05)',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             })
             },
@@ -169,7 +169,7 @@ export default function DiaryCard({
             borderRadius: '10px',
             transition: 'transform 0.2s ease',
             '&:hover': {
-              transform: 'scale(1.1)',
+              transform: 'scale(1.05)',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
             },
           }}

@@ -229,7 +229,7 @@ const ExplorePageContents = () => {
       </Grid2>
       {(loading || showLoading) && (
         <Box display="flex" justifyContent="center" mt={10}>
-          <CircularProgress />
+          <CircularProgress sx={{color: 'primary.contrastText'}} />
         </Box>
       )}
       <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />

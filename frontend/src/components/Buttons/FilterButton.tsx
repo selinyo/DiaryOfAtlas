@@ -10,7 +10,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import { Menu, MenuItem, Typography } from '@mui/material';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useQuery } from '@apollo/client';
-import { GET_COUNTRIES } from '../../api/apolloQueries';
+import { GET_COUNTRIES, SEARCH_FOR_DIARIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 import ResetFilterButton from './ResetFilterButton.tsx';
@@ -56,7 +56,10 @@ export default function FilterButton() {
   // State management for toggling the drawer
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   // GraphQL query for fetching data that matches the filter criteria.
-  const { loading, error: queryError, data } = useQuery(GET_COUNTRIES);
+  const { loading, error: queryError, data: countryData } = useQuery(GET_COUNTRIES);
+  const { data, loading: loadingData } = useQuery(SEARCH_FOR_DIARIES, {
+    fetchPolicy: 'network-only',
+  });
 
   if (loading) return <p>Loading...</p>;
   if (queryError) return <p>Error: {queryError.message}</p>;
@@ -68,8 +71,29 @@ export default function FilterButton() {
 
   // Filters the query response based on chosen continent.
   const filteredCountries = continent
-    ? data?.getCountries.filter((countryItem: Country) => countryItem.Continent === continent)
-    : data?.getCountries;
+    ? countryData?.getCountries.filter((countryItem: Country) => countryItem.Continent === continent)
+    : countryData?.getCountries;
+
+
+  const filterableContinents: Set<string> = new Set<string>();
+  const filterContinent: string[] = []
+  if (loadingData) { return "Loading"; }
+  else {
+    const values = Object.values(data?.getDiariesSearch?.result)
+    values.map((value: any) => { filterableContinents.add(value.continent) })
+    filterableContinents.forEach((value: any) => filterContinent.push(value))
+    console.log(filterContinent)
+  }
+
+  const filterableCountries: Set<string> = new Set<string>();
+  const filterCountries: string[] = []
+  if (loadingData) { return "Loading"; }
+  else {
+    const values = Object.values(data?.getDiariesSearch?.result)
+    values.map((value: any) => { filterableCountries.add(value.country) })
+    filterableCountries.forEach((value: any) => filterCountries.push(value))
+    console.log(filterCountries)
+  }
 
   // Closes all dropdown menus and the drawer.
   const handleClose = () => {
@@ -86,7 +110,7 @@ export default function FilterButton() {
   const continentOpen = Boolean(anchorEl.continent);
 
   const list = () => (
-    <Box color={"inherit"} sx={{ width: 250 , color: "text.primary", }} role="presentation">
+    <Box color={"inherit"} sx={{ width: 250, color: "text.primary", }} role="presentation">
       <List>
         <ListItem>
           <Typography variant="h6">Filter by a continent:</Typography>
@@ -107,18 +131,32 @@ export default function FilterButton() {
             </ListItemIcon>
           </ListItemButton>
           <Menu id="menu1" anchorEl={anchorEl.continent} open={continentOpen} onClose={handleClose}>
-            {continents.map((continentItem: string) => (
-              <MenuItem
-                key={continentItem}
-                selected={continent === continentItem}
-                onClick={() => {
-                  handleFilterChange(country! ? '' : country!, continent === continentItem ? '' : continentItem);
-                  setAnchorEl({ ...anchorEl, continent: null });
-                }}
-              >
-                {continentItem}
-              </MenuItem>
-            ))}
+            {continents.map((continentItem: string) => {
+              return (
+                filterContinent.includes(continentItem) ?
+                  (<MenuItem
+                    key={continentItem}
+                    selected={continent === continentItem}
+                    onClick={() => {
+                      handleFilterChange(country! ? '' : country!, continent === continentItem ? '' : continentItem);
+                      setAnchorEl({ ...anchorEl, continent: null });
+                    }}
+                  >
+                    {continentItem}
+                  </MenuItem>)
+                  : (<MenuItem
+                    key={continentItem}
+                    selected={continent === continentItem}
+                    disabled
+                    onClick={() => {
+                      handleFilterChange(country! ? '' : country!, continent === continentItem ? '' : continentItem);
+                      setAnchorEl({ ...anchorEl, continent: null });
+                    }}
+                  >
+                    {continentItem}
+                  </MenuItem>))
+            }
+            )}
           </Menu>
         </ListItem>
         <ListItem>
@@ -126,7 +164,7 @@ export default function FilterButton() {
         </ListItem>
       </List>
       <Divider />
-      <List sx={{color:"inherit"}} >
+      <List sx={{ color: "inherit" }} >
         <ListItem>
           <Typography variant="h6">Filter by countries:</Typography>
         </ListItem>
@@ -145,19 +183,35 @@ export default function FilterButton() {
               </Button>
             </ListItemIcon>
           </ListItemButton>
+
           <Menu id="menu2" anchorEl={anchorEl.country} open={countryOpen} onClose={handleClose}>
-            {filteredCountries.map((countryItem: Country) => (
-              <MenuItem
-                key={countryItem.Country}
-                selected={country === countryItem.Country}
-                onClick={() => {
-                  handleFilterChange(country == countryItem.Country ? '' : countryItem.Country, continent!);
-                  setAnchorEl({ ...anchorEl, country: null });
-                }}
-              >
-                {countryItem.Country}
-              </MenuItem>
-            ))}
+       
+            {filteredCountries.map((countryItem: Country) => {
+              return (
+                filterCountries.includes(countryItem.Country) ?
+                  (<MenuItem
+                    key={countryItem.Country}
+                    selected={country === countryItem.Country}
+                    onClick={() => {
+                      handleFilterChange(country == countryItem.Country ? '' : countryItem.Country, continent!);
+                      setAnchorEl({ ...anchorEl, country: null });
+
+                    }}
+                  >
+                    {countryItem.Country}
+                  </MenuItem>)
+                  :  (<MenuItem
+                    key={countryItem.Country}
+                    selected={country === countryItem.Country}
+                    disabled
+                    onClick={() => {
+                      handleFilterChange(country == countryItem.Country ? '' : countryItem.Country, continent!);
+                      setAnchorEl({ ...anchorEl, country: null });
+                    }}
+                  >
+                    {countryItem.Country}
+                  </MenuItem>))
+            })}
           </Menu>
         </ListItem>
         <ListItem>
@@ -173,8 +227,8 @@ export default function FilterButton() {
 
   return (
     <>
-      <Button sx={{color:"text.primary"}} aria-label={"Filter Button, Enter to Activate"} onClick={() => setDrawerOpen(true)}>FILTERS</Button>
-      <SwipeableDrawer sx={{color:"text.primary"}} anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
+      <Button sx={{ color: "text.primary" }} aria-label={"Filter Button, Enter to Activate"} onClick={() => setDrawerOpen(true)}>FILTERS</Button>
+      <SwipeableDrawer sx={{ color: "text.primary" }} anchor="left" onOpen={handleOpen} open={drawerOpen} onClose={handleClose}>
         {list()}
       </SwipeableDrawer>
     </>
