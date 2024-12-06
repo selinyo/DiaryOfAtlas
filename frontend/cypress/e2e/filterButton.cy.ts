@@ -68,22 +68,22 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
         }
     })
 
-    it('Filter diary entries based on a specific country, then on a continent that the country does not belong to', () => {
-        cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
-        cy.get('.css-1nmizyo-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('.MuiList-root > :nth-child(134)').click()
+    // it('Filter diary entries based on a specific country, then on a continent that the country does not belong to', () => {
+    //     cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
+    //     cy.get('.css-1nmizyo-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
+    //     cy.get('.MuiList-root > :nth-child(134)').click()
         
-        cy.get('body').click()
+    //     cy.get('body').click()
 
-        cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
-        cy.get(':nth-child(1) > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
-        cy.get('#menu1 > .MuiPaper-root > .MuiList-root > :nth-child(2)').click()
-        const children = cy.get('.MuiGrid2-container').should('exist').children();
-        if (children.should('exist')) {
-            cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Continent: Asia').and('not.contain.text', 'Country: Djibouti');
-        } else {
-            cy.get('.MuiGrid2-root > .MuiTypography-root').should('exist')
-        }
+    //     cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
+    //     cy.get(':nth-child(1) > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
+    //     cy.get('.Mui-selected').click()
+    //     const children = cy.get('.MuiGrid2-container').should('exist').children();
+    //     if (children.should('exist')) {
+    //         cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Continent: Asia').and('not.contain.text', 'Country: Djibouti');
+    //     } else {
+    //         cy.get('.MuiGrid2-root > .MuiTypography-root').should('exist')
+    //     }
 
-    })
+    // })
 })

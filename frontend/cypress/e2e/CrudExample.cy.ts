@@ -44,11 +44,11 @@ it('Create Diary', () => {
     .click()
     .focused()
     .clear()
-    .type('New Norway trip title, it was still good!{enter}');
+    .type('New Norway trip title{enter}');
 
   cy.get('.MuiGrid2-container > :nth-child(1) > .MuiPaper-root').should(
     'contain.text',
-    'New Norway trip title, it was still good!',
+    'New Norway trip title',
   );
 
   cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="Delete current Diary"]').should('exist').click();
@@ -57,6 +57,6 @@ it('Create Diary', () => {
 
   cy.get('.MuiGrid2-container').children().should(
     'not.have.text',
-    'New Norway trip title, it was still good!',
+    'New Norway trip title',
   );
 });
