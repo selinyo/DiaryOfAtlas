@@ -3,7 +3,7 @@ describe('Test the responsiveness of the application', () => {
       cy.viewport(1280, 720);
       cy.visit('http://localhost:5173/project2#/ExplorePage');
       cy.get('[aria-label="Log in as admin"]').click();
-      cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click()
+      cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
     });
 
     it('Check that the buttons in the navbar turns into a hamburger menu, and check that the menu works', () => {

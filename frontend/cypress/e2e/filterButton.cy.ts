@@ -3,7 +3,7 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
         cy.viewport(1280, 720);
         cy.visit('http://localhost:5173/project2#/LoginPage');
         cy.get('[aria-label="Log in as admin"]').click();
-        cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click();
+        cy.get('.MuiContainer-root > .MuiButtonBase-root').click();
         cy.visit('http://localhost:5173/project2#/ExplorePage');
 
         cy.visit('http://localhost:5173/project2#/CreatePage');

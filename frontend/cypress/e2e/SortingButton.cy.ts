@@ -3,7 +3,7 @@ describe('Test Searchbar.tsx functionalities', () => {
     cy.viewport(1280, 720);
     cy.visit('http://localhost:5173/project2#/ExplorePage');
     cy.get('[aria-label="Log in as admin"]').click();
-    cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click()
+    cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
   });
 
   it('Sort diaries based on newest entries', () => {

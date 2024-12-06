@@ -161,6 +161,7 @@ export default function FilterButton() {
         <ListItem>
           <Typography>{country || 'No countries selected'}</Typography>
         </ListItem>
+        <Divider />
         <ListItem>
           <ResetFilterButton />
         </ListItem>

@@ -171,7 +171,7 @@ const ExplorePageContents = () => {
 
   return (
     <Container maxWidth="xl" aria-label={"Explore Page Content, Click on different cards to get to them"}>
-      <Typography aria-label={"Counter"}> Showing {diaries.length} of total {data?.getDiariesSearch.max}</Typography>
+      <Typography aria-label={"Counter"} sx={{color: "primary.contrastText", padding: 2, margin: 'auto', textAlign: 'center'}}> Showing {diaries.length} of total {data?.getDiariesSearch.max}</Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
         {diaries.length > 0 ? (
           diaries.map((diary: Diary) => {

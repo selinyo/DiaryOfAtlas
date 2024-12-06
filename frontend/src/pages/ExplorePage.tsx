@@ -38,9 +38,22 @@ export default function ExplorePage() {
       >
         Explore diaries written by different users:
       </Typography>
-      <Searchbar />
-      <SortingButton />
-      <FilterButton />
+      <Container  sx={{
+        '@media (min-width: 600px)' : {
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        },
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+        <Searchbar />
+        <SortingButton />
+        <FilterButton />
+      </Container>
       <ExplorePageContents />
     </Container>
   );

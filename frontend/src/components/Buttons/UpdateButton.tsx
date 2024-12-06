@@ -136,9 +136,9 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
             aria-label={'Diary description'}
           />
         </DialogContent>
-        <DialogActions sx={{ color: 'inherit' }}>
-          <Button onClick={handleClose} aria-label={'Cancel editing'}>Cancel</Button>
-          <Button type="submit" aria-label={'Save changes made to the diary'}>Save changes</Button>
+        <DialogActions>
+          <Button sx={{ color: 'primary.contrastText' }} onClick={handleClose} aria-label={'Cancel editing'}>Cancel</Button>
+          <Button sx={{ color: 'primary.contrastText' }} type="submit" aria-label={'Save changes made to the diary'}>Save changes</Button>
         </DialogActions>
       </Dialog>
     </>

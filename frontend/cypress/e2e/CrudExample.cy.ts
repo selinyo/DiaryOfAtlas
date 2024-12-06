@@ -1,7 +1,7 @@
 it('Create Diary', () => {
   cy.visit('http://localhost:5173/project2#/LoginPage');
   cy.get('[aria-label="Log in as admin"]').click();
-  cy.get('.css-afhea4-MuiButtonBase-root-MuiButton-root').click()
+  cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
 
   cy.visit('http://localhost:5173/project2#/CreatePage');
   cy.get('.scrollArea > .MuiBox-root >').children().eq(1).type('Norway was amazing!');

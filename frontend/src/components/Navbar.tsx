@@ -62,7 +62,6 @@ function Navbar() {
   const handleModeSwitch = () => {
     if (mode == 'light') {
       setMode('dark');
-
       document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(-1, 1);  margin-right: 1;")
     } else {
       setMode('light');
@@ -256,12 +255,7 @@ function Navbar() {
 
           <GreenModeButton />
           <LoginButton />
-          <Box
-            sx={{
-              bgcolor: 'inherit',
-              flexGrow: 0,
-            }}
-          ></Box>
+          
         </Toolbar>
     </AppBar>
   );

@@ -23,7 +23,7 @@ export default function ResetFilterButton () {
     }
     
     return (
-        <Button onClick={handleReset} aria-label={'Remove filters'}>
+        <Button sx={{ color: 'primary.contrastText', '&:hover': {bgcolor: 'primary.dark'} }} onClick={handleReset} aria-label={'Remove filters'}>
             <Typography>
                 Remove filters
             </Typography>

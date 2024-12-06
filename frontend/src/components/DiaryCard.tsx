@@ -66,7 +66,7 @@ export default function DiaryCard({
             textAlign: 'center',
             width: '20rem',
             borderRadius: '10px',
-            height: '50vh',
+            
             cursor: 'pointer',
             transition: 'transform 0.2s ease',
             '&:hover': {

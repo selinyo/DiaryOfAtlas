@@ -45,7 +45,7 @@ export default function LoginButton() {
     return (
         <>
         {isLoggedIn ?
-            <IconButton onClick={handleLogout} aria-label={'Log out as admin'}>
+            <IconButton sx={{mr: 2}} onClick={handleLogout} aria-label={'Log out as admin'}>
                 <LogoutIcon />
             </IconButton>
             :
