@@ -58,7 +58,6 @@ export default function FilterButton() {
   // GraphQL query for fetching data that matches the filter criteria.
   const { loading, error: queryError, data: countryData } = useQuery(GET_COUNTRIES);
   const { data, loading: loadingData } = useQuery(GET_ALL_DIARIES, {
-    
     fetchPolicy: 'network-only',
   });
 
@@ -82,13 +81,11 @@ export default function FilterButton() {
     return 'Loading';
   } else {
     try {
-      const values = Object.values(data?.getAllDiaries?.result);
-      console.log(values)
+      const values = Object.values(data?.getAllDiaries);
       values.map((value: any) => {
         filterableContinents.add(value.continent);
       });
       filterableContinents.forEach((value: any) => filterContinent.push(value));
-      console.log(values);
     } catch (e) {
       console.error(e);
     }
@@ -100,7 +97,7 @@ export default function FilterButton() {
     return 'Loading';
   } else {
     try {
-      const values = Object.values(data?.getAllDiaries?.result);
+      const values = Object.values(data?.getAllDiaries);
       values.map((value: any) => {
         filterableCountries.add(value.country);
       });

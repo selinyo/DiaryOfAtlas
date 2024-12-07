@@ -41,20 +41,12 @@ export const GET_DIARIES_BY_ID = gql`
 
 export const GET_ALL_DIARIES = gql`
   query GetAllDiaries {
-  getAllDiaries {
-    _id
-    title
-    continent
-    country
-    username
-    img
-    description
-    createdAt
-    updatedAt
-    likes
+    getAllDiaries {
+      continent
+      country
+    }
   }
-}
-`
+`;
 
 export const ADD_DIARY = gql`
   mutation AddDiary(
