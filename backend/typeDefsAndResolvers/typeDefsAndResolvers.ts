@@ -64,6 +64,7 @@ const typeDefs = gql`
       continent: String
       sorting: String
     ): DiaryAndMax
+    getAllDiaries: [Diary]
   }
 
   type Mutation {
@@ -132,6 +133,10 @@ const resolvers = {
       return await DiaryModel.find({ _id: { $in: objectIdArray } })
         .skip(offset || 0)
         .limit(limit || 10);
+    },
+
+    getAllDiaries: async () => {
+      return await DiaryModel.find();
     },
 
     /**
