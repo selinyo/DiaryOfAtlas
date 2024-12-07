@@ -11,11 +11,11 @@ import jest from 'jest-mock';
 vi.mock('../../store/UserSettingsStore', async () => {
   const mockedState = {
     isLoggedIn: true,
-  }
+  };
   const mockedStore = () => mockedState;
   mockedStore.getState = () => mockedState;
-  return {useUserSettingsStore: mockedStore};
-})
+  return { useUserSettingsStore: mockedStore };
+});
 
 describe('Testing HomePage.tsx rendering and button functionality', () => {
   beforeEach(() => {

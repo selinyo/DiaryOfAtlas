@@ -1,6 +1,5 @@
 import { createTheme } from '@mui/material/styles';
 
-
 /***
  * The ThemeProvider used from MUI is
  *  what gives us the ability to universally form

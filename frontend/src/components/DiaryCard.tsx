@@ -13,7 +13,6 @@ import FavoriteButton from './Buttons/FavoriteButton.tsx';
 import { useUserSettingsStore } from '../store/UserSettingsStore.ts';
 import { Box } from '@mui/material';
 
-
 /**
  * `DiaryCard` component displays a card for a diary, with information as title,
  * country, continent, and an image. You can also add it to your own favorites via
@@ -30,7 +29,7 @@ export default function DiaryCard({
   destination,
   onFavoriteChanged,
   desktop,
-  showDeleteButton = true, 
+  showDeleteButton = true,
 }: {
   destination: Diary;
   onFavoriteChanged?: () => void;
@@ -46,7 +45,7 @@ export default function DiaryCard({
    * @function
    */
   const handleReadMore = () => {
-    console.log(destination.likes)
+    console.log(destination.likes);
     navigate('/DiaryPage', { state: { diary: destination } });
   };
 
@@ -70,15 +69,13 @@ export default function DiaryCard({
             textAlign: 'center',
             width: '20rem',
             borderRadius: '10px',
-            
+
             cursor: 'pointer',
             transition: 'transform 0.2s ease',
             '&:hover': {
-              ...(greenMode ? {bgcolor: 'primary.dark',} 
-                : 
-                {transform: 'scale(1.05)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
-            })
+              ...(greenMode
+                ? { bgcolor: 'primary.dark' }
+                : { transform: 'scale(1.05)', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)' }),
             },
           }}
           aria-label={`Card for: ${destination.title}`}
@@ -100,29 +97,31 @@ export default function DiaryCard({
             }}
             title={destination.title}
           />{' '}
-          {greenMode ? <CardMedia
-            component="figure"
-            sx={{
-              height: '194px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              margin: '0 auto',
-              position: 'relative',
-            }}
-            aria-label={'Green mode on, picture not visible. Click to see more'}
-          >
-            <EnergySavingsLeafIcon />
-            </CardMedia> : 
+          {greenMode ? (
             <CardMedia
-            component="img"
-            height="194vh"
-            image={greenMode ? '' : destination.img!}
-            alt={'Picture of the card' + destination.title + ', Click to see more'}
-            sx={{ margin: '0 auto', justifyContent: 'center' }}
-            aria-label={'Picture of the card' + destination.title + ', Click to see more'}
-          />}
-          
+              component="figure"
+              sx={{
+                height: '194px',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                margin: '0 auto',
+                position: 'relative',
+              }}
+              aria-label={'Green mode on, picture not visible. Click to see more'}
+            >
+              <EnergySavingsLeafIcon />
+            </CardMedia>
+          ) : (
+            <CardMedia
+              component="img"
+              height="194vh"
+              image={greenMode ? '' : destination.img!}
+              alt={'Picture of the card' + destination.title + ', Click to see more'}
+              sx={{ margin: '0 auto', justifyContent: 'center' }}
+              aria-label={'Picture of the card' + destination.title + ', Click to see more'}
+            />
+          )}
           <CardContent>
             <Typography
               variant="body2"
@@ -153,7 +152,12 @@ export default function DiaryCard({
               </Typography>
               <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             </Box>
-            <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
+            <UpdateButton
+              diaryId={JSON.stringify(destination._id)}
+              title={destination.title}
+              img={destination.img!}
+              description={destination.description}
+            />
             {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>
@@ -197,28 +201,31 @@ export default function DiaryCard({
             }}
             title={destination.title}
           />
-          {greenMode ? <CardMedia
-          component="figure"
-          sx={{
-            height: '130px',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            margin: '0 auto',
-            position: 'relative',
-          }}
-          aria-label={'Green mode on, picture not visible. Click to see more'}
-          > 
-            <EnergySavingsLeafIcon/>
-          </CardMedia> : 
-          <CardMedia
-            component="img"
-            height="130vh"
-            image={greenMode ? '' : destination.img!}
-            alt={'Picture of the card, ' + destination.title + ', Click to see more'}
-            sx={{ margin: '0 auto', justifyContent: 'center' }}
-          />}
-          
+          {greenMode ? (
+            <CardMedia
+              component="figure"
+              sx={{
+                height: '130px',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                margin: '0 auto',
+                position: 'relative',
+              }}
+              aria-label={'Green mode on, picture not visible. Click to see more'}
+            >
+              <EnergySavingsLeafIcon />
+            </CardMedia>
+          ) : (
+            <CardMedia
+              component="img"
+              height="130vh"
+              image={greenMode ? '' : destination.img!}
+              alt={'Picture of the card, ' + destination.title + ', Click to see more'}
+              sx={{ margin: '0 auto', justifyContent: 'center' }}
+            />
+          )}
+
           <CardContent>
             <Typography
               variant="body2"
@@ -242,7 +249,12 @@ export default function DiaryCard({
               </Typography>
               <FavoriteButton Diary={destination} onFavoriteChanged={onFavoriteChanged} />
             </Box>
-            <UpdateButton diaryId={JSON.stringify(destination._id)} title={destination.title} img={destination.img!} description={destination.description}/>
+            <UpdateButton
+              diaryId={JSON.stringify(destination._id)}
+              title={destination.title}
+              img={destination.img!}
+              description={destination.description}
+            />
             {showDeleteButton && <DeleteButton diary={destination} />}
           </CardActions>
         </Card>

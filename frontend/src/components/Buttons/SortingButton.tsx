@@ -1,4 +1,3 @@
-
 import { styled, alpha } from '@mui/material/styles';
 import { useState } from 'react';
 import Button from '@mui/material/Button';
@@ -42,10 +41,7 @@ const StyledMenu = styled((props: MenuProps) => (
         marginRight: theme.spacing(1.5),
       },
       '&:active': {
-        backgroundColor: alpha(
-          theme.palette.primary.main,
-          theme.palette.action.selectedOpacity,
-        ),
+        backgroundColor: alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity),
       },
     },
     ...theme.applyStyles('dark', {
@@ -69,7 +65,6 @@ export default function SortingButton() {
 
   // Toggles the display of the collapsible sorting option menu.
 
-
   /**
    * Updates the sorting criteria, and stores it in SessionStorage.
    * Offset is reset to refresh the displayed data.
@@ -80,7 +75,7 @@ export default function SortingButton() {
     setSorting(criteria);
     sessionStorage.setItem('sorting', criteria);
     setOffset(0);
-    localStorage.setItem("offset", JSON.stringify(0));
+    localStorage.setItem('offset', JSON.stringify(0));
     handleClose();
   };
 

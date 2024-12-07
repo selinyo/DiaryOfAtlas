@@ -95,11 +95,11 @@ type filterAction = {
    */
   setOffset: (offset: number) => void;
 
-    /**
+  /**
    * Updates a specific diary in the `diaries` array by matching the ID.
    * @param {Diary} updatedDiary - The diary object with updated values.
    */
-    updateDiaries: (updatedDiary: Diary) => void;
+  updateDiaries: (updatedDiary: Diary) => void;
 };
 
 /**
@@ -117,9 +117,9 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   allDiaries: [],
   searchTerm: sessionStorage.getItem('search'),
   sorting: sessionStorage.getItem('sorting'),
-  country: localStorage.getItem('country') || "",
-  continent: localStorage.getItem('continent') || "",
-  offset: JSON.parse(localStorage.getItem("offset") || "0"),
+  country: localStorage.getItem('country') || '',
+  continent: localStorage.getItem('continent') || '',
+  offset: JSON.parse(localStorage.getItem('offset') || '0'),
   favorites: [],
   setDiaries: (diaries: Diary[]) => set(() => ({ diaries })),
   setAllDiaries: (allDiaries: Diary[]) => set(() => ({ allDiaries })),
@@ -130,18 +130,18 @@ export const useFilterStore = create<filterState & filterAction>((set) => ({
   setOffset: (offset: number) => set(() => ({ offset })),
   updateDiaries: (updatedDiary: Diary) =>
     set((state) => {
-      console.log("Before update", state.diaries); // Log the current diaries state
-  
+      console.log('Before update', state.diaries); // Log the current diaries state
+
       const updatedDiaries = state.diaries.map((diary) => {
         if (diary._id === updatedDiary._id) {
-          console.log("Updating diary:", diary);
-          return { ...diary, ...updatedDiary }; 
+          console.log('Updating diary:', diary);
+          return { ...diary, ...updatedDiary };
         }
         return diary;
       });
-  
-      console.log("After update", updatedDiaries); // Log the updated diaries state
-  
-      return { diaries: updatedDiaries }; 
+
+      console.log('After update', updatedDiaries); // Log the updated diaries state
+
+      return { diaries: updatedDiaries };
     }),
 }));

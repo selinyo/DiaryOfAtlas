@@ -15,7 +15,7 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
 
 export default function Searchbar() {
   // Gets the state from the global state management for filtering.
-  const { searchTerm, setSearchTerm, setOffset} = useFilterStore();
+  const { searchTerm, setSearchTerm, setOffset } = useFilterStore();
 
   /**
    * Handles input change in the searchbar, and stores the input in SessionStorage for persistence.
@@ -28,14 +28,15 @@ export default function Searchbar() {
     setSearchTerm(term);
     sessionStorage.setItem('search', term);
     setOffset(0);
-    localStorage.setItem("offset", JSON.stringify(0));
+    localStorage.setItem('offset', JSON.stringify(0));
   };
 
   return (
-    <Paper aria-label={"Searchbar, search after some keyword."}
+    <Paper
+      aria-label={'Searchbar, search after some keyword.'}
       component="div"
       sx={{
-        '@media (min-width: 600px)' : {
+        '@media (min-width: 600px)': {
           p: '2px 4px',
           display: 'flex',
           alignItems: 'center',
@@ -52,7 +53,7 @@ export default function Searchbar() {
       }}
     >
       <InputBase
-        aria-label={"Searchbar Input"}
+        aria-label={'Searchbar Input'}
         sx={{ ml: 1, flex: 1, alignItems: 'center', justifyContent: 'center' }}
         placeholder="Search for diaries"
         inputProps={{ 'aria-label': 'search for diaries' }}

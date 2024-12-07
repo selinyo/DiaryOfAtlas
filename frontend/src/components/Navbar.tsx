@@ -30,7 +30,7 @@ import { useUserSettingsStore } from '../store/UserSettingsStore';
 const pages = [
   { label: 'Explore', path: '/ExplorePage', icon: LocalLibraryIcon },
   { label: 'Create', path: '/CreatePage', icon: CreateIcon },
-  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon }
+  { label: 'Favorite', path: '/FavoritePage', icon: FavoriteIcon },
 ];
 
 /**
@@ -62,10 +62,10 @@ function Navbar() {
   const handleModeSwitch = () => {
     if (mode == 'light') {
       setMode('dark');
-      document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(-1, 1);  margin-right: 1;")
+      document.getElementById('COLORMODEBUTTON')!.setAttribute('style', 'transform: scale(-1, 1);  margin-right: 1;');
     } else {
       setMode('light');
-      document.getElementById("COLORMODEBUTTON")!.setAttribute("style", "transform: scale(1, 1); margin-right: 1;")
+      document.getElementById('COLORMODEBUTTON')!.setAttribute('style', 'transform: scale(1, 1); margin-right: 1;');
     }
   };
 
@@ -79,12 +79,12 @@ function Navbar() {
   const handleCloseMenuAfterNavigation = (path: string) => {
     handleCloseNavMenu();
     navigate(path);
-  }
+  };
 
   const handleCloseMenuUnlogged = () => {
     handleCloseNavMenu();
     navigate('/LoginPage');
-  }
+  };
 
   /**
    * useColorScheme to implement the ThemeProvider.ts file
@@ -96,167 +96,179 @@ function Navbar() {
     return null;
   }
   return (
-    <AppBar  sx={{
-      bgcolor: 'primary.dark',
-      color: 'text.primary',
-      overflow: 'hidden'
-    }} position='sticky'
-     aria-label='Navbar for all pages, with navigation to other pages on the left and darkmode/lightmode/no animation to the right.'>
-     <Toolbar disableGutters>
-          <Typography
-            variant='h6'
-            noWrap
-            onClick={() => navigate('/')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                navigate('/')
-              }
-            }}
+    <AppBar
+      sx={{
+        bgcolor: 'primary.dark',
+        color: 'text.primary',
+        overflow: 'hidden',
+      }}
+      position="sticky"
+      aria-label="Navbar for all pages, with navigation to other pages on the left and darkmode/lightmode/no animation to the right."
+    >
+      <Toolbar disableGutters>
+        <Typography
+          variant="h6"
+          noWrap
+          onClick={() => navigate('/')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              navigate('/');
+            }
+          }}
+          sx={{
+            mr: 2,
+            display: { xs: 'none', md: 'flex' },
+            fontFamily: 'monospace',
+            fontWeight: 700,
+            letterSpacing: '.3rem',
+            color: 'inherit',
+            '&:hover': { color: 'secondary.light' },
+            textDecoration: 'none',
+            '&:active': {
+              backgroundColor: 'primary.dark',
+              color: 'secondary.light',
+            },
+            cursor: 'pointer',
+            margin: '3px',
+          }}
+          aria-label="Clickable Icon Back to Homepage"
+          tabIndex={0}
+        >
+          <PublicIcon
             sx={{
-              mr: 2,
               display: { xs: 'none', md: 'flex' },
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              '&:hover': { color: 'secondary.light' },
-              textDecoration: 'none',
-              '&:active': {
-                backgroundColor: 'primary.dark',
-                color: 'secondary.light'
-              },
-              cursor: 'pointer',
-              margin: '3px'
+              margin: '3px',
             }}
-            aria-label='Clickable Icon Back to Homepage'
-            tabIndex={0}
-
+          />
+          ATLAS
+        </Typography>
+        {/* Small screen view menu */}
+        <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+          <IconButton
+            size="large"
+            aria-label="Dropdown menu with navigation"
+            aria-controls="menu-appbar"
+            aria-haspopup="true"
+            onClick={handleOpenNavMenu}
+            color="inherit"
           >
-            <PublicIcon
-              sx={{
-                display: { xs: 'none', md: 'flex' },
-                margin: '3px'
-              }}
-
-            />
-            ATLAS
-          </Typography>
-          {/* Small screen view menu */}
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              size='large'
-              aria-label='Dropdown menu with navigation'
-              aria-controls='menu-appbar'
-              aria-haspopup='true'
-              onClick={handleOpenNavMenu}
-              color='inherit'
-            >
             <MenuIcon />
-            </IconButton>
-            <Menu
-              id='menu-appbar'
-              anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left'
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left'
-              }}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{
-                display: {
-                  xs: 'block',
-                  md: 'none',
-                  '&:active': {
-                    backgroundColor: 'primary.dark',
-                    color: 'secondary.light'
-                  }
-                }
-              }}
-            >
-              {pages.map((page) => {
-                const Icon = page.icon;
-                return (
-                  <MenuItem aria-label={`Go to ${page.label} page`}
-                            key={page.label} onClick={isLoggedIn ? () => handleCloseMenuAfterNavigation(page.path) : () => handleCloseMenuUnlogged()}>
-                    <Icon aria-hidden={true}
-                          sx={{
-                            margin: '0'
-                          }}/>
-                    <Typography
-                      aria-label={`${page.label} Button`}
-                      sx={{
-                        textAlign: 'center',
-                        padding: '1vw'
-                      }}
-                    >
-                      {page.label}
-                    </Typography>
-                  </MenuItem>
-                );
-              })}
-            </Menu>
-          </Box>
-
-          <Typography
-            variant='h5'
-            noWrap
-            onClick={() => navigate('/')}
-            sx={{
-              mr: 2,
-              display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              '&:hover': { color: 'red' },
-              textDecoration: 'none',
-              '&:active': {
-                backgroundColor: 'primary.dark',
-                color: 'secondary.light'
-              },
-              cursor: 'pointer'
+          </IconButton>
+          <Menu
+            id="menu-appbar"
+            anchorEl={anchorElNav}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
             }}
-            tabIndex={0}
-            aria-label={"Clickable Icon Back to Homepage"}
+            keepMounted
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'left',
+            }}
+            open={Boolean(anchorElNav)}
+            onClose={handleCloseNavMenu}
+            sx={{
+              display: {
+                xs: 'block',
+                md: 'none',
+                '&:active': {
+                  backgroundColor: 'primary.dark',
+                  color: 'secondary.light',
+                },
+              },
+            }}
           >
-            <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} aria-hidden={"true"} />
-            ATLAS
-          </Typography>
-          {/* Desktop navigation menu, with all different options displayed as buttons */}
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
             {pages.map((page) => {
               const Icon = page.icon;
               return (
-                <Button
-                  id={page.label}
-                  key={page.label}
+                <MenuItem
                   aria-label={`Go to ${page.label} page`}
-                  onClick={isLoggedIn ? () => navigate(page.path) : () => navigate('/LoginPage')}
-                  sx={{ my: 2, color: 'inherit', display: 'block' }}
+                  key={page.label}
+                  onClick={
+                    isLoggedIn ? () => handleCloseMenuAfterNavigation(page.path) : () => handleCloseMenuUnlogged()
+                  }
                 >
-                  <Icon aria-hidden={true} />
-                  {page.label}
-                </Button>
+                  <Icon
+                    aria-hidden={true}
+                    sx={{
+                      margin: '0',
+                    }}
+                  />
+                  <Typography
+                    aria-label={`${page.label} Button`}
+                    sx={{
+                      textAlign: 'center',
+                      padding: '1vw',
+                    }}
+                  >
+                    {page.label}
+                  </Typography>
+                </MenuItem>
               );
             })}
-          </Box>
-          <Button sx={{
-              mr: 1
-          }}
-            key={"COLORMODEBUTTON"} id={"COLORMODEBUTTON"} aria-label={"Lightmode or Darkmode Button"} onClick={handleModeSwitch}>
-            <ContrastIcon sx={{ color: 'secondary.light'}} aria-hidden={true} />
-          </Button>
+          </Menu>
+        </Box>
 
-          <GreenModeButton />
-          <LoginButton />
-          
-        </Toolbar>
+        <Typography
+          variant="h5"
+          noWrap
+          onClick={() => navigate('/')}
+          sx={{
+            mr: 2,
+            display: { xs: 'flex', md: 'none' },
+            flexGrow: 1,
+            fontFamily: 'monospace',
+            fontWeight: 700,
+            letterSpacing: '.3rem',
+            color: 'inherit',
+            '&:hover': { color: 'red' },
+            textDecoration: 'none',
+            '&:active': {
+              backgroundColor: 'primary.dark',
+              color: 'secondary.light',
+            },
+            cursor: 'pointer',
+          }}
+          tabIndex={0}
+          aria-label={'Clickable Icon Back to Homepage'}
+        >
+          <PublicIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} aria-hidden={'true'} />
+          ATLAS
+        </Typography>
+        {/* Desktop navigation menu, with all different options displayed as buttons */}
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+          {pages.map((page) => {
+            const Icon = page.icon;
+            return (
+              <Button
+                id={page.label}
+                key={page.label}
+                aria-label={`Go to ${page.label} page`}
+                onClick={isLoggedIn ? () => navigate(page.path) : () => navigate('/LoginPage')}
+                sx={{ my: 2, color: 'inherit', display: 'block' }}
+              >
+                <Icon aria-hidden={true} />
+                {page.label}
+              </Button>
+            );
+          })}
+        </Box>
+        <Button
+          sx={{
+            mr: 1,
+          }}
+          key={'COLORMODEBUTTON'}
+          id={'COLORMODEBUTTON'}
+          aria-label={'Lightmode or Darkmode Button'}
+          onClick={handleModeSwitch}
+        >
+          <ContrastIcon sx={{ color: 'secondary.light' }} aria-hidden={true} />
+        </Button>
+
+        <GreenModeButton />
+        <LoginButton />
+      </Toolbar>
     </AppBar>
   );
 }
