@@ -1,7 +1,6 @@
 import Paper from '@mui/material/Paper';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
-// @ts-expect-error The Icon is found but it says it isn't
 import SearchIcon from '@mui/icons-material/Search';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 

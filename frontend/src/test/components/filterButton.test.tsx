@@ -3,7 +3,7 @@ import '@testing-library/jest-dom';
 import { describe, expect, test } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { MockedProvider } from '@apollo/client/testing';
-import FilterButton from '../../components/Buttons/filterButton';
+import FilterButton from '../../components/Buttons/FilterButton';
 
 describe('Test filter button functionalities', () => {
   /*beforeEach(() => {

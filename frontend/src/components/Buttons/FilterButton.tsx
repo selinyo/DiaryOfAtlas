@@ -10,7 +10,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import { Menu, MenuItem, Typography } from '@mui/material';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useQuery } from '@apollo/client';
-import { GET_COUNTRIES, SEARCH_FOR_DIARIES } from '../../api/apolloQueries';
+import { GET_ALL_DIARIES, GET_COUNTRIES } from '../../api/apolloQueries';
 import { Country } from '../../models/ApiSchema';
 import { useFilterStore } from '../../store/DiariesChangeStore';
 import ResetFilterButton from './ResetFilterButton.tsx';
@@ -57,7 +57,7 @@ export default function FilterButton() {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   // GraphQL query for fetching data that matches the filter criteria.
   const { loading, error: queryError, data: countryData } = useQuery(GET_COUNTRIES);
-  const { data, loading: loadingData } = useQuery(SEARCH_FOR_DIARIES, {
+  const { data, loading: loadingData } = useQuery(GET_ALL_DIARIES, {
     fetchPolicy: 'network-only',
   });
 
@@ -77,10 +77,11 @@ export default function FilterButton() {
   const filterableContinents: Set<string> = new Set<string>();
   const filterContinent: string[] = [];
   if (loadingData) {
+    console.log(loadingData);
     return 'Loading';
   } else {
     try {
-      const values = Object.values(data?.getDiariesSearch?.result);
+      const values = Object.values(data?.getAllDiaries);
       values.map((value: any) => {
         filterableContinents.add(value.continent);
       });
@@ -96,7 +97,7 @@ export default function FilterButton() {
     return 'Loading';
   } else {
     try {
-      const values = Object.values(data?.getDiariesSearch?.result);
+      const values = Object.values(data?.getAllDiaries);
       values.map((value: any) => {
         filterableCountries.add(value.country);
       });

@@ -25,7 +25,9 @@ The page where users can create new diary entries.
 ![info](frontend/src/assets/description.png)
 The info page of a diary entry, where users can read more about the entry, and also leave comments.
 
-# Run the project
+# To Run the project loally
+
+**NB** If you want to run the server locally, you have to head over to the main.tsx file which lies in /src and change the uri to https://localhost:3001/ otherwise the uri will be the VM uri, which holds the latest updated server-calls.
 
 To run the project, first clone the project:
 
@@ -34,14 +36,38 @@ git clone https://git.ntnu.no/IT2810-H24/T30-Project-2.git
 ```
 
 Then, open two terminals. In the first one, change directory to backend:
-`cd backend` and run `npm install` to install dependencies. When it has finished installing, run `npm run dev`. The backend server will be running on localhost:4000.
-With the backend server running, go to the second terminal and change directory to frontend: `cd frontend`, and run `npm install` here as well. After the installation is done, run `npm run dev`. The project will be running on localhost:5173/project2.
+From `T30-Project-2/` and then write: 
+``` 
+cd backend
+``` 
+and run the following command to install all dependencies:
+```
+npm install
+``` 
+When it has finished installing, run:
+```
+npm run dev
+```
+ The backend server will be running on localhost:3001 or VM.
+With the backend server running, go to the second terminal and change directory to frontend: 
+```
+cd frontend
+```
+and then run:
+```
+npm install
+``` 
+here as well. After the installation is done, run:
+```
+npm run dev
+```
+The project will now be running on localhost:5173/project2.
 
 # Run Tests
 
 ## Vitest/jest
 
-To run the vitest/jest tests, first make sure to change directory to the frontend folder by using:
+To run the vitest/jest tests, first make sure to change directory to the frontend folder if you are not already there by using:
 
 ```
 cd frontend
@@ -53,6 +79,11 @@ Then run:
 npm run test -- --coverage
 ```
 
+If you are not getting coverage up with the last command, try npx:
+```
+npx vitest run --coverage
+```
+
 ## Cypress
 
 To see and run the E2E cypress tests, you need to stay in the frontend-folder and run (make sure you have run `npm install`, if that did not work, make sure to run `npm install cypress --save-dev`). You can then run this in the terminal:
@@ -60,11 +91,6 @@ To see and run the E2E cypress tests, you need to stay in the frontend-folder an
 ```
 npm run cy:open
 ```
-
-**NB!** [package.json](T30-Project-2\frontend\package.json) in frontend cannot have a line called:
-"type":"module" when trying to run the Cypress tests, otherwise the npm command vil not run. However, this line is needed for running Vitest/ Jest tests. Test coverage is not possible
-with cypress as of now for our project, but you can still run all the tests and see them in live.
-Furthermore if you are missing an installation then you can also download it directly.
 
 ```
 npm install cypress --save-dev
@@ -88,7 +114,7 @@ We chose MongoDB for our database as we had no need to keep track of relations b
 
 ### Zustand
 
-For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to utilize unlike other state management solutions. As Zustands library is quite small, our main focus with using it has been to enhance performance.
+For managing states and keeping global states, we chose to use Zustand. Zustand requires a very small setup, which makes it easier to utilize unlike other state management solutions. As Zustands library is quite small, our main focus with using it has been to enhance performance (less-refetch), but also keep states for client organized.
 
 ## Accessibility & Sustainability
 
@@ -263,3 +289,7 @@ Main.tsx contains App.tsx within a HashRouter, and also sets up connection with 
 ## Dataset
 
 [Countries by Continent](https://www.kaggle.com/datasets/hserdaraltan/countries-by-continent?resource=download)
+
+## Clarifications on delivery
+
+Project was edited and re-delivered on the 7th of December because of a crucial bug which was found just the day after delivery. The bug was that there were countries/continents that could not be chosen as filter criterias, even though there existed DiaryCards written about them in the database. This also made some errors in the tests. These bugs are now fixed and both VM and Github-repository are now updated.

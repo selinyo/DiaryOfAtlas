@@ -39,6 +39,15 @@ export const GET_DIARIES_BY_ID = gql`
   }
 `;
 
+export const GET_ALL_DIARIES = gql`
+  query GetAllDiaries {
+    getAllDiaries {
+      continent
+      country
+    }
+  }
+`;
+
 export const ADD_DIARY = gql`
   mutation AddDiary(
     $title: String!

@@ -36,13 +36,16 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
     cy.get(
       '.css-1wduhak > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root',
     ).click();
-    cy.get('#menu1 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+    cy.get('#menu1 > .MuiPaper-root > .MuiList-root > :nth-child(3)').click();
 
     cy.get('body').click();
     const children = cy.get('.MuiGrid2-container').should('exist').children();
     if (children.should('exist')) {
       cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Continent: Europe');
     }
+    cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="Delete current Diary"]')
+      .should('exist')
+      .click();
   });
 
   it('Filter diary entries based on a specific country', () => {
@@ -50,7 +53,8 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
     cy.get(
       '.css-mwfhl0 > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root',
     ).click();
-    cy.get('#menu2 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+    cy.get('#menu2 > .MuiPaper-root').should('exist').type('norway {enter}');
+
     const children = cy.get('.MuiGrid2-container').should('exist').children();
     if (children.should('exist')) {
       cy.get('.MuiGrid2-container').should('exist').children().should('contain.text', 'Country: Norway');
@@ -62,12 +66,12 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
     cy.get(
       '.css-1wduhak > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root',
     ).click();
-    cy.get('#menu1 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+    cy.get('#menu1 > .MuiPaper-root > .MuiList-root > :nth-child(3)').click();
 
     cy.get(
       '.css-mwfhl0 > .css-1ohqk82 > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root',
     ).click();
-    cy.get('#menu2 > .MuiPaper-root > .MuiList-root > [tabindex="0"]').click();
+    cy.get('#menu2 > .MuiPaper-root').should('exist').type('norway {enter}');
 
     const children = cy.get('.MuiGrid2-container').should('exist').children();
     if (children.should('exist')) {
@@ -79,7 +83,7 @@ describe('Filter DiaryCard.tsx-components based on continent and country', () =>
     }
   });
 
-  // it('Filter diary entries based on a specific country, then on a continent that the country does not belong to', () => {
+  // it('Filt er diary entries based on a specific country, then on a continent that the country does not belong to', () => {
   //     cy.get('.css-1o927kb-MuiButtonBase-root-MuiButton-root').click()
   //     cy.get('.css-1nmizyo-MuiList-root > .css-19f6boz-MuiListItem-root > .MuiListItemButton-root > .MuiListItemIcon-root > .MuiButtonBase-root').click()
   //     cy.get('.MuiList-root > :nth-child(134)').click()

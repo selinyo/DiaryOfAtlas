@@ -1,8 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useUserSettingsStore } from '../../store/UserSettingsStore';
-// @ts-expect-error Icon is found despite warning
 import LoginIcon from '@mui/icons-material/Login';
-// @ts-expect-error Icon is found despite warning
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Button, IconButton } from '@mui/material';
 import Dialog from '@mui/material/Dialog';

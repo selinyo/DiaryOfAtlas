@@ -18,15 +18,16 @@ describe('Test the responsiveness of the application', () => {
   });
 
   it('DiaryCards should be small enough to fit the mobile version viewport size', () => {
-    //@ts-expect-error Error expected
     cy.get('.scrollArea > .MuiContainer-root')
       .children()
+      //@ts-expect-error Code works fine, but there are linting issues
       .should((el) => expect(el.width()).lt(1280));
 
     cy.viewport(320, 480);
-    //@ts-expect-error Error expected
+    //-@ts-expect-error Error expected
     cy.get('.scrollArea > .MuiContainer-root')
       .children()
+      //@ts-expect-error Code works fine, but there are linting issues
       .should((el) => expect(el.width()).lt(320));
   });
 });
