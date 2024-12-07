@@ -25,7 +25,17 @@ import { useFilterStore } from '../../store/DiariesChangeStore';
  * @returns {JSX.Element} A MaterialUI button with an edit icon and a MaterialUI dialog for updating the diary.
  */
 
-export function UpdateButton({ diaryId, title, img, description }: { diaryId: string, title: string, img: string, description: string}) {
+export function UpdateButton({
+  diaryId,
+  title,
+  img,
+  description,
+}: {
+  diaryId: string;
+  title: string;
+  img: string;
+  description: string;
+}) {
   // State management for the form input.
   const [formData, setFormData] = useState({
     title: title,
@@ -40,15 +50,15 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
     onCompleted: (data) => {
       const updatedDiary = data.updateDiary.returning;
       const { diaries } = useFilterStore.getState();
-  
+
       const updatedDiaries = diaries.map((diary) =>
-        diary._id === updatedDiary._id ? { ...diary, ...updatedDiary } : diary
+        diary._id === updatedDiary._id ? { ...diary, ...updatedDiary } : diary,
       );
-    
-      console.log("Updated Diaries Array:", updatedDiaries);
-    
+
+      console.log('Updated Diaries Array:', updatedDiaries);
+
       useFilterStore.getState().setDiaries(updatedDiaries);
-    
+
       handleClose();
     },
     onError: (error: unknown) => {
@@ -121,7 +131,7 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
         PaperProps={{
           component: 'form',
           onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
-            event.stopPropagation()
+            event.stopPropagation();
             handleSubmit(event);
             handleClose();
           },
@@ -131,14 +141,32 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
         <DialogTitle>Edit diary </DialogTitle>
         <DialogContent sx={{ color: 'inherit' }}>
           <DialogContentText sx={{ mb: 2 }}>Choose what you want to change and change accordingly:</DialogContentText>
-          <TextField label="Title" name="title" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.title} aria-label={'Diary title'} slotProps={{
-            input: {
-              inputProps: {
-                maxLength: 25,
+          <TextField
+            label="Title"
+            name="title"
+            fullWidth
+            sx={{ mb: 2 }}
+            onChange={handleInputChange}
+            value={formData.title}
+            aria-label={'Diary title'}
+            slotProps={{
+              input: {
+                inputProps: {
+                  maxLength: 25,
+                },
               },
-            },
-          }}/>
-          <TextField label="Img-url" name="img" type="url" fullWidth sx={{ mb: 2 }} onChange={handleInputChange} value={formData.img} aria-label={'Diary image address'}/>
+            }}
+          />
+          <TextField
+            label="Img-url"
+            name="img"
+            type="url"
+            fullWidth
+            sx={{ mb: 2 }}
+            onChange={handleInputChange}
+            value={formData.img}
+            aria-label={'Diary image address'}
+          />
           <TextField
             label="Description"
             name="description"
@@ -151,8 +179,12 @@ export function UpdateButton({ diaryId, title, img, description }: { diaryId: st
           />
         </DialogContent>
         <DialogActions>
-          <Button sx={{ color: 'primary.contrastText' }} onClick={handleClose} aria-label={'Cancel editing'}>Cancel</Button>
-          <Button sx={{ color: 'primary.contrastText' }} type="submit" aria-label={'Save changes made to the diary'}>Save changes</Button>
+          <Button sx={{ color: 'primary.contrastText' }} onClick={handleClose} aria-label={'Cancel editing'}>
+            Cancel
+          </Button>
+          <Button sx={{ color: 'primary.contrastText' }} type="submit" aria-label={'Save changes made to the diary'}>
+            Save changes
+          </Button>
         </DialogActions>
       </Dialog>
     </>

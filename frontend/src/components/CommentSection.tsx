@@ -80,7 +80,7 @@ const CommentSection = ({ diaryID }: CommentSectionProps) => {
             placeholder="Write something..."
             fullWidth
             variant="outlined"
-            aria-label={"Input field for writing comment"}
+            aria-label={'Input field for writing comment'}
           />
           <Button
             type="submit"
@@ -101,7 +101,7 @@ const CommentSection = ({ diaryID }: CommentSectionProps) => {
               fontWeight: 600,
               color: 'inherit',
             }}
-            aria-label={"Submit your comment"}
+            aria-label={'Submit your comment'}
           >
             Add comment
           </Button>

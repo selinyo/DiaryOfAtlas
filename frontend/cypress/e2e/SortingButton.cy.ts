@@ -3,7 +3,7 @@ describe('Test Searchbar.tsx functionalities', () => {
     cy.viewport(1280, 720);
     cy.visit('http://it2810-30.idi.ntnu.no/project2/#/ExplorePage');
     cy.get('[aria-label="Log in as admin"]').click();
-    cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
+    cy.get('.MuiContainer-root > .MuiButtonBase-root').click();
   });
 
   it('Sort diaries based on newest entries', () => {

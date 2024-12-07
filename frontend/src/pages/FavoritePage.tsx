@@ -1,6 +1,6 @@
 import DiaryCard from '../components/DiaryCard.tsx';
 import { Container, Grid2, Typography, useMediaQuery } from '@mui/material';
-import { useEffect} from 'react';
+import { useEffect } from 'react';
 import { Diary } from '../models/ApiSchema.ts';
 import { GET_DIARIES_BY_ID } from '../api/apolloQueries.ts';
 import { useQuery } from '@apollo/client';
@@ -18,17 +18,17 @@ import { useFilterStore } from '../store/DiariesChangeStore.ts';
  * */
 export default function FavoritePage() {
   const matches = useMediaQuery('(min-width:600px)');
-  const {favorites, setFavorites} = useFavoriteStore();
-  const {diaries} = useFilterStore();
+  const { favorites, setFavorites } = useFavoriteStore();
+  const { diaries } = useFilterStore();
   const { data: data } = useQuery(GET_DIARIES_BY_ID, {
-    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!)},
-    fetchPolicy: "network-only"
+    variables: { diaryId: JSON.parse(localStorage.getItem('favoriteDiaries')!) },
+    fetchPolicy: 'network-only',
   });
 
   useEffect(() => {
     if (data) {
       setFavorites(data.getDiariesById || []);
-    } 
+    }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, favorites, diaries]);
@@ -53,18 +53,13 @@ export default function FavoritePage() {
         variant="h4"
         sx={{ marginBottom: 5, color: 'text.primary', fontSize: 'calc(10px + 2vw)', fontWeight: 'medium' }}
         aria-label={'Your favorited diaries'}
-      > Favorites: 
+      >
+        {' '}
+        Favorites:
       </Typography>
-        
-      <Container maxWidth='xl' sx={{}}>
-        <Grid2
-          container
-          spacing={3}
-          alignItems='stretch'
-          justifyContent='center'
-          sx={{
-          }}
-        >
+
+      <Container maxWidth="xl" sx={{}}>
+        <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
           {favorites.length > 0 ? (
             favorites.map((diary: Diary) => {
               return (
@@ -72,7 +67,7 @@ export default function FavoritePage() {
                   key={JSON.stringify(diary._id)}
                   sx={{
                     display: 'flex',
-                    flexDirection: 'column'
+                    flexDirection: 'column',
                   }}
                 >
                   <DiaryCard showDeleteButton={false} destination={diary} desktop={matches} />

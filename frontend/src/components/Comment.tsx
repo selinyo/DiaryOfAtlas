@@ -16,7 +16,18 @@ const Comment = ({ userName, _id, text, updatedAt }: CommentProps) => {
   const createdAt = new Date(0);
   createdAt.setUTCMilliseconds(updatedAt as number);
   return (
-    <Container key={_id.toString()} aria-label={"Comment made by " + userName} sx={{ color: 'primary.contrastText', border: 1, borderColor: 'primary.contrastText', margin: 2, borderRadius: 1, paddingBottom: 3}}>
+    <Container
+      key={_id.toString()}
+      aria-label={'Comment made by ' + userName}
+      sx={{
+        color: 'primary.contrastText',
+        border: 1,
+        borderColor: 'primary.contrastText',
+        margin: 2,
+        borderRadius: 1,
+        paddingBottom: 3,
+      }}
+    >
       <h4>By: {userName}</h4>
       <Typography>Written at: {createdAt.toDateString()}</Typography>
       <br />

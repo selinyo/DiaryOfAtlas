@@ -11,18 +11,18 @@ import { useUserSettingsStore } from './store/UserSettingsStore.ts';
 function App() {
   const { isLoggedIn } = useUserSettingsStore();
   const location = useLocation();
-  if (isLoggedIn){
+  if (isLoggedIn) {
     return (
-    <Routes aria-hidden={true}>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/LoginPage" element={<LoginPage />} />
-      <Route path="/HomePage" element={<HomePage />} />
-      <Route path="/ExplorePage" element={<ExplorePage />} />
-      <Route path="/DiaryPage" element={<TravelDiaryInfo diary={location.state?.diary} />} />
-      <Route path="/CreatePage" element={<CreatePage />} />
-      <Route path="/FavoritePage" element={<FavoritePage />} />
-    </Routes>
-  );
+      <Routes aria-hidden={true}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/LoginPage" element={<LoginPage />} />
+        <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/ExplorePage" element={<ExplorePage />} />
+        <Route path="/DiaryPage" element={<TravelDiaryInfo diary={location.state?.diary} />} />
+        <Route path="/CreatePage" element={<CreatePage />} />
+        <Route path="/FavoritePage" element={<FavoritePage />} />
+      </Routes>
+    );
   } else {
     return (
       <Routes aria-hidden={true}>
@@ -36,7 +36,6 @@ function App() {
       </Routes>
     );
   }
-  
 }
 
 export default App;

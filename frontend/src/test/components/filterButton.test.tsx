@@ -6,7 +6,7 @@ import { MockedProvider } from '@apollo/client/testing';
 import FilterButton from '../../components/Buttons/filterButton';
 
 describe('Test filter button functionalities', () => {
-    /*beforeEach(() => {
+  /*beforeEach(() => {
         // IntersectionObserver isn't available in test environment
             const mockIntersectionObserver = jest.fn();
             mockIntersectionObserver.mockReturnValue({
@@ -28,8 +28,8 @@ describe('Test filter button functionalities', () => {
         );
     })*/
 
-    test('Filtering button snapshot test', async () => {
-        /*const filterBtn = screen.getByText('FILTERS');
+  test('Filtering button snapshot test', async () => {
+    /*const filterBtn = screen.getByText('FILTERS');
         expect(filterBtn).toBeDefined();
         expect(filterBtn).toBeInTheDocument();
 
@@ -45,13 +45,13 @@ describe('Test filter button functionalities', () => {
         expect(screen.queryByText('Filter by a continent:')).not.toBeInTheDocument();
 
         expect(screen.getByText('Continent: Asia')).toBeInTheDocument();*/
-        const { asFragment } = render(
-            <MockedProvider>
-                <MemoryRouter>
-                    <FilterButton />
-                </MemoryRouter>
-            </MockedProvider>
-        );
-        expect(asFragment()).toMatchSnapshot();
-    })
-})
+    const { asFragment } = render(
+      <MockedProvider>
+        <MemoryRouter>
+          <FilterButton />
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+    expect(asFragment()).toMatchSnapshot();
+  });
+});

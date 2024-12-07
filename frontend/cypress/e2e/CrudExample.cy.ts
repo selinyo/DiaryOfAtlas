@@ -1,7 +1,7 @@
 it('Create Diary', () => {
   cy.visit('http://it2810-30.idi.ntnu.no/project2/#/LoginPage');
   cy.get('[aria-label="Log in as admin"]').click();
-  cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
+  cy.get('.MuiContainer-root > .MuiButtonBase-root').click();
 
   cy.visit('http://it2810-30.idi.ntnu.no/project2/#/CreatePage');
   cy.wait(1000);
@@ -39,25 +39,15 @@ it('Create Diary', () => {
 
   cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="edit diary"]').should('exist').click();
 
-  cy.get('.MuiDialogContent-root')
-    .children()
-    .eq(1)
-    .click()
-    .focused()
-    .clear()
-    .type('New Norway trip title{enter}');
+  cy.get('.MuiDialogContent-root').children().eq(1).click().focused().clear().type('New Norway trip title{enter}');
 
-  cy.get('.MuiGrid2-container > :nth-child(1) > .MuiPaper-root').should(
-    'contain.text',
-    'New Norway trip title',
-  );
+  cy.get('.MuiGrid2-container > :nth-child(1) > .MuiPaper-root').should('contain.text', 'New Norway trip title');
 
-  cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="Delete current Diary"]').should('exist').click();
+  cy.get(':nth-child(1) > .MuiPaper-root > .MuiCardActions-root > [aria-label="Delete current Diary"]')
+    .should('exist')
+    .click();
 
   cy.wait(1000);
 
-  cy.get('.MuiGrid2-container').children().should(
-    'not.have.text',
-    'New Norway trip title',
-  );
+  cy.get('.MuiGrid2-container').children().should('not.have.text', 'New Norway trip title');
 });

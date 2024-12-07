@@ -19,7 +19,6 @@ export interface Diary {
   likes: number;
 }
 
-
 /**
  * The Country interface, used to generate the different
  * redners of filterBUtton.tsx and allow a quick

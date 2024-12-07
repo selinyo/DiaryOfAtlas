@@ -206,7 +206,10 @@ const ExplorePageContents = () => {
 
   return (
     <Container maxWidth="xl" aria-label={'Explore Page Content, Click on different cards to get to them'}>
-      <Typography aria-label={'Counter'} sx={{color: 'primary.contrastText', margin: '0 auto', textAlign: 'center', padding: 3}}>
+      <Typography
+        aria-label={'Counter'}
+        sx={{ color: 'primary.contrastText', margin: '0 auto', textAlign: 'center', padding: 3 }}
+      >
         Showing {diaries.length} of total {data?.getDiariesSearch.max}
       </Typography>
       <Grid2 container spacing={3} alignItems="stretch" justifyContent="center" sx={{}}>
@@ -230,7 +233,7 @@ const ExplorePageContents = () => {
       </Grid2>
       {(loading || showLoading) && (
         <Box display="flex" justifyContent="center" mt={10}>
-          <CircularProgress sx={{color: 'primary.contrastText'}} />
+          <CircularProgress sx={{ color: 'primary.contrastText' }} />
         </Box>
       )}
       <div ref={lastItemRef} style={{ visibility: 'hidden', height: '1px' }} />

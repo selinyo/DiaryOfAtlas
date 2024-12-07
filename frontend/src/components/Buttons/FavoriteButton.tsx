@@ -24,7 +24,7 @@ import { useFavoriteStore } from '../../store/FavoriteStore';
 
 export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Diary; onFavoriteChanged?: () => void }) {
   const [isLiked, setIsLiked] = useState(Boolean);
-  const {removeFavorite} = useFavoriteStore();
+  const { removeFavorite } = useFavoriteStore();
 
   // Apollo Client mutations for adding and removing likes
   const [addLike] = useMutation(ADD_LIKE);
@@ -49,7 +49,7 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
   // If the diary is un-"liked", it will be removed from localStorage.
 
   const handleFavoriteChange = async (event: any) => {
-    event.stopPropagation()
+    event.stopPropagation();
     setDiaries(
       diaries.map((diary) =>
         diary._id === Diary._id ? { ...diary, likes: isLiked ? diary.likes - 1 : diary.likes + 1 } : diary,
@@ -81,13 +81,13 @@ export default function FavoriteButton({ Diary, onFavoriteChanged }: { Diary: Di
       aria-label="add to favorites"
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault(); 
-          e.stopPropagation()
+          e.preventDefault();
+          e.stopPropagation();
         }
       }}
       onKeyUp={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault(); 
+          e.preventDefault();
           handleFavoriteChange(e);
         }
       }}

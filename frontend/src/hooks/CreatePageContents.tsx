@@ -84,8 +84,7 @@ function CreatePageContents() {
    */
   const handleCreateDiary = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formData.title || !formData.img || !formData.description)
-      return setError('All fields are required!');
+    if (!formData.title || !formData.img || !formData.description) return setError('All fields are required!');
 
     try {
       const response = await addDiary({

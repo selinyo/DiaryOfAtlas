@@ -16,7 +16,8 @@ import SortingButton from '../components/Buttons/SortingButton.tsx';
  * */
 export default function ExplorePage() {
   return (
-    <Container aria-label={"Explore page"}
+    <Container
+      aria-label={'Explore page'}
       maxWidth={false}
       className={'scrollArea'}
       sx={{
@@ -39,18 +40,20 @@ export default function ExplorePage() {
       >
         Explore diaries written by different users:
       </Typography>
-      <Container  sx={{
-        '@media (min-width: 600px)' : {
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        },
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}>
+      <Container
+        sx={{
+          '@media (min-width: 600px)': {
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
         <Searchbar />
         <SortingButton />
         <FilterButton />

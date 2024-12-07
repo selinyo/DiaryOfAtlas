@@ -5,7 +5,7 @@ describe('Render and check if ExplorePage.tsx has the expected components with a
     cy.viewport(1280, 720);
     cy.visit('http://it2810-30.idi.ntnu.no/project2/#/LoginPage');
     cy.get('[aria-label="Log in as admin"]').click();
-    cy.get('.MuiContainer-root > .MuiButtonBase-root').click()
+    cy.get('.MuiContainer-root > .MuiButtonBase-root').click();
   });
 
   /**
