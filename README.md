@@ -79,6 +79,11 @@ Then run:
 npm run test -- --coverage
 ```
 
+If you are not getting coverage up with the last command, try npx:
+```
+npx vitest run --coverage
+```
+
 ## Cypress
 
 To see and run the E2E cypress tests, you need to stay in the frontend-folder and run (make sure you have run `npm install`, if that did not work, make sure to run `npm install cypress --save-dev`). You can then run this in the terminal:
